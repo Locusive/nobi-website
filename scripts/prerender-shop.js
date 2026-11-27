@@ -37,7 +37,7 @@ const ShopNobiSitemapFile = "sitemap-shop.xml";
  * Fetches the page data and writes the prebuilt pages and listing files into the build output, keeping the
  * output within the file and redirect limits.
  *
- * @param {{apiBaseUrl: string, distDir: string, fileLimit?: number, redirectRuleLimit?: number, fetchImageSize?: Function}} options The settings.
+ * @param {{apiBaseUrl: string, distDir: string, fileLimit?: number, redirectRuleLimit?: number, fetchImageSize?: Function, apiFetchTiming?: {timeoutMs?: number, waitMs?: number}}} options The settings.
  * @returns {Promise<number>} How many search pages were written.
  */
 export async function prerenderShopNobiSearchPages({
@@ -49,8 +49,9 @@ export async function prerenderShopNobiSearchPages({
   fetchOffer = fetch,
   now = Date.now,
   privateDocumentPath,
+  apiFetchTiming,
 }) {
-  const { generatedAt, pages: fetchedPages, retired } = await fetchSearchPagesData(apiBaseUrl);
+  const { generatedAt, pages: fetchedPages, retired } = await fetchSearchPagesData(apiBaseUrl, apiFetchTiming);
   const fileRoom = countFileRoom(distDir, fileLimit);
   if (fileRoom < 1) throw new Error("No file room for the known product fallback");
   // Preserve the legacy small-file build behavior; production reserves space only when core pages still have room.

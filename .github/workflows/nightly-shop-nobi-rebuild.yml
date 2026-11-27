@@ -10,7 +10,16 @@ on:
 jobs:
   trigger-deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Require a current, complete Shop Nobi page listing
+        timeout-minutes: 5
+        run: node scripts/check-shop-nobi-pages-ready.js
       - name: Call the Cloudflare Pages deploy hook
         env:
           CLOUDFLARE_DEPLOY_HOOK_URL: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}

@@ -40,7 +40,7 @@ export function withCatalogSearchCopy(page) {
   const description = namedDescription.length <= DescriptionLengthTarget
     ? namedDescription : `${opening}. ${details}`;
   const title = savedSearchTitleGroup(page.slug) === "treatment" && comparableAcrossStores
-    ? `Compare ${topic} Prices Across Stores` : `${topic}: ${action}`;
+    ? `Compare Prices for ${topic} Across Stores` : `${topic}: ${action}`;
   return { ...page, title, description };
 }
 

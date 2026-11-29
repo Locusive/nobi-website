@@ -77,7 +77,7 @@ export async function prerenderShopNobiSearchPages({
   const publishedSearchPages = await writePrebuiltPages(plan, distDir, { privateDocumentPath });
   const changedTitleSlugs = publishedSearchPages.filter(page =>
     savedSearchTitleGroup(page.slug) === "treatment"
-    && page.title.startsWith("Compare ") && page.title.endsWith(" Prices Across Stores"))
+    && page.title.startsWith("Compare Prices for ") && page.title.endsWith(" Across Stores"))
     .map(page => page.slug);
   const manifestPath = join(__dirname, "..", "generated", "serp-title-changed-20261129.json");
   mkdirSync(dirname(manifestPath), { recursive: true });

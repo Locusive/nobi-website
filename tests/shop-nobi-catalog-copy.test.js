@@ -55,7 +55,7 @@ test("frozen saved-search cohort changes only qualified treatment titles", () =>
   const page = { ...pageWith(products), slug: "accent-tables", title: "Best Accent Tables from Top Stores" };
   const original = structuredClone(page);
   const treatment = withCatalogSearchCopy(page);
-  assert.equal(treatment.title, "Compare Accent Tables Prices Across Stores");
+  assert.equal(treatment.title, "Compare Prices for Accent Tables Across Stores");
   assert.equal(treatment.description, "Browse 2 listings for Accent Tables, including options from Store A and Store B. Compare product details and listed prices.");
   assert.deepEqual(page, original);
   assert.equal(withCatalogSearchCopy({ ...page, slug: "a-line-skirts" }).title, "Accent Tables: Compare Listings & Prices");

@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 import { fetchSearchPagesData, readApiBaseUrl } from "./shop-nobi-search-pages-api.js";
+import { savedSearchTitleGroup } from "./shop-nobi-serp-title-cohort.js";
 import { buildSearchPages, selectUsablePages } from "./shop-nobi-search-page-view.js";
 import { buildCategoryPages, countCategories, linkCategoryPages } from "./shop-nobi-category-page-view.js";
 import { buildBodumProductPage } from "./shop-nobi-bodum-product.js";
@@ -73,6 +74,14 @@ export async function prerenderShopNobiSearchPages({
   }
 
   const publishedSearchPages = await writePrebuiltPages(plan, distDir, { privateDocumentPath });
+  const changedTitleSlugs = publishedSearchPages.filter(page =>
+    savedSearchTitleGroup(page.slug) === "treatment"
+    && page.title.startsWith("Compare ") && page.title.endsWith(" Prices Across Stores"))
+    .map(page => page.slug);
+  const manifestPath = join(__dirname, "..", "generated", "serp-title-changed-20261129.json");
+  mkdirSync(dirname(manifestPath), { recursive: true });
+  writeFileSync(manifestPath, JSON.stringify({ generatedAt, slugs: changedTitleSlugs }, null, 2) + "\n");
+  console.log(`prerender-shop: changed ${changedTitleSlugs.length} frozen treatment titles.`);
   const giftGuides = buildGiftGuides(publishedSearchPages, generatedAt).slice(0, guideRoom);
   const editorialStories = await planEditorialGuideStories(giftGuides, fetchImageSize);
   const storySlugs = new Set(editorialStories.map(({ guide }) => guide.slug));

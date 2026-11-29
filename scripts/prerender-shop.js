@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 import { fetchSearchPagesData, readApiBaseUrl } from "./shop-nobi-search-pages-api.js";
+import { savedSearchTitleGroup } from "./shop-nobi-serp-title-cohort.js";
 import { buildSearchPages, selectUsablePages } from "./shop-nobi-search-page-view.js";
 import { buildCategoryPages, countCategories, linkCategoryPages } from "./shop-nobi-category-page-view.js";
 import { buildBodumProductPage } from "./shop-nobi-bodum-product.js";
@@ -36,7 +37,7 @@ const ShopNobiSitemapFile = "sitemap-shop.xml";
  * Fetches the page data and writes the prebuilt pages and listing files into the build output, keeping the
  * output within the file and redirect limits.
  *
- * @param {{apiBaseUrl: string, distDir: string, fileLimit?: number, redirectRuleLimit?: number, fetchImageSize?: Function}} options The settings.
+ * @param {{apiBaseUrl: string, distDir: string, fileLimit?: number, redirectRuleLimit?: number, fetchImageSize?: Function, apiFetchTiming?: {timeoutMs?: number, waitMs?: number}}} options The settings.
  * @returns {Promise<number>} How many search pages were written.
  */
 export async function prerenderShopNobiSearchPages({
@@ -48,8 +49,9 @@ export async function prerenderShopNobiSearchPages({
   fetchOffer = fetch,
   now = Date.now,
   privateDocumentPath,
+  apiFetchTiming,
 }) {
-  const { generatedAt, pages: fetchedPages, retired } = await fetchSearchPagesData(apiBaseUrl);
+  const { generatedAt, pages: fetchedPages, retired } = await fetchSearchPagesData(apiBaseUrl, apiFetchTiming);
   const fileRoom = countFileRoom(distDir, fileLimit);
   if (fileRoom < 1) throw new Error("No file room for the known product fallback");
   // Preserve the legacy small-file build behavior; production reserves space only when core pages still have room.
@@ -73,6 +75,14 @@ export async function prerenderShopNobiSearchPages({
   }
 
   const publishedSearchPages = await writePrebuiltPages(plan, distDir, { privateDocumentPath });
+  const changedTitleSlugs = publishedSearchPages.filter(page =>
+    savedSearchTitleGroup(page.slug) === "treatment"
+    && page.title.startsWith("Compare Prices for ") && page.title.endsWith(" Across Stores"))
+    .map(page => page.slug);
+  const manifestPath = join(__dirname, "..", "generated", "serp-title-changed-20261129.json");
+  mkdirSync(dirname(manifestPath), { recursive: true });
+  writeFileSync(manifestPath, JSON.stringify({ generatedAt, slugs: changedTitleSlugs }, null, 2) + "\n");
+  console.log(`prerender-shop: changed ${changedTitleSlugs.length} frozen treatment titles.`);
   const giftGuides = buildGiftGuides(publishedSearchPages, generatedAt).slice(0, guideRoom);
   const editorialStories = await planEditorialGuideStories(giftGuides, fetchImageSize);
   const storySlugs = new Set(editorialStories.map(({ guide }) => guide.slug));

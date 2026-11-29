@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { withCatalogSearchCopy } from "../scripts/shop-nobi-catalog-copy.js";
 import { withAuthoredSearchPageCopy } from "../scripts/shop-nobi-editorial-copy.js";
+import { savedSearchTitleGroup } from "../scripts/shop-nobi-serp-title-cohort.js";
 
 /** A normalized listing supplies facts without implying availability or a hands-on ranking. */
 function pageWith(products) {
@@ -41,6 +42,30 @@ for (const [name, products, title, description] of [
 test("long store labels are omitted rather than truncating a seller name", () => {
   const result = withCatalogSearchCopy(pageWith([{ storeName: "Long retailer name ".repeat(20) }]));
   assert.equal(result.description, "Browse 1 listing for Scarves. Check product details with the retailer.");
+});
+
+test("frozen saved-search cohort changes only qualified treatment titles", () => {
+  assert.equal(savedSearchTitleGroup("accent-tables"), "treatment");
+  assert.equal(savedSearchTitleGroup("a-line-skirts"), "control");
+  assert.equal(savedSearchTitleGroup("a-new-slug"), null);
+  const products = [
+    { storeName: "Store A", price: 30, currency: "USD" },
+    { storeName: "Store B", price: 40, currency: "USD" },
+  ];
+  const page = { ...pageWith(products), slug: "accent-tables", title: "Best Accent Tables from Top Stores" };
+  const original = structuredClone(page);
+  const treatment = withCatalogSearchCopy(page);
+  assert.equal(treatment.title, "Compare Prices for Accent Tables Across Stores");
+  assert.equal(treatment.description, "Browse 2 listings for Accent Tables, including options from Store A and Store B. Compare product details and listed prices.");
+  assert.deepEqual(page, original);
+  assert.equal(withCatalogSearchCopy({ ...page, slug: "a-line-skirts" }).title, "Accent Tables: Compare Listings & Prices");
+  assert.equal(withCatalogSearchCopy({ ...page, slug: "a-new-slug" }).title, "Accent Tables: Compare Listings & Prices");
+  assert.equal(withCatalogSearchCopy({ ...page, products: [products[0], { ...products[1], storeName: "store a" }] }).title,
+    "Accent Tables: Compare Listings & Prices");
+  assert.equal(withCatalogSearchCopy({ ...page, products: [products[0], { ...products[1], currency: "CAD" }] }).title,
+    "Accent Tables: Compare Listings & Prices");
+  assert.equal(withCatalogSearchCopy({ ...page, title: "Accent Tables: Choose Size" }).title,
+    "Accent Tables: Choose Size");
 });
 
 test("generic metadata completion preserves custom metadata, refreshed guidance and all shopping fields", () => {

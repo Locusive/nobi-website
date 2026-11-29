@@ -1,6 +1,7 @@
 // Publication copy for the API's generic search-page titles, derived only from displayed records.
 
 import { readGenericSearchTopic } from "./shop-nobi-search-topic.js";
+import { savedSearchTitleGroup } from "./shop-nobi-serp-title-cohort.js";
 const NamedStoreLimit = 2;
 const DescriptionLengthTarget = 200;
 
@@ -19,6 +20,16 @@ export function withCatalogSearchCopy(page) {
 
   const stores = uniqueStoreNames(products);
   const hasComparablePrices = products.filter(product => Number.isFinite(product.price) && product.price > 0 && product.currency).length > 1;
+  const pricedStoreCurrencyPairs = new Map();
+  for (const product of products) {
+    const store = typeof product.storeName === "string" ? product.storeName.trim().toLocaleLowerCase("en-US") : "";
+    if (!store || !Number.isFinite(product.price) || product.price <= 0
+        || typeof product.currency !== "string" || !/^[A-Z]{3}$/.test(product.currency)) continue;
+    const currency = product.currency.toUpperCase();
+    if (!pricedStoreCurrencyPairs.has(currency)) pricedStoreCurrencyPairs.set(currency, new Set());
+    pricedStoreCurrencyPairs.get(currency).add(store);
+  }
+  const comparableAcrossStores = [...pricedStoreCurrencyPairs.values()].some(names => names.size >= 2);
   const action = products.length === 1 ? "View Product Details"
     : hasComparablePrices ? "Compare Listings & Prices" : "Compare Product Details";
   const listingLabel = products.length === 1 ? "listing" : "listings";
@@ -28,7 +39,9 @@ export function withCatalogSearchCopy(page) {
   const namedDescription = `${opening}${coverage}. ${details}`;
   const description = namedDescription.length <= DescriptionLengthTarget
     ? namedDescription : `${opening}. ${details}`;
-  return { ...page, title: `${topic}: ${action}`, description };
+  const title = savedSearchTitleGroup(page.slug) === "treatment" && comparableAcrossStores
+    ? `Compare Prices for ${topic} Across Stores` : `${topic}: ${action}`;
+  return { ...page, title, description };
 }
 
 /** Removes generic ranking claims from related labels without changing their original search queries or routes. */

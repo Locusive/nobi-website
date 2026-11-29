@@ -6,12 +6,14 @@ import { setTimeout as wait } from "node:timers/promises";
 
 const DefaultApiBaseUrl = "https://api.nobi.ai";
 const SearchPagesRoute = "/v1/shop/pages";
-const FetchTimeoutMs = 60000;
+// A cold API response rebuild can take longer than a minute for the full page export.
+// Stay well inside Cloudflare Pages' 20-minute build limit, without accepting stale data.
+const FetchTimeoutMs = 180000;
 // The API caches its listing for ten minutes; allow another five for an ordinary rebuild.
 const MaximumListingAgeMs = 15 * 60 * 1000;
 const MaximumClockSkewMs = 60000;
 const FreshnessReadAttempts = 4;
-const FreshnessWaitMs = 2000;
+const FreshnessWaitMs = 30000;
 const GenerationTimePattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/;
 
 /**
@@ -26,15 +28,16 @@ export function readApiBaseUrl(env) {
 
 /**
  * Fetches current page data, allowing legitimate cached listings. Only an old, valid listing is retried, on the
- * same route, while the API finishes its background rebuild. All reads and waits share one minute.
+ * same route, while the API finishes its background rebuild. All reads and waits share three minutes.
  *
  * @param {string} apiBaseUrl The API base address.
+ * @param {{timeoutMs?: number, waitMs?: number}} options Bounded timing overrides for local tests.
  * @returns {Promise<{generatedAt: unknown, pages: object[], retired: object[]}>} When the API built the data, the live
  *     pages and the retired slugs.
  */
-export async function fetchSearchPagesData(apiBaseUrl) {
+export async function fetchSearchPagesData(apiBaseUrl, { timeoutMs = FetchTimeoutMs, waitMs = FreshnessWaitMs } = {}) {
   const routeUrl = `${apiBaseUrl.replace(/\/+$/, "")}${SearchPagesRoute}`;
-  const signal = AbortSignal.timeout(FetchTimeoutMs);
+  const signal = AbortSignal.timeout(timeoutMs);
   for (let attempt = 1; attempt <= FreshnessReadAttempts; attempt += 1) {
     const data = await readPageData(routeUrl, signal);
     const generatedAtMillis = readGenerationTime(data.generatedAt);
@@ -43,7 +46,7 @@ export async function fetchSearchPagesData(apiBaseUrl) {
     }
     if (attempt < FreshnessReadAttempts) {
       console.warn(`prerender-shop: old API listing (${data.generatedAt}); waiting for its background rebuild.`);
-      await wait(FreshnessWaitMs, undefined, { signal });
+      await wait(waitMs, undefined, { signal });
     }
   }
   throw new Error(`The API page listing is older than 15 minutes after ${FreshnessReadAttempts} reads; the build stops.`);

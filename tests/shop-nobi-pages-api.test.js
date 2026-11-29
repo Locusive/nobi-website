@@ -4,6 +4,7 @@ import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fetchSearchPagesData } from "../scripts/shop-nobi-search-pages-api.js";
+import { checkShopNobiPagesReady } from "../scripts/check-shop-nobi-pages-ready.js";
 import { prerenderShopNobiSearchPages } from "../scripts/prerender-shop.js";
 import { ListingFiles, makeDistCopy, readOriginal } from "./shop-nobi-test-build.js";
 
@@ -40,7 +41,7 @@ test("wait for a fresh listing after the API first serves its previous cached an
   const currentExport = pageExport(0);
   const server = await startExportServer([pageExport(60, PreviousTitle), currentExport]);
   try {
-    const result = await fetchSearchPagesData(server.url);
+    const result = await fetchSearchPagesData(server.url, { waitMs: 1 });
     assert.deepEqual(result, currentExport, "Use the current copy and unchanged product objects, never the stale title.");
     assert.deepEqual(server.requestPaths, ["/v1/shop/pages", "/v1/shop/pages"], "Read the same route without a cache-bypass query.");
   } finally {
@@ -53,7 +54,7 @@ test("stop a persistently stale build before writing pages, feeds or redirects",
   const folder = makeDistCopy();
   try {
     await assert.rejects(
-      prerenderShopNobiSearchPages({ apiBaseUrl: server.url, distDir: folder }),
+      prerenderShopNobiSearchPages({ apiBaseUrl: server.url, distDir: folder, apiFetchTiming: { waitMs: 1 } }),
       /older than 15 minutes after 4 reads/,
     );
     assert.deepEqual(server.requestPaths, Array(4).fill("/v1/shop/pages"));
@@ -85,5 +86,38 @@ test("accept a legitimate cached listing without forcing regeneration", async ()
     assert.deepEqual(server.requestPaths, ["/v1/shop/pages"]);
   } finally {
     await server.close();
+  }
+});
+
+test("scheduled deploy preflight accepts a current complete listing and rejects an empty one", async () => {
+  for (const pages of [pageExport(0).pages, []]) {
+    const server = await startExportServer([{ ...pageExport(0), pages }]);
+    try {
+      if (pages.length) {
+        assert.equal((await checkShopNobiPagesReady(server.url)).pageCount, 1);
+      } else {
+        await assert.rejects(checkShopNobiPagesReady(server.url), /no eligible pages/);
+      }
+      assert.deepEqual(server.requestPaths, ["/v1/shop/pages"]);
+    } finally {
+      await server.close();
+    }
+  }
+});
+
+test("one slow API response remains bounded by the shared fetch timeout", async () => {
+  const server = createServer((_request, response) => {
+    setTimeout(() => {
+      response.writeHead(200, { "content-type": "application/json" });
+      response.end(JSON.stringify(pageExport(0)));
+    }, 80);
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const url = `http://127.0.0.1:${server.address().port}`;
+  try {
+    await assert.rejects(fetchSearchPagesData(url, { timeoutMs: 20 }), /abort|timeout/i);
+    assert.equal((await fetchSearchPagesData(url, { timeoutMs: 200 })).pages.length, 1);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
   }
 });

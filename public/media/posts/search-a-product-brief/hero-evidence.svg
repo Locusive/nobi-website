@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Three product briefs, two leads, one honest miss</title>
+  <desc id="desc">An illustrated field-note cover showing a perfume gift and blender as candidate leads, and a technical field pack as a held match.</desc>
+  <rect width="1200" height="675" fill="#f5f0e8"/>
+  <path d="M0 0h1200v150H0z" fill="#302b3d"/>
+  <circle cx="1120" cy="74" r="110" fill="#493e5f"/>
+  <circle cx="1120" cy="74" r="66" fill="#5e4a78"/>
+  <text x="62" y="53" fill="#d8c7ed" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="3">SHOP NOBI  /  FIELD NOTE</text>
+  <text x="62" y="111" fill="#fffdf8" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700">Three briefs. Two leads. One honest miss.</text>
+  <text x="62" y="197" fill="#4b4253" font-family="Arial, Helvetica, sans-serif" font-size="21">Real product constraints changed what we could responsibly recommend.</text>
+
+  <g transform="translate(62 235)">
+    <rect width="340" height="338" rx="18" fill="#fffdf9" stroke="#d8d0c6" stroke-width="2"/>
+    <rect x="22" y="22" width="296" height="160" rx="13" fill="#eee4ec"/>
+    <path d="M135 95h72v74h-72z" fill="#c3a4b2" stroke="#7f6475" stroke-width="3"/>
+    <path d="M149 74h44v21h-44z" fill="#8a6c7e"/>
+    <path d="M145 118h52" stroke="#fff9f8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M154 133h34" stroke="#fff9f8" stroke-width="3" stroke-linecap="round"/>
+    <text x="24" y="226" fill="#7c526a" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" letter-spacing="1.4">BRIEF 01</text>
+    <text x="24" y="263" fill="#302b3d" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700">Beauty gift under $30</text>
+    <rect x="24" y="285" width="142" height="32" rx="16" fill="#e2f0e7"/>
+    <text x="43" y="307" fill="#256346" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">CANDIDATE</text>
+  </g>
+
+  <g transform="translate(430 235)">
+    <rect width="340" height="338" rx="18" fill="#fffdf9" stroke="#d8d0c6" stroke-width="2"/>
+    <rect x="22" y="22" width="296" height="160" rx="13" fill="#e3e9e5"/>
+    <path d="M130 64h80l-12 88h-56z" fill="#8ba49e" stroke="#526e68" stroke-width="3"/>
+    <path d="M139 75h62" stroke="#d7e4df" stroke-width="3"/>
+    <path d="M150 98h40M148 119h44" stroke="#d7e4df" stroke-width="3"/>
+    <path d="M152 152h36v15h-36z" fill="#526e68"/>
+    <text x="24" y="226" fill="#4f7168" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" letter-spacing="1.4">BRIEF 02</text>
+    <text x="24" y="263" fill="#302b3d" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700">Blender, tested at $200</text>
+    <rect x="24" y="285" width="142" height="32" rx="16" fill="#e2f0e7"/>
+    <text x="43" y="307" fill="#256346" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">CANDIDATE</text>
+  </g>
+
+  <g transform="translate(798 235)">
+    <rect width="340" height="338" rx="18" fill="#fffdf9" stroke="#d8d0c6" stroke-width="2"/>
+    <rect x="22" y="22" width="296" height="160" rx="13" fill="#e5e4ed"/>
+    <path d="M136 74c4-21 21-31 34-31s30 10 34 31l10 84h-88z" fill="#7c7d96" stroke="#4a4d6d" stroke-width="3"/>
+    <path d="M144 94h52v40h-52z" fill="#9da0b4" stroke="#4a4d6d" stroke-width="3"/>
+    <path d="M131 93l-14 49M209 93l14 49" stroke="#4a4d6d" stroke-width="7" stroke-linecap="round"/>
+    <text x="24" y="226" fill="#5e607e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" letter-spacing="1.4">BRIEF 03</text>
+    <text x="24" y="263" fill="#302b3d" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700">37L tactical field pack</text>
+    <rect x="24" y="285" width="126" height="32" rx="16" fill="#f6e8d8"/>
+    <text x="50" y="307" fill="#8d5429" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">ON HOLD</text>
+  </g>
+
+  <text x="62" y="630" fill="#645c66" font-family="Arial, Helvetica, sans-serif" font-size="18">Specificity helps find a fit — and makes an unsupported match easier to spot.</text>
+</svg>

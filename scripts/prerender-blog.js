@@ -372,6 +372,7 @@ function buildHeadInjection(meta, slug) {
   // description here or they end up duplicated in the rendered HTML.
   const tags = [
     `<link rel="canonical" href="${htmlEscape(url)}">`,
+    `<meta name="robots" content="index, follow, max-image-preview:large">`,
     // Advertise the clean-markdown copy of this page. AI fetchers that
     // prefer plain text over a JS-rendered DOM can follow this instead.
     `<link rel="alternate" type="text/markdown" href="${htmlEscape(url)}.md">`,

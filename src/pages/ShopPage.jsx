@@ -1,6 +1,7 @@
 // src/pages/ShopPage.jsx
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { LiveSearchAnchor, watchLandingOutcomes } from "../utils/shopNobiLandingExperiment";
+import { focusRootSearch, rootSearchVariant, watchRootSearch } from "../utils/shopNobiRootSearchCta";
 import { useLocation } from "react-router-dom";
 import ShopNobiProductPageContent from "../components/shopNobi/ShopNobiProductPageContent";
 import { hasCurrentProductOffers, withoutProductPrices } from "../utils/shopNobiProductPage";
@@ -37,7 +38,9 @@ export default function ShopPage({ prebuiltContent: builtContent = null }) {
   const slotRef = useRef(null);
   const assistantHasMounted = useAdoptedAssistantContainer(slotRef);
   const liveResultsHaveDrawn = useLiveResultsHaveDrawn();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const isEmptyRoot = pathname.replace(/\/$/, "") === "/shop" && !new URLSearchParams(search).has("q");
+  const [rootVariant, setRootVariant] = useState(null);
   const embeddedContent = useMemo(() => readEmbeddedPrebuiltContent(pathname), [pathname]);
   const originalContent = builtContent || embeddedContent;
   const [offerClock, setOfferClock] = useState(Date.now);
@@ -51,6 +54,12 @@ export default function ShopPage({ prebuiltContent: builtContent = null }) {
   }, [originalContent, isProductPage]);
   useEffect(() => prebuiltContent?.kind === PrebuiltContentKind.SearchPage
     ? watchLandingOutcomes(prebuiltContent.data) : undefined, [prebuiltContent]);
+  useEffect(() => {
+    if (!isEmptyRoot) return undefined;
+    const variant = rootSearchVariant();
+    setRootVariant(variant);
+    return watchRootSearch(variant);
+  }, [isEmptyRoot]);
   const place = choosePrebuiltContentPlace(prebuiltContent?.kind, { assistantHasMounted, liveResultsHaveDrawn });
 
   useSEO(prebuiltContent ? buildPrebuiltContentSeo(prebuiltContent) : ShopNobiPageSeo);
@@ -61,6 +70,12 @@ export default function ShopPage({ prebuiltContent: builtContent = null }) {
         <Nav active="shop" pinned={false} />
       </header>
       {place === PrebuiltContentPlace.AboveSearch && <PrebuiltContent content={prebuiltContent} />}
+      {isEmptyRoot && rootVariant === "nudge" && !liveResultsHaveDrawn && (
+        <div className="shop-nobi-root-search-nudge">
+          <p>Have a budget or a must-have? Describe it in your search.</p>
+          <a href={`#${LiveSearchAnchor}`} onClick={event => focusRootSearch(event, rootVariant)}>Start a specific search ↓</a>
+        </div>
+      )}
       <div id={LiveSearchAnchor} ref={slotRef} className={prebuiltContent?.kind === PrebuiltContentKind.CategoryPage && place === PrebuiltContentPlace.BelowSearch ? CategorySearchClass : undefined} />
       {prebuiltContent?.kind === PrebuiltContentKind.SearchPage && prebuiltContent.data.slug === "audio-components" && <div className="mx-auto max-w-6xl px-4 pb-8 text-black dark:text-white"><AudioBuyingGuide /></div>}
       {prebuiltContent?.kind === PrebuiltContentKind.SearchPage && prebuiltContent.data.slug === "duvet-covers" && <p className="mx-auto max-w-6xl px-4 pb-8 text-black dark:text-white"><a className="underline" href="/tools/duvet-cover-size">Compare cover and insert dimensions</a> before choosing an exact size.</p>}

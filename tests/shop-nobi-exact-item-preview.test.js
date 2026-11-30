@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { onRequest } from '../functions/shop/item/[variantId].js';
 
@@ -8,6 +9,11 @@ const shell = `<!doctype html><html><head><title>Nobi corporate</title>
 <meta name="description" content="Corporate"><meta property="og:url" content="https://nobi.ai">
 <meta property="og:title" content="Corporate"><meta property="og:image" content="https://nobi.ai/og-image.png">
 <meta name="twitter:title" content="Corporate"></head><body><div id="root"></div><script src="/assets/app.js"></script></body></html>`;
+
+test('Pages invokes the function only for the exact-item route and its existing product middleware', () => {
+  const routes = JSON.parse(readFileSync(new URL('../public/_routes.json', import.meta.url)));
+  assert.deepEqual(routes.include, ['/shop/p/*', '/shop/item/*']);
+});
 
 function context(path = `/shop/item/${id}`, method = 'GET') {
   let assetCalls = 0;
@@ -45,7 +51,7 @@ test('exact item HTML gives crawlers truthful metadata and preserves the SPA', a
   assert.match(html, /<title>Brooks &amp; Ghost &lt;Max&gt; &quot;4&quot; \| Shop Nobi<\/title>/);
   assert.match(html, new RegExp(`<meta property="og:url" content="https://nobi.ai/shop/item/${id}">`));
   assert.match(html, /<meta property="og:image" content="https:\/\/cdn.shopify.com\/ghost.webp\?a=1&amp;b=2">/);
-  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+  assert.doesNotMatch(html, /<meta name="robots"/);
   assert.doesNotMatch(html, /Corporate|og:url" content="https:\/\/nobi.ai"/);
   assert.match(html, /<div id="root"><\/div><script src="\/assets\/app.js"><\/script>/);
   assert.doesNotMatch(html, /utm_source=facebook/); // Query tags stay on the address, not the canonical.

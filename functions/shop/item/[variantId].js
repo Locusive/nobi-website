@@ -30,7 +30,6 @@ function exactItemHead(card, path) {
   return [
     `<title>${escapeHtml(title)}</title>`,
     `<link rel="canonical" href="${escapeHtml(canonical)}">`,
-    '<meta name="robots" content="noindex, nofollow">',
     `<meta name="description" content="${escapeHtml(description)}">`,
     `<meta property="og:type" content="${card ? 'product' : 'website'}">`,
     `<meta property="og:url" content="${escapeHtml(canonical)}">`,
@@ -47,7 +46,7 @@ function exactItemHead(card, path) {
 function withExactItemHead(html, card, path) {
   // The static index contains corporate OG tags. Remove them so crawlers do not
   // choose the wrong object when they do not execute the client application.
-  const obsolete = /^(?:description|robots|twitter:card|twitter:title|twitter:description|twitter:image|og:type|og:url|og:title|og:description|og:image|og:image:width|og:image:height)$/;
+  const obsolete = /^(?:description|twitter:card|twitter:title|twitter:description|twitter:image|og:type|og:url|og:title|og:description|og:image|og:image:width|og:image:height)$/;
   return html
     .replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi, '')
     .replace(/<meta\b[^>]*>/gi, tag => {
@@ -63,7 +62,7 @@ async function currentCard(variantId, productFetch) {
   const timeout = setTimeout(() => controller.abort(), ProductTimeoutMs);
   try {
     const response = await productFetch(`${ApiOrigin}/v1/shop/products/${variantId}`, {
-      method: 'GET', signal: controller.signal, redirect: 'error',
+      method: 'GET', signal: controller.signal, redirect: 'manual',
       headers: { Accept: 'application/json' },
     });
     if (!response.ok) return null;

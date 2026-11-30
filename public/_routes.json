@@ -1,1 +1,1 @@
-{"version":1,"include":["/shop/p/*"],"exclude":[]}
+{"version":1,"include":["/shop/p/*","/shop/item/*"],"exclude":[]}

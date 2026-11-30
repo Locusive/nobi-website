@@ -24,6 +24,7 @@ import { DuvetSizeSeo } from "../src/utils/duvetSize.js";
 import { UsbCPowerSeo } from "../src/utils/usbCPower.js";
 import { PhoneCaseSeo } from "../src/utils/phoneCaseChecklist.js";
 import { GiftBudgetSeo } from "../src/utils/giftBudget.js";
+import { SearchFromLinkSeo } from "../src/utils/searchFromLink.js";
 import { GiftGuidesSeo } from "../src/content/giftGuides.js";
 import { GiftChooserSeo } from "../src/content/giftChooserProducts.js";
 
@@ -52,6 +53,7 @@ const PAGES = [
   UsbCPowerSeo,
   PhoneCaseSeo,
   GiftBudgetSeo,
+  SearchFromLinkSeo,
   GiftGuidesSeo,
   {
     path: "/", title: "Nobi: Modern Site Search That Converts",

@@ -1,6 +1,7 @@
 // src/pages/ShopPage.jsx
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { LiveSearchAnchor, watchLandingOutcomes } from "../utils/shopNobiLandingExperiment";
+import { watchSearchFromLinkOutcomes } from "../utils/searchFromLink.js";
 import { focusRootSearch, rootSearchVariant, watchRootSearch } from "../utils/shopNobiRootSearchCta";
 import { useLocation } from "react-router-dom";
 import ShopNobiProductPageContent from "../components/shopNobi/ShopNobiProductPageContent";
@@ -54,6 +55,8 @@ export default function ShopPage({ prebuiltContent: builtContent = null }) {
   }, [originalContent, isProductPage]);
   useEffect(() => prebuiltContent?.kind === PrebuiltContentKind.SearchPage
     ? watchLandingOutcomes(prebuiltContent.data) : undefined, [prebuiltContent]);
+  useEffect(() => new URLSearchParams(search).get("nobi_tool") === "search_from_link"
+    ? watchSearchFromLinkOutcomes() : undefined, [search]);
   useEffect(() => {
     if (!isEmptyRoot) return undefined;
     const variant = rootSearchVariant();

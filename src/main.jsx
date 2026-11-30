@@ -33,6 +33,7 @@ const DuvetCoverSize = lazy(() => import("./pages/DuvetCoverSize.jsx"));
 const UsbCPowerCheck = lazy(() => import("./pages/UsbCPowerCheck.jsx"));
 const PhoneCaseCheck = lazy(() => import("./pages/PhoneCaseCheck.jsx"));
 const GiftBudget = lazy(() => import("./pages/GiftBudget.jsx"));
+const SearchFromLink = lazy(() => import("./pages/SearchFromLink.jsx"));
 const GiftGuides = lazy(() => import("./pages/GiftGuides.jsx"));
 const ShopGiftGuide = lazy(() => import("./pages/ShopGiftGuide.jsx"));
 const GiftChooser = lazy(() => import("./pages/GiftChooser.jsx"));
@@ -137,6 +138,7 @@ function App() {
           <Route path="/tools/usb-c-power-check" element={<UsbCPowerCheck />} />
           <Route path="/tools/phone-case-check" element={<PhoneCaseCheck />} />
           <Route path="/tools/gift-budget" element={<GiftBudget />} />
+          <Route path="/tools/search-from-link" element={<SearchFromLink />} />
           <Route path="/gift-guides" element={<GiftGuides />} />
           <Route path="/gift-guides/:slug" element={<ShopGiftGuide />} />
           <Route path="/tools/gift-chooser" element={<GiftChooser />} />

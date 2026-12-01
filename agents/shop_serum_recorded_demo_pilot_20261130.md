@@ -1,6 +1,6 @@
 # Recorded search demo pilot — November 30, 2026
 
-Status: implemented locally; production and outside distribution must be verified separately.
+Status: production page and one company-owned Threads placement **live**. Outside shopper use is **unmeasured**.
 
 ## Placement and source
 
@@ -19,6 +19,16 @@ Status: implemented locally; production and outside distribution must be verifie
 - Operator verification must set `sessionStorage.nobi_smoke_test_token` to a unique test value before the page loads. The existing event endpoint drops smoke events; never count operator page opens as outside visits.
 - Read once at 24 hours and 7 days after the first external distribution. A launch is the page and tagged placement becoming public; success requires outside landings plus at least one independently entered search. Merchant click intent is a stronger but separate signal.
 
-## Release gate
+## Launch receipt
 
-Verify the reviewed source diff, focused tests and Vite build; verify the Cloudflare preview asset and route; merge/deploy through normal source control without manually starting GitHub CI. Then check the canonical production route, video playback and smoke-tagged event readback. Publish one externally tagged link only after those checks and a fresh product-page read. A public route alone is not a distribution launch.
+- Website PR [#648](https://github.com/Locusive/nobi-website/pull/648) merged as `c392692470da726feefab806e7843954b8723476`; Cloudflare production deployment `4d4e1ff2-0dd6-4dcd-9f8b-27d76b399641` succeeded. Focused tests (3/3) and Vite build passed. No GitHub CI or model-backed search was run for the pilot.
+- Canonical destination: `https://nobi.ai/shop?demo=serum-search-20261130&utm_source=threads&utm_medium=organic_social&utm_campaign=serum_demo_20261130`. Production route returned HTTP 200. The MP4 and poster returned HTTP 200, and a 390-pixel production hidden-tab check showed a visible teaser, an opened dialog, and real MP4 playback. The operator did not submit a search.
+- Public company post: [Shop Nobi on Threads](https://www.threads.com/@shopnobiai/post/DgZBCCTjUo4), observed live by **2026-12-01 03:30 UTC**. Its copy asks for a product request that is hard to express with filters, describes the Nov 30 serum query → product card → Buy recording, states that the later after-fix answer is a separate labeled session, discloses the earlier inconsistent reply, and says “I work on Shop Nobi, and we may earn a commission.” Native readback showed the attached video and a clickable `l.threads.com` anchor decoding to the exact canonical destination above. A cold public GET returned HTTP 200 with the company handle, copy, video marker, and campaign tag. One Post click was made.
+- At posting, the profile showed 0 followers and 7,267 recent profile/reply views. Those are **not** this post's reach, outside visits, or shopper actions. The owned posting tab and lease were independently verified absent after publication.
+
+## Outcome readout
+
+- Launch baseline at **2026-12-01 03:30 UTC**: no independent shopper count established. Automated operator visits were filtered and must not be spoofed into events. Do not interpret missing beacons as zero external use.
+- First full 24-hour read: no earlier than **2026-12-02 03:30 UTC**; 7-day read: no earlier than **2026-12-08 03:30 UTC**. Read native post views and first-party campaign events separately. Success is at least one outside landing followed by a shopper-entered search; video plays and merchant-click intent are separate stronger measures. Preserve the original post and do not repeat it for a readout.
+- Filter `locusive.nobi.events` on `created_at >= TIMESTAMP('2026-12-01 03:30:00+00')`, `name IN ('Shop Nobi Recorded Demo Landing','Shop Nobi Recorded Demo Play','Shop Nobi Recorded Demo Outcome')`, `JSON_VALUE(details, '$.experimentId') = 'shop-serum-recorded-demo-20261130'`, `utm_source=threads`, `utm_medium=organic_social`, `utm_campaign=serum_demo_20261130`, and `is_excluded_from_analytics=FALSE`. Group by `name`, `JSON_VALUE(details, '$.outcome')`, and count distinct `JSON_VALUE(details, '$.landingVisitId')`; exclude known operator/smoke IDs and bots. Do not count `buy-dialog-opened` as retailer arrival or `merchant-click-intent` as an order.
+- A read-only BigQuery dry run at **2026-12-01 03:33 UTC** estimated an upper bound of **313,395,833 bytes** for the full campaign query against `locusive.nobi.events`, despite its daily `created_at` partition. Its `shop_nobi_event_fields` projection has `utm_source` but no campaign/experiment/outcome/visit ID columns; the source-filtered, day-pruned query still estimated **30,982,812 bytes**. The existing `daily_event_counts` table would scan only **1,482,212 bytes**, but has no campaign, source, outcome, visit ID or operator-exclusion dimensions. A capped read of that aggregate was rejected by BigQuery because its minimum billed block is **10,485,760 bytes**, above the existing **10,000,000-byte** cap. No count was returned. Outside landings, plays, entered searches and click intents remain **unmeasured**, not zero. A campaign/outcome/visit-level aggregate with exclusion flags is the least costly durable fix; alternately, approve a specifically bounded raw partition read before reporting an outcome.

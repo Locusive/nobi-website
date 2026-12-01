@@ -247,6 +247,20 @@ test("the terms let agents search through our connector and forbid keeping the r
   }
 });
 
+test("the terms allow an agent only for a person looking for a product, and let us block anyone for any reason", () => {
+  const terms = bodyText(readPage("terms.html"));
+  for (const rule of [
+    "must serve a specific person who is looking for a product",
+    "Build, fill or check your own catalog",
+    "Find, match or identify products for your own app",
+    "Test, measure, monitor, probe, survey or research the Service",
+    "Send junk, nonsense or repeated searches",
+    "for any reason or for no reason, with or without notice. We do not have to explain why",
+  ]) {
+    assert.ok(terms.includes(rule), `The terms say: ${rule}`);
+  }
+});
+
 test("the terms hold an agent to identifying itself, claim our usage data for model training, and let us block abuse", () => {
   const terms = bodyText(readPage("terms.html"));
   for (const clause of [

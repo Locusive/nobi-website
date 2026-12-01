@@ -5,7 +5,7 @@ import PageLayout from "../components/PageLayout";
 
 const LEGAL_NAME = "Locusive, Inc. d/b/a Nobi";
 const SHORT_NAME = "Nobi";
-const EFFECTIVE = "November 3, 2026";
+const EFFECTIVE = "December 1, 2026";
 const CONTACT = "legal@nobi.ai";
 
 export default function Terms() {
@@ -136,6 +136,18 @@ export default function Terms() {
             <li>Use what it receives only to answer the request it was given, within the limits in Section 25 on what may not be built from Shop Nobi’s results.</li>
           </ul>
           <p>
+            Every search or other request an agent sends must serve a specific person who is looking for
+            a product, and must come from that person’s own request to find it. An agent may not reach
+            the Service for any other purpose, including to:
+          </p>
+          <ul>
+            <li>Build, fill or check your own catalog, product feed, index or list of stores or products;</li>
+            <li>Find, match or identify products for your own app, website, service or agent;</li>
+            <li>Test, measure, monitor, probe, survey or research the Service, or include it in a scan or benchmark;</li>
+            <li>Send searches no person asked for, including searches made up by the agent itself or run in bulk, on a schedule or in a loop;</li>
+            <li>Send junk, nonsense or repeated searches, or questions that have nothing to do with finding a product to buy.</li>
+          </ul>
+          <p>
             If you run, deploy or instruct an agent, everything it does under these Terms counts as
             something you did yourself, and you are responsible for it.
           </p>
@@ -262,6 +274,12 @@ export default function Terms() {
             anyone who uses it at risk, or reaching it in a way we have not permitted. Because Shop Nobi
             needs no account, this includes blocking a request, a client, an agent, an address or a
             network. We may investigate what happened and keep a record of it.
+          </p>
+          <p>
+            Separately, we may refuse, limit, block or remove any person, agent, client, address or
+            network from Shop Nobi or any part of the Service that needs no account, at any time, for
+            any reason or for no reason, with or without notice. We do not have to explain why, and we
+            have no liability to you for doing so.
           </p>
           <p>
             You agree that money damages alone would not repair a breach of Section 4 (AI Agents &

@@ -16,20 +16,39 @@ body:has(.shop-nobi-search-landing) #nobi-app-container [id^="Chatbot_userInputC
   display: none !important;
 }
 
-.shop-nobi-recorded-demo {
-  max-width: 1180px;
-  margin: 28px auto 12px;
-  padding: 28px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 34px;
+.shop-nobi-recorded-demo-prompt {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 40;
+  display: flex;
   align-items: center;
-  border: 1px solid #e4e2f0;
-  border-radius: 24px;
-  background: #f9f8ff;
+  gap: 12px;
+  max-width: 320px;
+  padding: 12px 16px;
+  border: 1px solid #d9d2f6;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 30px #1b124126;
+  color: #171525;
+  text-align: left;
+  cursor: pointer;
+}
+.shop-nobi-recorded-demo-prompt strong, .shop-nobi-recorded-demo-prompt small { display: block; }
+.shop-nobi-recorded-demo-prompt small { margin-top: 3px; color: #5b556d; font-size: 12px; }
+.shop-nobi-recorded-demo-play { color: #6240d7; font-size: 24px; }
+.shop-nobi-recorded-demo-dialog {
+  width: min(760px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  box-shadow: 0 20px 80px #100b2a66;
   color: #171525;
 }
-
+.shop-nobi-recorded-demo-dialog::backdrop { background: #100b2acc; }
+.shop-nobi-recorded-demo-dialog-content { padding: 24px; overflow: auto; max-height: calc(100vh - 32px); }
+.shop-nobi-recorded-demo-close { float: right; border: 0; background: transparent; font-size: 28px; cursor: pointer; }
 .shop-nobi-recorded-demo-eyebrow {
   color: #5d4caa;
   font-size: 13px;
@@ -38,21 +57,21 @@ body:has(.shop-nobi-search-landing) #nobi-app-container [id^="Chatbot_userInputC
   text-transform: uppercase;
 }
 
-.shop-nobi-recorded-demo h1 {
+.shop-nobi-recorded-demo-dialog h2 {
   margin: 10px 0 14px;
-  font-size: clamp(26px, 3vw, 39px);
+  font-size: clamp(24px, 3vw, 32px);
   line-height: 1.1;
   font-weight: 700;
 }
 
-.shop-nobi-recorded-demo p { margin: 0 0 14px; line-height: 1.5; }
-.shop-nobi-recorded-demo .shop-nobi-recorded-demo-note { color: #514d62; font-size: 14px; }
-.shop-nobi-recorded-demo a { color: #4f2bb8; font-weight: 700; text-decoration: underline; }
-.shop-nobi-recorded-demo video { display: block; width: 100%; height: auto; border-radius: 12px; background: #101122; }
-.shop-nobi-recorded-demo-media p { margin: 8px 0 0; color: #514d62; font-size: 13px; }
+.shop-nobi-recorded-demo-dialog p { margin: 0 0 14px; line-height: 1.5; }
+.shop-nobi-recorded-demo-dialog .shop-nobi-recorded-demo-note { margin-top: 12px; color: #514d62; font-size: 14px; }
+.shop-nobi-recorded-demo-dialog a { color: #4f2bb8; font-weight: 700; text-decoration: underline; }
+.shop-nobi-recorded-demo-dialog video { display: block; width: 100%; height: auto; border-radius: 12px; background: #101122; }
 
 @media (max-width: 800px) {
-  .shop-nobi-recorded-demo { margin: 16px; padding: 20px; grid-template-columns: 1fr; gap: 16px; }
+  .shop-nobi-recorded-demo-prompt { left: 16px; right: 16px; bottom: 16px; max-width: none; }
+  .shop-nobi-recorded-demo-dialog-content { padding: 18px; }
 }
 
 .shop-nobi-root-search-nudge {

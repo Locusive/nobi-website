@@ -16,6 +16,7 @@ export default function RecordedSearchDemo() {
         <span><strong>See a real Shop Nobi search</strong><small>15-second recorded example · Nov 30</small></span>
       </button>
       <dialog ref={dialogRef} className="shop-nobi-recorded-demo-dialog" aria-labelledby="shop-nobi-recorded-demo-title"
+        onClose={() => videoRef.current?.pause()}
         onClick={event => { if (event.target === dialogRef.current) close(); }}>
         <div className="shop-nobi-recorded-demo-dialog-content">
           <button type="button" className="shop-nobi-recorded-demo-close" onClick={close} aria-label="Close recorded example">×</button>

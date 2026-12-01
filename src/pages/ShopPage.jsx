@@ -3,10 +3,12 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { LiveSearchAnchor, watchLandingOutcomes } from "../utils/shopNobiLandingExperiment";
 import { watchSearchFromLinkOutcomes } from "../utils/searchFromLink.js";
 import { focusRootSearch, rootSearchVariant, watchRootSearch } from "../utils/shopNobiRootSearchCta";
+import { isRecordedDemoLanding, startRecordedDemo, watchRecordedDemoOutcomes } from "../utils/shopNobiRecordedDemo.js";
 import { useLocation } from "react-router-dom";
 import ShopNobiProductPageContent from "../components/shopNobi/ShopNobiProductPageContent";
 import { hasCurrentProductOffers, withoutProductPrices } from "../utils/shopNobiProductPage";
 import AudioBuyingGuide from "../components/shopNobi/AudioBuyingGuide";
+import RecordedSearchDemo from "../components/shopNobi/RecordedSearchDemo";
 import Nav from "../components/home/Nav";
 import AddYourStoreLink from "../components/shopNobi/AddYourStoreLink";
 import ShopNobiCategoryPageContent from "../components/shopNobi/ShopNobiCategoryPageContent";
@@ -40,7 +42,8 @@ export default function ShopPage({ prebuiltContent: builtContent = null }) {
   const assistantHasMounted = useAdoptedAssistantContainer(slotRef);
   const liveResultsHaveDrawn = useLiveResultsHaveDrawn();
   const { pathname, search } = useLocation();
-  const isEmptyRoot = pathname.replace(/\/$/, "") === "/shop" && !new URLSearchParams(search).has("q");
+  const isRecordedDemo = isRecordedDemoLanding(pathname, search);
+  const isEmptyRoot = pathname.replace(/\/$/, "") === "/shop" && !new URLSearchParams(search).has("q") && !isRecordedDemo;
   const [rootVariant, setRootVariant] = useState(null);
   const embeddedContent = useMemo(() => readEmbeddedPrebuiltContent(pathname), [pathname]);
   const originalContent = builtContent || embeddedContent;
@@ -58,6 +61,10 @@ export default function ShopPage({ prebuiltContent: builtContent = null }) {
   useEffect(() => new URLSearchParams(search).get("nobi_tool") === "search_from_link"
     ? watchSearchFromLinkOutcomes() : undefined, [search]);
   useEffect(() => {
+    if (isRecordedDemo) startRecordedDemo();
+    return watchRecordedDemoOutcomes();
+  }, [isRecordedDemo, search]);
+  useEffect(() => {
     if (!isEmptyRoot) return undefined;
     const variant = rootSearchVariant();
     setRootVariant(variant);
@@ -73,6 +80,7 @@ export default function ShopPage({ prebuiltContent: builtContent = null }) {
         <Nav active="shop" pinned={false} />
       </header>
       {place === PrebuiltContentPlace.AboveSearch && <PrebuiltContent content={prebuiltContent} />}
+      {isRecordedDemo && <RecordedSearchDemo />}
       {isEmptyRoot && rootVariant === "nudge" && !liveResultsHaveDrawn && (
         <div className="shop-nobi-root-search-nudge">
           <p>Have a budget or a must-have? Describe it in your search.</p>

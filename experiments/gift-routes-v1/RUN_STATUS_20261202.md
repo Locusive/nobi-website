@@ -16,3 +16,11 @@
 - Cloud SQL Query Insights `execution_time` values are **nanoseconds**. The largest inspected `never_filled` hydration query rose only 2.36 seconds aggregate in the 35-minute window; an earlier 2,356-second interpretation was wrong and was retracted. It is not a justified page-route repair target.
 
 Keep PR #652 unmerged until the ordinary preview build succeeds and the public treatment plus exposure/submit events are independently verified. Do not count the live gift-routes page as acquired traffic until tagged arrivals are observed.
+
+## Second live treatment: answer-first coffee guide
+
+- Public page: https://nobi-gift-routes.pages.dev/coffee-gift/ (HTTP 200, public bytes match source).
+- Cloudflare Pages direct-upload receipt: `https://26a2ff54.nobi-gift-routes.pages.dev`, source commit `521cc0e`. The existing gift chooser links to the guide, and the sitemap lists both URLs.
+- The guide asks four practical questions before showing the same verified coffee-machine search. Its early and after-checklist links use `utm_source=coffee_gift_guide`, `utm_medium=organic_guide`, `utm_campaign=small_kitchen_v1_20261202`, with distinct `utm_content`. The Shop Nobi search returned HTTP 200 before publication.
+- IndexNow accepted the exact guide URL with HTTP 200. This is a crawl-submission receipt, not evidence of indexing, search impressions, or shopper visits.
+- Initial non-excluded Shop Nobi event read since 2026-12-03 02:25 UTC: **0 distinct tagged saved-search visits; 0 product-click events**. The first result is therefore a live placement with no observed downstream traffic yet, not a successful acquisition claim.

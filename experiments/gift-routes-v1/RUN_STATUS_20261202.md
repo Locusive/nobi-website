@@ -39,3 +39,9 @@ Keep PR #652 unmerged until the ordinary preview build succeeds and the public t
 - The company account published https://www.threads.com/@shopnobiai/post/DgeGPApnEHO . A logged-out HTTP GET returned 200 and contained both the story URL and the direct Shop Nobi link with `utm_source=threads`, `utm_medium=organic_social`, `utm_campaign=backpack_fit_story_threads_v1_20261202`.
 - This is a new creative treatment on an existing Threads channel, not a newly opened distribution channel. It is measured separately from the story's `backpack_fit_story` organic tag.
 - First non-excluded Shop Nobi event read: **1 tagged Page Viewed event / 1 recorded session ID / 0 product-click events** at 2026-12-03 02:51:08 UTC. The recorded referrer was `http://m.facebook.com` and the URL included `fbclid`. The root agent did not click the tagged Nobi link during post verification; the event could still reflect an external preview or another verification, so shopper identity and engagement remain unproven.
+
+## Joyzy community-wishlist surface test: failed admission
+
+- The anonymous public list https://joyzy.me/wishlists/52ef123b-c7fd-47bb-acdf-8da223b62bce was created once and clearly labeled Shop Nobi. One exact Cross fountain-pen URL carrying `utm_source=joyzy`, `utm_medium=community_wishlist`, and `utm_campaign=writing_gift_shortlist_v1_20261202` was submitted.
+- Joyzy imported the 22-character Shop Nobi share ID as the malformed title “Pnxio Ddxd Zsfvq,” stripped the UTM parameters from its outbound link, and did not show the card in the first page of Explore's Most Recent results. This is **not a qualified live acquisition placement**, and no tagged traffic is claimed. Do not resubmit the same item as a workaround without a distinct, reviewed plan.
+- The malformed wish remained on the list after its Delete dialog warned that removal was permanent; the operator canceled that deletion. The pre-existing company Reddit tab was restored. No second item was added.

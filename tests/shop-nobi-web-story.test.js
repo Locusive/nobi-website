@@ -117,6 +117,8 @@ test("the story is an AMP story with the metadata Google requires and a canonica
 
   assert.ok(html.startsWith('<!doctype html>\n<html amp lang="en">'));
   assert.ok(html.includes('<link rel="canonical" href="https://nobi.ai/shop/stories/boots">'));
+  assert.ok(html.includes('<meta property="og:url" content="https://nobi.ai/shop/stories/boots">'));
+  assert.ok(html.includes(`<meta property="og:image" content="${PortraitPoster.replaceAll("&", "&amp;")}">`));
   assert.ok(html.includes('<meta name="robots" content="index, follow, max-image-preview:large">'));
   assert.ok(html.includes("<style amp-boilerplate>") && html.includes('custom-element="amp-story"'));
   assert.match(html, /<amp-story standalone /);

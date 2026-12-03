@@ -33,3 +33,9 @@ Keep PR #652 unmerged until the ordinary preview build succeeds and the public t
 - IndexNow accepted the exact story URL with HTTP 200. Search or Discover eligibility and actual appearance are unverified.
 - The story's final outlink points to the live Shop Nobi laptop-backpack search with `utm_source=backpack_fit_story`, `utm_medium=organic_story`, `utm_campaign=backpack_fit_v1_20261202`, `utm_content=story_end`.
 - Initial non-excluded Shop Nobi event read since 2026-12-03 02:40 UTC: **0 distinct tagged saved-search visits; 0 product-click events**. Story impressions are not measured by that read.
+
+## Threads distribution treatment for backpack story
+
+- The company account published https://www.threads.com/@shopnobiai/post/DgeGPApnEHO . A logged-out HTTP GET returned 200 and contained both the story URL and the direct Shop Nobi link with `utm_source=threads`, `utm_medium=organic_social`, `utm_campaign=backpack_fit_story_threads_v1_20261202`.
+- This is a new creative treatment on an existing Threads channel, not a newly opened distribution channel. It is measured separately from the story's `backpack_fit_story` organic tag.
+- First non-excluded Shop Nobi event read: **1 tagged Page Viewed event / 1 recorded session ID / 0 product-click events** at 2026-12-03 02:51:08 UTC. The recorded referrer was `http://m.facebook.com` and the URL included `fbclid`. The root agent did not click the tagged Nobi link during post verification; the event could still reflect an external preview or another verification, so shopper identity and engagement remain unproven.

@@ -1,0 +1,18 @@
+# Gift routes v1: first live readout and blocked website test
+
+## Published experiment
+
+- Public page: https://nobi-gift-routes.pages.dev/ (HTTP 200 on the canonical alias).
+- Cloudflare Pages direct-upload deployment: `033d53c4` for project `nobi-gift-routes`, from commit `f7ddb29`.
+- The three outbound Shop Nobi saved-search routes use `utm_source=gift_routes_tool`, `utm_medium=owned_experiment`, `utm_campaign=gift_routes_v1_20261202`, and route-specific `utm_content`.
+- The canonical URL, robots and sitemap are public. IndexNow accepted one crawl submission with HTTP 202. That is neither an indexing confirmation nor traffic.
+- The first read of non-excluded Shop Nobi events since 2026-12-03 01:13 UTC found **0 distinct tagged saved-search visits and 0 product-click events**. Recheck with the same BigQuery filter before reporting an outcome. The tool's own page views are not measured by that query.
+
+## Separate main-site test, not published
+
+- PR #652 (`shop-guided-refine-v1`) is an independent saved-search page-cohort test. Its focused local tests (8/8) and Vite build passed. It has no public production exposure or outcome yet.
+- The normal Cloudflare preview build could not fetch `https://api.nobi.ai/v1/shop/pages`; it received an HTTP 524. Direct bounded reads of that endpoint also timed out. Cloud Run request logs show five HTTP 500s for the route on revision `nobi-api-11122-yih` from 01:02 to 01:13 UTC, with 5–149-second latencies. Older revisions also had route 500s, so the latest deployment is not an established cause.
+- The route reads the page listing, then builds its first JSON response synchronously on cache miss. The response builder checks current catalog identities before publication. There is **no confirmed timed-out SQL statement or causal database query** for this route. Surrounding logs show broader database/typeahead timeouts, but correlation does not justify changing the shared database or API tonight.
+- Cloud SQL Query Insights `execution_time` values are **nanoseconds**. The largest inspected `never_filled` hydration query rose only 2.36 seconds aggregate in the 35-minute window; an earlier 2,356-second interpretation was wrong and was retracted. It is not a justified page-route repair target.
+
+Keep PR #652 unmerged until the ordinary preview build succeeds and the public treatment plus exposure/submit events are independently verified. Do not count the live gift-routes page as acquired traffic until tagged arrivals are observed.

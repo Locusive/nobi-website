@@ -24,3 +24,12 @@ Keep PR #652 unmerged until the ordinary preview build succeeds and the public t
 - The guide asks four practical questions before showing the same verified coffee-machine search. Its early and after-checklist links use `utm_source=coffee_gift_guide`, `utm_medium=organic_guide`, `utm_campaign=small_kitchen_v1_20261202`, with distinct `utm_content`. The Shop Nobi search returned HTTP 200 before publication.
 - IndexNow accepted the exact guide URL with HTTP 200. This is a crawl-submission receipt, not evidence of indexing, search impressions, or shopper visits.
 - Initial non-excluded Shop Nobi event read since 2026-12-03 02:25 UTC: **0 distinct tagged saved-search visits; 0 product-click events**. The first result is therefore a live placement with no observed downstream traffic yet, not a successful acquisition claim.
+
+## Third live treatment: backpack fit Web Story
+
+- Public story: https://nobi-gift-routes.pages.dev/backpack-fit-story/ (HTTP 200, bytes match source). This is a distinct decision-story treatment on an organic discovery channel Nobi already uses; it is not a newly opened channel.
+- Cloudflare direct-upload receipt: `https://a7197ea5.nobi-gift-routes.pages.dev`, source commit `43b7c34`. The existing gift chooser links to the story; its canonical URL and sitemap entry are public.
+- The five original portrait illustrations, 900×1200 poster, and existing Nobi publisher logo are live. The remote AMP validator passed.
+- IndexNow accepted the exact story URL with HTTP 200. Search or Discover eligibility and actual appearance are unverified.
+- The story's final outlink points to the live Shop Nobi laptop-backpack search with `utm_source=backpack_fit_story`, `utm_medium=organic_story`, `utm_campaign=backpack_fit_v1_20261202`, `utm_content=story_end`.
+- Initial non-excluded Shop Nobi event read since 2026-12-03 02:40 UTC: **0 distinct tagged saved-search visits; 0 product-click events**. Story impressions are not measured by that read.

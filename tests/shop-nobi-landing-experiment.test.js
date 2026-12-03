@@ -5,7 +5,7 @@ import { makeBrowser } from './fixtures/shop-nobi-click-browser.js';
 import { handleProductLinkClick } from '../src/utils/shopNobiProductClick.js';
 import { readTrafficTags } from '../src/utils/shopNobiOutboundClick.js';
 import { sendSearchPageShownProducts } from '../src/utils/shopNobiShownProducts.js';
-import { focusLandingSearch, landingVariant, LandingExperimentId, InlineSearchExperimentId, recordLandingSearchSubmit, watchLandingOutcomes } from '../src/utils/shopNobiLandingExperiment.js';
+import { BlankRefineVariant, focusLandingSearch, guidedRefineVariant, GuidedRefineVariant, landingVariant, LandingExperimentId, InlineSearchExperimentId, recordGuidedRefineExposure, recordGuidedRefineSubmit, recordLandingSearchSubmit, watchLandingOutcomes } from '../src/utils/shopNobiLandingExperiment.js';
 
 const Product = { name: 'Catalog product', url: 'https://example.com/item', productVariantId: 'known-variant', price: 10, currency: 'USD' };
 const Page = { slug: 'boots', query: 'boots', title: 'Boots', description: 'Compare boots.', guide: ['Retained buying guidance.'], guideSources: [], faq: [], breadcrumbs: [], related: [], products: [Product] };
@@ -107,6 +107,43 @@ test('inline search submission records its own measurable action before navigati
   assert.equal(browser.beacons[0].event.name, 'Shop Nobi Landing Search Submitted');
   assert.equal(browser.beacons[0].event.details.inlineSearchExperimentId, InlineSearchExperimentId);
   assert.equal(browser.beacons[0].event.details.pageSlug, Page.slug);
+});
+
+test('the new refinement cohorts record distinct exposure and submit events without changing the existing landing assignment', () => {
+  const slugs = ['boots', 'coffee-machines'];
+  assert.deepEqual(slugs.map(guidedRefineVariant), [BlankRefineVariant, GuidedRefineVariant]);
+  const priorAssignments = slugs.map(landingVariant);
+  for (const slug of slugs) {
+    const browser = eventBrowser();
+    const page = { ...Page, slug };
+    recordGuidedRefineExposure(page, browser);
+    recordGuidedRefineSubmit(page, browser);
+    assert.deepEqual(browser.beacons.map(({event}) => event.name), ['Shop Nobi Guided Refine Exposure', 'Shop Nobi Guided Refine Submitted']);
+    assert.equal(browser.beacons[0].event.details.guidedRefineExperimentId, 'shop-guided-refine-v1');
+    assert.equal(browser.beacons[0].event.details.guidedRefineVariant, guidedRefineVariant(slug));
+    assert.equal(browser.beacons[0].event.details.landingVisitId, browser.beacons[1].event.details.landingVisitId);
+    assert.equal(browser.beacons[0].event.details.utm_source, 'pinterest');
+  }
+  assert.deepEqual(slugs.map(landingVariant), priorAssignments);
+  const empty = eventBrowser();
+  recordGuidedRefineExposure({ ...Page, products: [] }, empty);
+  recordGuidedRefineSubmit({ ...Page, products: [] }, empty);
+  assert.equal(empty.beacons.length, 0);
+});
+
+test('the prefilled refinement form preserves its original search route and a blank control', async () => {
+  const { renderPrebuiltPageBody } = await loadPageRenderer();
+  const control = renderPrebuiltPageBody({kind:'search-page', path:'/shop/s/boots', data:Page});
+  const treatment = renderPrebuiltPageBody({kind:'search-page', path:'/shop/s/coffee-machines', data:{...Page, slug:'coffee-machines', query:'coffee machines'}});
+  assert.match(control, /<form[^>]+action="\/shop"[^>]+method="get"/);
+  assert.match(treatment, /<form[^>]+action="\/shop"[^>]+method="get"/);
+  assert.match(control, /id="shop-landing-query"[^>]+name="q"[^>]+type="search"/);
+  assert.match(treatment, /id="shop-landing-query"[^>]+name="q"[^>]+type="search"/);
+  assert.ok(control.includes('Looking for something else?') && control.includes('Search Shop Nobi'));
+  assert.ok(!control.includes('value="boots"'));
+  assert.ok(treatment.includes('Find a closer match') && treatment.includes('Find closer matches'));
+  assert.ok(treatment.includes('value="coffee machines"'));
+  assert.ok(treatment.includes('Catalog product') && treatment.includes('Retained buying guidance.'));
 });
 
 test('both built cohorts preserve products and guidance, treatment moves guidance after products with a same-page search path', async () => {

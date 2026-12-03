@@ -5,6 +5,9 @@ export const ProductsFirstVariant = "products-first";
 export const GuideFirstVariant = "guide-first";
 export const LiveSearchAnchor = "shop-nobi-live-search";
 export const InlineSearchExperimentId = "shop-inline-search-v1";
+export const GuidedRefineExperimentId = "shop-guided-refine-v1";
+export const GuidedRefineVariant = "prefilled-query";
+export const BlankRefineVariant = "blank-query";
 
 /** Stable page-level allocation, identical for crawlers, HTML and browser renders. */
 export function landingVariant(slug) {
@@ -16,6 +19,38 @@ export function landingVariant(slug) {
 /** Empty pages are not exposures: there is no product layout to compare. */
 export function participatesInLandingExperiment(page) {
   return Boolean(page?.slug && page.products?.some(product => product.productVariantId));
+}
+
+/** A separate page cohort from the product-layout test, stable in prerendered HTML and the browser. */
+export function guidedRefineVariant(slug) {
+  let hash = 2166136261;
+  for (const character of slug) hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
+  return (hash >>> 16) & 1 ? GuidedRefineVariant : BlankRefineVariant;
+}
+
+export function participatesInGuidedRefine(page) {
+  return participatesInLandingExperiment(page) && Boolean(page.query?.trim()) && page.query.length <= 450;
+}
+
+function guidedRefineDetails(page, browser) {
+  return {
+    guidedRefineExperimentId: GuidedRefineExperimentId,
+    guidedRefineVariant: guidedRefineVariant(page.slug),
+    landingVisitId: readPageVisitId(browser),
+    pageSlug: page.slug,
+  };
+}
+
+export function recordGuidedRefineExposure(page, browser = globalThis) {
+  if (participatesInGuidedRefine(page)) {
+    sendShopNobiEvent("Shop Nobi Guided Refine Exposure", guidedRefineDetails(page, browser), browser);
+  }
+}
+
+export function recordGuidedRefineSubmit(page, browser = globalThis) {
+  if (participatesInGuidedRefine(page)) {
+    sendShopNobiEvent("Shop Nobi Guided Refine Submitted", guidedRefineDetails(page, browser), browser);
+  }
 }
 
 /** Join this document's exposures and outcomes without requiring an assistant conversation or storage. */

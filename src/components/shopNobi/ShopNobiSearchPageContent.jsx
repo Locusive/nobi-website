@@ -1,10 +1,20 @@
-import React, { useEffect, useState } from "react";
-import { readTrafficTags } from "../../utils/shopNobiOutboundClick";
+import React, { useEffect, useRef, useState } from "react";
+import { readTrafficTags, sendShopNobiEvent } from "../../utils/shopNobiOutboundClick";
 import { handleProductLinkClick } from "../../utils/shopNobiProductClick";
 import { FirstProductPosition, sendSearchPageShownProducts } from "../../utils/shopNobiShownProducts";
 import { formatPrice, readCrumbPath, readRelatedSearchPath } from "../../utils/shopNobiSearchPage";
 import { CommissionNotice, readStoreLinkRel } from "../../utils/shopNobiPage";
 import { landingVariant, participatesInLandingExperiment, ProductsFirstVariant, recordLandingSearchSubmit } from "../../utils/shopNobiLandingExperiment";
+import {
+  buildProductShareUrl, isProductShareId, productShareRelationship, productShareVariant,
+  ProductShareCampaign, readSharedProduct, rememberProductInvitation,
+} from "../../utils/shopNobiProductShare";
+
+const ProductShareEnabled = import.meta.env.VITE_SHOP_NOBI_PRODUCT_SHARE_ENABLED === "true";
+const ProductShareEndsAt = Date.parse(import.meta.env.VITE_SHOP_NOBI_PRODUCT_SHARE_END_AT ?? "");
+const ProductShareSlugs = new Set((import.meta.env.VITE_SHOP_NOBI_PRODUCT_SHARE_SLUGS ?? "").split(",").filter(Boolean));
+const ShareCardLimit = 4;
+const ShareFallbackMessage = "Couldn’t share. You can copy the link below.";
 
 /**
  * The products of a prebuilt Shop Nobi search page, which visitors see until live products replace them, and which a
@@ -15,10 +25,48 @@ import { landingVariant, participatesInLandingExperiment, ProductsFirstVariant, 
 export default function ShopNobiSearchPageContent({ page }) {
   const [incomingTrafficTags, setIncomingTrafficTags] = useState({});
   useEffect(() => setIncomingTrafficTags(readTrafficTags(window.location.href)), []);
+  const [shareContext, setShareContext] = useState(null);
+  const lastShareEvent = useRef(null);
+  useEffect(() => {
+    const referral = readSharedProduct(window.location.href, page.slug);
+    const hasEligibleCard = page.products.slice(0, ShareCardLimit)
+      .some(product => isProductShareId(product.productVariantId));
+    const showSharePilot = ProductShareEnabled && Date.now() < ProductShareEndsAt && ProductShareSlugs.has(page.slug);
+    const variant = referral ? "recipient" : showSharePilot && hasEligibleCard
+      ? productShareVariant(window) : "unassigned";
+    const relationship = referral ? productShareRelationship(window, referral.invitationId) : null;
+    setShareContext({ slug: page.slug, referral, variant, relationship });
+    if (variant === "unassigned") return;
+    const eventKey = `${page.slug}:${referral?.invitationId ?? variant}`;
+    if (lastShareEvent.current === eventKey) return;
+    lastShareEvent.current = eventKey;
+    const match = referral && page.products.some(product =>
+      String(product.productVariantId ?? "").toLowerCase() === referral.productId);
+    let eventName = variant === "share" ? "Shop Nobi Product Share Exposed" : "Shop Nobi Product Share Control Exposed";
+    if (referral) {
+      if (!match) eventName = "Shop Nobi Shared Product Unavailable";
+      else if (relationship === "self") eventName = "Shop Nobi Shared Product Self Opened";
+      else if (relationship === "unknown") eventName = "Shop Nobi Shared Product Unclassified Open";
+      else eventName = "Shop Nobi Shared Product Opened";
+    }
+    sendShopNobiEvent(eventName, {
+      experiment: ProductShareCampaign, slug: page.slug, variant,
+      ...(referral ? { productVariantId: referral.productId, invitationId: referral.invitationId } : {}),
+    });
+  }, [page.slug, page.products]);
+  const currentShare = shareContext?.slug === page.slug ? shareContext : null;
+  const recipientIndex = currentShare?.referral ? page.products.findIndex(product =>
+    String(product.productVariantId ?? "").toLowerCase() === currentShare.referral.productId) : -1;
+  const recipientCandidate = recipientIndex >= 0 && currentShare?.relationship === "recipient_candidate";
   const inExperiment = participatesInLandingExperiment(page);
   const productsFirst = inExperiment && landingVariant(page.slug) === ProductsFirstVariant;
   // Keyed on the slug, so the page records its products once however often it renders.
   useEffect(() => sendSearchPageShownProducts(page), [page.slug]);
+
+  function recordSearch() {
+    recordLandingSearchSubmit(page.slug);
+    if (recipientCandidate) sendShopNobiEvent("Shop Nobi Shared Product Search Submitted", {});
+  }
 
   return (
     <main className="shop-nobi-search-landing mx-auto max-w-6xl px-4 py-8 text-black dark:text-white">
@@ -27,7 +75,12 @@ export default function ShopNobiSearchPageContent({ page }) {
       {page.updatedDate && <p className="mt-1 text-sm text-black/50 dark:text-white/50">Catalog refreshed {page.updatedDate}</p>}
       {page.editorialUpdatedDate && <p className="mt-1 text-sm text-black/50 dark:text-white/50">Content revised {page.editorialUpdatedDate}</p>}
       {page.description && <p className="mt-2 max-w-3xl text-black/70 dark:text-white/70">{page.description}</p>}
-      <form action="/shop" method="get" onSubmit={() => recordLandingSearchSubmit(page.slug)}
+      {currentShare?.referral && <p className="mt-3 text-sm">
+        {recipientIndex >= 0 ? <a className="font-semibold underline" href="#shared-product">
+          See the product shared with you
+        </a> : "The shared product is no longer listed here. You can still browse the current products."}
+      </p>}
+      <form action="/shop" method="get" onSubmit={recordSearch}
         className="mt-5 max-w-3xl rounded-xl border border-black/10 bg-black/[0.025] p-4 dark:border-white/20 dark:bg-white/[0.04]">
         <label htmlFor="shop-landing-query" className="block text-sm font-semibold">Looking for something else?</label>
         <p className="mt-1 text-sm text-black/60 dark:text-white/60">Describe the product, brand, size, or budget you want. Search across stores.</p>
@@ -44,7 +97,10 @@ export default function ShopNobiSearchPageContent({ page }) {
       {!productsFirst && <BuyingGuide page={page} />}
       <ul className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
         {page.products.map((product, index) => (
-          <ProductCard key={index} product={product} position={index + FirstProductPosition} query={page.query} slug={page.slug} landingExperiment={inExperiment} />
+          <ProductCard key={index} product={product} position={index + FirstProductPosition}
+            query={page.query} slug={page.slug} landingExperiment={inExperiment}
+            shared={index === recipientIndex} referred={recipientCandidate && index === recipientIndex}
+            canShare={currentShare?.variant === "share" && index < ShareCardLimit} />
         ))}
       </ul>
       {productsFirst && <section className="mt-10" aria-label="Buying guidance"><BuyingGuide page={page} /></section>}
@@ -137,13 +193,21 @@ function Breadcrumbs({ page }) {
  * One product: its picture, name, store and price, linking to the store's page in a new tab. A click sets the link to
  * open and is counted. A link that earns a commission has a small notice under it.
  */
-function ProductCard({ product, position, query, slug, landingExperiment }) {
+function ProductCard({ product, position, query, slug, landingExperiment, shared, referred, canShare }) {
   const price = formatPrice(product.price, product.currency);
   const commissionNotice = product.commissionNotice || (product.paidLink ? CommissionNotice : null);
-  const handleClick = (event) => handleProductLinkClick(event, { product, position, query, slug, landingExperiment });
+  const handleClick = (event) => {
+    handleProductLinkClick(event, { product, position, query, slug, landingExperiment });
+    if (referred && (event.button === 0 || event.button === 1)) {
+      sendShopNobiEvent("Shop Nobi Shared Product Retailer Exit", {
+        linkUrl: event.currentTarget.href, productVariantId: product.productVariantId,
+      });
+    }
+  };
 
   return (
-    <li>
+    <li id={shared ? "shared-product" : undefined}
+      className={shared ? "scroll-mt-6 rounded-lg outline outline-2 outline-purple-600 outline-offset-4" : undefined}>
       <a
         href={product.url}
         rel={readStoreLinkRel(product.paidLink)}
@@ -166,8 +230,48 @@ function ProductCard({ product, position, query, slug, landingExperiment }) {
           {commissionNotice}
         </p>
       )}
+      {canShare && isProductShareId(product.productVariantId) && <ProductShareButton slug={slug} product={product} />}
     </li>
   );
+}
+
+function ProductShareButton({ slug, product }) {
+  const [feedback, setFeedback] = useState(null);
+
+  async function share() {
+    const invitationId = window.crypto?.randomUUID?.();
+    const url = buildProductShareUrl(slug, product.productVariantId, invitationId);
+    if (!url || !rememberProductInvitation(window, invitationId)) {
+      setFeedback({ message: "A share link is unavailable." });
+      return;
+    }
+    const details = {
+      experiment: ProductShareCampaign, slug, productVariantId: product.productVariantId,
+      invitationId, linkUrl: url,
+    };
+    setFeedback(null);
+    sendShopNobiEvent("Shop Nobi Product Share Intent", details);
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: product.name, url });
+        sendShopNobiEvent("Shop Nobi Product Share Completed", { ...details, method: "share_sheet" });
+      } else {
+        await navigator.clipboard.writeText(url);
+        setFeedback({ message: "Link copied." });
+        sendShopNobiEvent("Shop Nobi Product Share Completed", { ...details, method: "clipboard" });
+      }
+    } catch (error) {
+      if (error?.name !== "AbortError") setFeedback({ message: ShareFallbackMessage, url });
+    }
+  }
+
+  return <div className="mt-2 text-xs">
+    <button type="button" onClick={share} aria-label={`Share ${product.name}`}
+      className="underline underline-offset-2 focus-visible:outline focus-visible:outline-2">Share</button>
+    <span className="ml-2" role="status">{feedback?.message}</span>
+    {feedback?.url && <input readOnly aria-label="Product link" value={feedback.url}
+      className="mt-1 w-full rounded border border-current bg-transparent p-1" />}
+  </div>;
 }
 
 /** Common questions about these products, with their answers. */

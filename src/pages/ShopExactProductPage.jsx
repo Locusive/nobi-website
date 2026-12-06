@@ -4,8 +4,9 @@ import Nav from '../components/home/Nav';
 import ShopNobiFooter from '../components/shopNobi/ShopNobiFooter';
 import { useAdoptedAssistantContainer } from '../hooks/useAdoptedAssistantContainer';
 import { useSEO } from '../hooks/useSEO';
-import { exactProductApiUrl, exactProductPath, readExactProductCard } from '../utils/shopNobiExactProduct';
+import { canonicalVariantId, exactProductApiUrl, exactProductPath, readExactProductCard } from '../utils/shopNobiExactProduct';
 import { readStoreLinkRel, ShopNobiImage } from '../utils/shopNobiPage';
+import { downloadPriceRecheck, PriceRecheckVariantId } from '../utils/shopNobiCalendarReminder.js';
 import '../components/home/homepage.css';
 
 /** A current exact catalog result for a known variant, backed by the model-free public GET. */
@@ -50,6 +51,11 @@ export default function ShopExactProductPage() {
             <p className="mt-2 text-sm">Catalog price and availability can change. Confirm the selected item at the store.</p>
             <a className="mt-5 inline-block rounded-lg bg-black px-5 py-3 font-semibold text-white dark:bg-white dark:text-black" href={state.card.url} rel={readStoreLinkRel(state.card.paidLink)} target="_blank">View at {state.card.store}</a>
             {state.card.paidLink && <p className="mt-2 text-sm">We may earn a commission from this link.</p>}
+            {canonicalVariantId(variantId) === PriceRecheckVariantId && canonicalVariantId(state.card.id) === PriceRecheckVariantId &&
+              <div className="mt-5">
+                <button type="button" className="underline" onClick={() => downloadPriceRecheck()}>Download a calendar reminder</button>
+                <p className="mt-1 text-sm">Add it to your calendar to check the current price tomorrow at 6 p.m.</p>
+              </div>}
           </div>
         </article> : <section className="mt-8">
           <h1 className="text-2xl font-semibold">This listing is unavailable right now</h1>

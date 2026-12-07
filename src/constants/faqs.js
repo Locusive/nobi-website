@@ -1,4 +1,4 @@
-import { BUNDLE_RANGE, TRIAL_LIMIT_RULE, TRIAL_SUMMARY } from "./pricing.js";
+import { BUNDLE_RANGE, KEEP_GOING_RULE, TRIAL_LIMIT_RULE, TRIAL_SUMMARY } from "./pricing.js";
 
 const FAQ_ITEMS = [
   {
@@ -119,7 +119,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "What happens if I go over my bundle?",
-    a: `You choose one of two settings for your store. Keep going: Nobi keeps running, and that month is billed at the bundle that fits your usage. Stop and hide Nobi: Nobi stops at your limit and hides from your store until next month. ${TRIAL_LIMIT_RULE}`,
+    a: `You choose one of two settings for your store. Keep going: ${KEEP_GOING_RULE} Stop and hide Nobi: Nobi stops at your limit and hides from your store until next month. ${TRIAL_LIMIT_RULE}`,
     category: "Pricing",
   },
   {

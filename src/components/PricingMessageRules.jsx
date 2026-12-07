@@ -1,6 +1,5 @@
 import React from "react";
-import { EXTRA_MESSAGE_CENTS, LARGEST_BUNDLE, TRIAL_LIMIT_RULE } from "../constants/pricing";
-import { formatCount, formatPrice } from "../utils/priceFormat";
+import { KEEP_GOING_RULE, TRIAL_LIMIT_RULE } from "../constants/pricing";
 
 const COUNTED_ACTIONS = [
   "A search",
@@ -23,11 +22,10 @@ export default function PricingMessageRules() {
       <h3 id="pp-over-title">If you go over your bundle</h3>
       <p>Each store picks one of two settings:</p>
       <dl>
-        <div><dt>Keep going</dt><dd>Nobi keeps running. That month is billed at the bundle that fits your usage.</dd></div>
+        <div><dt>Keep going</dt><dd>{KEEP_GOING_RULE}</dd></div>
         <div><dt>Stop and hide Nobi</dt><dd>Nobi stops at your limit and hides from your store until next month.</dd></div>
       </dl>
       <p>{TRIAL_LIMIT_RULE}</p>
-      <p>Above {formatCount(LARGEST_BUNDLE.messages)} messages on Keep going, you pay {formatPrice(LARGEST_BUNDLE.priceCents)} plus {EXTRA_MESSAGE_CENTS} cents for each extra message.</p>
     </section>
   </div>;
 }

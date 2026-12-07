@@ -18,7 +18,7 @@ export const meta = {
  },
  {
  question: "How does usage-based pricing scale once your catalog grows?",
- answer: "Usage-based pricing scales with traffic, not your contract, so the bill compounds as queries grow. Algolia bills on both monthly search requests and record count, and its NeuralSearch semantic layer gates to higher tiers, so a growing catalog hits multiple meters at once. Fast Simon scales similarly across its App Store tiers based on catalog size and traffic. Nobi publishes its bundle prices, from $29 for 500 messages up to $3,749 for 100,000, and a busier month is billed at the bundle that fits."
+ answer: "Usage-based pricing scales with traffic, not your contract, so the bill compounds as queries grow. Algolia bills on both monthly search requests and record count, and its NeuralSearch semantic layer gates to higher tiers, so a growing catalog hits multiple meters at once. Fast Simon scales similarly across its App Store tiers based on catalog size and traffic. Nobi publishes its bundle prices, from $29 for 500 messages up to $3,749 for 100,000, and going over your bundle costs your bundle's per-message price for each extra message."
  },
  {
  question: "Which platforms charge a percentage of GMV instead of a flat fee?",
@@ -104,7 +104,7 @@ Algolia bills two ways at once: monthly search requests and record count. Neural
 
 Fast Simon scales along similar lines across its App Store tiers, from $39.99/month at entry to $99.99/month for Essential and $299.99/month for Top Pro. Pricing tracks monthly session volume, so a promotional traffic spike can push you into the next tier. The entry number you see at signup is not always the number you pay six months later.
 
-Nobi publishes its bundle prices, and a busier month is billed at the bundle that fits. No contract renegotiation when traffic doubles. A month with 50,000 searches falls in the 50,000-message bundle, which is $1,999. If a store goes over its bundle, it can keep going and pay for the bundle that fits that month, or have Nobi stop and hide until next month.
+Nobi publishes its bundle prices, and going over your bundle costs your bundle's per-message price for each extra message. No contract renegotiation when traffic doubles. A month with 50,000 searches falls in the 50,000-message bundle, which is $1,999. If a store goes over its bundle, it can keep going and pay its bundle's per-message price for each extra message, or have Nobi stop and hide until next month.
 
 ## Which platforms charge a percentage of GMV instead of a flat fee?
 
@@ -136,7 +136,7 @@ The headline price is rarely what you end up paying. Most surprises come from th
 
 **Does the plan you're evaluating include semantic search?** This matters most with Algolia. NeuralSearch is gated to the top-tier enterprise plan. Every lower tier - including the free tier - is keyword-only matching. If shoppers search for "wide-leg cropped trouser" and your product title says "cropped wide pant," a keyword engine misses the sale. Klevu includes AI matching across tiers but gates personalization to the Expert plan. Nobi includes semantic search at $29/month. Before you start a trial, ask which plan unlocks AI-powered relevance - not just fast keyword matching.
 
-**What does a peak-season month actually cost?** Usage-based tools bill on your highest-traffic months, not your average. A Black Friday traffic spike arrives at the worst possible moment: maximum pressure to convert, maximum bill. Ask the vendor to run the numbers at your peak estimated query volume before you sign anything. With Nobi, the bundle prices are published, so a spike is calculable in advance. A busier month is billed at the bundle that fits. With Algolia and Fast Simon, the same spike can push you into a new tier or produce an invoice you didn't budget for.
+**What does a peak-season month actually cost?** Usage-based tools bill on your highest-traffic months, not your average. A Black Friday traffic spike arrives at the worst possible moment: maximum pressure to convert, maximum bill. Ask the vendor to run the numbers at your peak estimated query volume before you sign anything. With Nobi, the bundle prices are published, so a spike is calculable in advance. Going over your bundle costs your bundle's per-message price for each extra message. With Algolia and Fast Simon, the same spike can push you into a new tier or produce an invoice you didn't budget for.
 
 **What does implementation cost beyond the license?** Coveo and Bloomreach both carry professional services fees on top of annual licensing, and implementation can take months. Constructor needs data-team hours after launch to tune the ranker as click data accumulates. Algolia is developer hours rather than a services contract - no separate line item, but the time is real. Nobi, Fast Simon, and Klevu install in days. When comparing a published price against a quote, add the full implementation cost to the quote side of the comparison, not just the license.
 

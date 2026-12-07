@@ -54,7 +54,7 @@ Nobi is sold in monthly message bundles. Everything a shopper types into Nobi co
 | 100,000 | $3,749 | $0.037 |
 | Over 100,000 | Custom pricing, talk to sales | |
 
-Going over a bundle: each store picks one of two settings. Keep going: Nobi keeps running and that month is billed at the bundle that fits the usage. Stop and hide Nobi: Nobi stops at the limit and hides from the store until next month. Above 100,000 messages on Keep going, the price is $3,749 plus 4 cents for each extra message. During the 30-day free trial, every store gets 100,000 free messages, whatever bundle it picked. Nobi stops at 100,000 during the trial. After the trial, the bundle the store picked applies.
+Going over a bundle: each store picks one of two settings. Keep going: Nobi keeps running, and each message over the bundle costs that bundle's per-message price (the bundle's price divided by its messages). For example, 80,000 messages on the 75,000 bundle ($2,899) cost $2,899 plus 5,000 x $0.038653, about $3,092.27. Stop and hide Nobi: Nobi stops at the limit and hides from the store until next month. During the 30-day free trial, every store gets 100,000 free messages, whatever bundle it picked. Nobi stops at 100,000 during the trial. After the trial, the bundle the store picked applies.
 
 100 free messages every month to preview Nobi in the dashboard. 100,000 free messages during the 30-day trial. No setup fees.
 

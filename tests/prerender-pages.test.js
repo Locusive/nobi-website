@@ -125,7 +125,8 @@ test("pricing shows the bundle slider, bundle table, message rules, trial terms,
     "100,000", "$3,749", "$0.037", "Custom pricing",
     "Have more than 20,000 products, or need dedicated support? We'll set up a custom plan.",
     "What counts as a message", "There is no separate search allowance.", "Showing more results for the same search is free.",
-    "If you go over your bundle", "Keep going", "Stop and hide Nobi", "plus 4 cents for each extra message",
+    "If you go over your bundle", "Keep going", "Stop and hide Nobi", "Each message over your bundle costs your bundle's per-message price.",
+    "plus each extra message at that bundle's per-message price",
     "A payment method is required to start the 30-day free trial", "100 free messages",
   ]) assert.ok(text.includes(fact), `Missing pricing fact: ${fact}`);
   const trialSummary = "100,000 free messages during your 30-day trial.";
@@ -136,7 +137,7 @@ test("pricing shows the bundle slider, bundle table, message rules, trial terms,
     "2,500 searches", "$0.10", "$0.01", "extra search", "pause until the next billing cycle",
     "Find your price", "Estimate my bill", "What would you like to use Nobi for?",
     "Nobi stops at your bundle's limit", "Volume discounts",
-    "$25 for 500", "$1,599", "$2,999", "3 cents for each",
+    "$25 for 500", "$1,599", "$2,999", "3 cents for each", "4 cents for each", "bundle that fits",
   ]) assert.ok(!text.includes(oldFact), `Old pricing, calculator, or enterprise card still shown: ${oldFact}`);
 });
 

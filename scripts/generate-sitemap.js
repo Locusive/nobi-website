@@ -35,6 +35,7 @@ const STATIC_PAGES = [
   { path: "/tools/gift-budget", priority: "0.6", changefreq: "monthly" },
   { path: "/gift-guides", priority: "0.7", changefreq: "monthly" },
   { path: "/tools/gift-chooser",       priority: "0.6", changefreq: "monthly" },
+  { path: "/tools/search-from-link", priority: "0.6", changefreq: "monthly" },
   { path: "/",                       priority: "1.0", changefreq: "weekly"  },
   { path: "/product",                priority: "0.9", changefreq: "monthly" },
   ...FEATURES.map((feature) => ({ path: buildFeaturePath(feature.slug), priority: "0.8", changefreq: "monthly" })),

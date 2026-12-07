@@ -47,7 +47,7 @@ const PRICING_FAQS = [
   },
   {
     q: "How does pricing work?",
-    a: `You pick a monthly bundle of messages. Bundles start at ${SMALLEST_PRICE} for ${SMALLEST_MESSAGES} messages and go up to ${LARGEST_PRICE} for ${LARGEST_MESSAGES} messages. Bigger bundles cost less per message. Nobi's replies are included. Your plan also includes 5,000 searchable items, 5,000 knowledge base documents, and analytics.`,
+    a: `You pick a monthly bundle of messages. Bundles start at ${SMALLEST_PRICE} for ${SMALLEST_MESSAGES} messages and go up to ${LARGEST_PRICE} for ${LARGEST_MESSAGES} messages. Bigger bundles cost less per message. Nobi's replies are included. Your plan also includes 20,000 searchable items, 5,000 knowledge base documents, and analytics.`,
   },
   {
     q: "What counts as a message?",

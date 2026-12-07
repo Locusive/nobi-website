@@ -43,7 +43,7 @@ export default function PricingPlans() {
         <p className="pp-trial">Free dashboard preview. No credit card.</p>
       </article>
       <p className="pp-custom-plan">
-        Have more than 5,000 products, or need dedicated support? We'll set up a custom plan.{" "}
+        Have more than 20,000 products, or need dedicated support? We'll set up a custom plan.{" "}
         <button type="button" onClick={openDemoForm}>Talk to sales</button>
       </p>
     </div>

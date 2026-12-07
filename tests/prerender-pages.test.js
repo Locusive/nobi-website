@@ -112,9 +112,9 @@ test("the old capability addresses redirect to pages that exist", () => {
 
 test("the Shop Nobi page shares its own link preview picture, and the other pages keep Nobi's", () => {
   const shopHtml = readPage("shop.html");
-  assert.ok(shopHtml.includes('<meta property="og:image" content="https://nobi.ai/shop-nobi-og-image.png">'));
-  assert.ok(shopHtml.includes('<meta name="twitter:image" content="https://nobi.ai/shop-nobi-og-image.png">'));
-  assert.ok(existsSync(new URL("shop-nobi-og-image.png", Dist)), "The picture must be published with the site");
+  assert.ok(shopHtml.includes('<meta property="og:image" content="https://nobi.ai/shop-nobi-og-search-20261114.png">'));
+  assert.ok(shopHtml.includes('<meta name="twitter:image" content="https://nobi.ai/shop-nobi-og-search-20261114.png">'));
+  assert.ok(existsSync(new URL("shop-nobi-og-search-20261114.png", Dist)), "The picture must be published with the site");
   assert.ok(readPage("homepage.html").includes('<meta property="og:image" content="https://nobi.ai/og-image.png">'));
 });
 
@@ -123,7 +123,7 @@ test("pricing shows the bundle slider, bundle table, message rules, trial terms,
   for (const fact of [
     "Message bundles", "500 messages a month", "$0.058 per message", "See all bundles", "Price per message",
     "100,000", "$3,749", "$0.037", "Custom pricing",
-    "Have more than 5,000 products, or need dedicated support? We'll set up a custom plan.",
+    "Have more than 20,000 products, or need dedicated support? We'll set up a custom plan.",
     "What counts as a message", "There is no separate search allowance.", "Showing more results for the same search is free.",
     "If you go over your bundle", "Keep going", "Stop and hide Nobi", "plus 4 cents for each extra message",
     "A payment method is required to start the 30-day free trial", "100 free messages",

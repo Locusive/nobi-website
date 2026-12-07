@@ -58,7 +58,7 @@ Going over a bundle: each store picks one of two settings. Keep going: Nobi keep
 
 100 free messages every month to preview Nobi in the dashboard. 100,000 free messages during the 30-day trial. No setup fees.
 
-Have more than 5,000 products, or need dedicated support? Nobi will set up a custom plan.
+Have more than 20,000 products, or need dedicated support? Nobi will set up a custom plan.
 
 ## MCP Server
 

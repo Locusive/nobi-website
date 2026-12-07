@@ -123,7 +123,7 @@ test("pricing shows the bundle slider, bundle table, message rules, trial terms,
   for (const fact of [
     "Message bundles", "500 messages a month", "$0.058 per message", "See all bundles", "Price per message",
     "100,000", "$3,749", "$0.037", "Custom pricing",
-    "Have more than 5,000 products, or need dedicated support? We'll set up a custom plan.",
+    "Have more than 20,000 products, or need dedicated support? We'll set up a custom plan.",
     "What counts as a message", "There is no separate search allowance.", "Showing more results for the same search is free.",
     "If you go over your bundle", "Keep going", "Stop and hide Nobi", "plus 4 cents for each extra message",
     "A payment method is required to start the 30-day free trial", "100 free messages",

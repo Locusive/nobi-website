@@ -1,0 +1,134 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { buildShopPageRenderer } from "../scripts/build-shop-page-renderer.js";
+
+await buildShopPageRenderer();
+const { onRequest, secondsUntilNextRefresh } = await import("../functions/shop/s/[slug].js");
+
+const Shell = `<!doctype html><html><head><title>Nobi</title>
+<meta name="description" content="Nobi home"></head><body><div id="root"></div></body></html>`;
+const Morning = new Date("2026-12-08T08:00:00Z");
+
+const Page = {
+  slug: "boots", query: "boots", title: "Boots", description: "Compare boots from top stores.", guide: [], faq: [],
+  categoryPath: null, breadcrumbs: [], relatedSlugs: [], refreshedAt: "2026-12-08T09:10:00Z",
+  products: [{ name: "Roper Boot", storeName: "Lucchese", url: "https://lucchese.com/products/roper?variant=1",
+    imageUrl: "https://cdn.shopify.com/roper.jpg", price: 425, currency: "USD", isInStock: true, paidLink: false }],
+  publicationFilteredProducts: false,
+};
+
+/** Stands in for Cloudflare's cache. */
+function memoryCache() {
+  const copies = new Map();
+  return {
+    copies,
+    async match(key) { return copies.get(String(key))?.clone() ?? null; },
+    async put(key, response) { copies.set(String(key), response.clone()); },
+  };
+}
+
+/** A visit to a Shop page, with the build's files served by ASSETS. */
+function visit(path = "/shop/s/boots", method = "GET") {
+  const pending = [];
+  return {
+    params: { slug: path.split("/").at(-1) },
+    request: new Request(`https://nobi.ai${path}`, { method }),
+    env: { ASSETS: { fetch: async (request) => new URL(request.url).pathname === "/index.html"
+      ? new Response(Shell) : Response.json({}) } },
+    next: async () => new Response("build file"),
+    waitUntil: (promise) => pending.push(promise),
+    settle: () => Promise.all(pending),
+  };
+}
+
+/** An API that answers each path from a table, recording the paths asked. */
+function api(answers) {
+  const asked = [];
+  const apiFetch = async (url) => {
+    const path = new URL(url).pathname;
+    asked.push(path);
+    const answer = answers[path];
+    if (!answer) throw new Error("no answer");
+    return Response.json(answer.body, { status: answer.status });
+  };
+  return { apiFetch, asked };
+}
+
+const LiveApi = {
+  "/v1/shop/page/boots": { status: 200, body: Page },
+  "/v1/shop/page-slugs": { status: 200, body: { pages: [{ slug: "boots", query: "boots", title: "Boots" }] } },
+};
+
+test("a first visit builds the page from the API and keeps it until 11:00 UTC", async () => {
+  const cache = memoryCache();
+  const context = visit();
+  const { apiFetch } = api(LiveApi);
+
+  const response = await onRequest(context, apiFetch, () => Morning, cache);
+  await context.settle();
+
+  const html = await response.text();
+  assert.equal(response.status, 200);
+  assert.match(html, /<h1[^>]*>Boots<\/h1>/);
+  assert.match(html, /Roper Boot/);
+  assert.equal(cache.copies.get("https://nobi.ai/shop/s/boots").headers.get("Cache-Control"), "public, max-age=10800");
+  assert.ok(cache.copies.has("https://nobi.ai/shop/s/boots?last-good-copy"));
+});
+
+test("a later visit is served from the cache without asking the API", async () => {
+  const cache = memoryCache();
+  const firstVisit = visit();
+  await onRequest(firstVisit, api(LiveApi).apiFetch, () => Morning, cache);
+  await firstVisit.settle();
+  const { apiFetch, asked } = api({});
+
+  const response = await onRequest(visit(), apiFetch, () => Morning, cache);
+
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /Roper Boot/);
+  assert.deepEqual(asked, []);
+});
+
+test("when the API cannot answer, the last good copy is served, else the build's page file", async () => {
+  const cache = memoryCache();
+  const firstVisit = visit();
+  await onRequest(firstVisit, api(LiveApi).apiFetch, () => Morning, cache);
+  await firstVisit.settle();
+  cache.copies.delete("https://nobi.ai/shop/s/boots");
+  const downApi = api({ "/v1/shop/page/boots": { status: 503, body: { error: "pages_unavailable" } } });
+
+  const staleResponse = await onRequest(visit(), downApi.apiFetch, () => Morning, cache);
+  const noCopyResponse = await onRequest(visit(), downApi.apiFetch, () => Morning, memoryCache());
+
+  assert.match(await staleResponse.text(), /Roper Boot/);
+  assert.equal(await noCopyResponse.text(), "build file");
+});
+
+test("a retired page redirects to where it moved and an unknown page falls through", async () => {
+  const { apiFetch } = api({
+    "/v1/shop/page/neon-boots": { status: 410, body: { slug: "neon-boots", redirectTo: "/shop/s/boots" } },
+    "/v1/shop/page/no-such-page": { status: 404, body: { error: "page_not_found" } },
+  });
+
+  const retired = await onRequest(visit("/shop/s/neon-boots"), apiFetch, () => Morning, memoryCache());
+  const unknown = await onRequest(visit("/shop/s/no-such-page"), apiFetch, () => Morning, memoryCache());
+
+  assert.equal(retired.status, 301);
+  assert.equal(retired.headers.get("Location"), "https://nobi.ai/shop/s/boots");
+  assert.equal(await unknown.text(), "build file");
+});
+
+test("an unsafe address never reaches the API", async () => {
+  const { apiFetch, asked } = api(LiveApi);
+
+  const response = await onRequest(visit("/shop/s/Boots%2F.."), apiFetch, () => Morning, memoryCache());
+
+  assert.equal(await response.text(), "build file");
+  assert.deepEqual(asked, []);
+});
+
+test("copies expire at the next 11:00 UTC", () => {
+  assert.equal(secondsUntilNextRefresh(new Date("2026-12-08T10:59:00Z")), 60);
+  assert.equal(secondsUntilNextRefresh(new Date("2026-12-08T11:00:00Z")), 24 * 60 * 60);
+  assert.equal(secondsUntilNextRefresh(new Date("2026-12-08T23:00:00Z")), 12 * 60 * 60);
+});

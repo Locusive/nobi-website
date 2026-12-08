@@ -90,6 +90,26 @@ export function buildSearchPages(usablePages, pageLimit) {
   };
 }
 
+/**
+ * Builds the page data for one page built when it is visited. Every live page is built that way, so related pages and
+ * breadcrumbs link to any live page.
+ *
+ * @param {object} page The page as GET /v1/shop/page/{slug} answers it.
+ * @param {{slug: string, title: string, query: string}[]} livePages Every live page, from GET /v1/shop/page-slugs.
+ * @returns {object|null} The page data, or null when the page has an unsafe slug or no title.
+ */
+export function buildVisitedSearchPage(page, livePages) {
+  if (!isUsablePage(page)) {
+    return null;
+  }
+  const usableLivePages = selectUsablePages(livePages);
+  const links = {
+    pageBySlug: new Map(usableLivePages.map((livePage) => [livePage.slug, livePage])),
+    builtSlugs: new Set(usableLivePages.map((livePage) => livePage.slug)),
+  };
+  return buildSearchPage(page, links);
+}
+
 /** Returns whether a fetched page can be built, and warns when it cannot. */
 function isUsablePage(page) {
   if (isSafeSlug(page?.slug) && isText(page.title)) {

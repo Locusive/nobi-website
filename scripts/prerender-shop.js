@@ -24,6 +24,7 @@ import { buildEditorialFeed } from "./shop-nobi-editorial-feed.js";
 import { webStoryPath } from "../src/utils/shopNobiWebStory.js";
 import { fetchImageSize as fetchImageSizeOnline } from "./image-size.js";
 import { buildPinFeedFiles, listPinFeedFiles } from "./shop-nobi-pin-feed.js";
+import { buildPageLinks, PageLinksFile } from "./shop-nobi-visited-page-links.js";
 import { appendLlmsTxtSection, appendRedirects, buildRetiredRedirects, buildShopNobiSitemap, readValidTime } from "./shop-nobi-search-page-listings.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -37,7 +38,7 @@ const ShopNobiSitemapFile = "sitemap-shop.xml";
  * Fetches the page data and writes the prebuilt pages and listing files into the build output, keeping the
  * output within the file and redirect limits.
  *
- * @param {{apiBaseUrl: string, distDir: string, fileLimit?: number, redirectRuleLimit?: number, fetchImageSize?: Function, apiFetchTiming?: {timeoutMs?: number, waitMs?: number}}} options The settings.
+ * @param {{apiBaseUrl: string, distDir: string, fileLimit?: number, redirectRuleLimit?: number, fetchImageSize?: Function, apiFetchTiming?: {timeoutMs?: number}}} options The settings.
  * @returns {Promise<number>} How many search pages were written.
  */
 export async function prerenderShopNobiSearchPages({
@@ -100,6 +101,8 @@ export async function prerenderShopNobiSearchPages({
   const sitemap = buildShopNobiSitemap(plan.categoryPages, publishedSearchPages, plan.stories, fallbackLastModified, plan.productPage, linkedGuides, editorialStories);
   writeFileSync(join(distDir, ShopNobiSitemapFile), sitemap);
   writePinFeeds(distDir, plan.searchPages);
+  // Pages built when visited read their category, story and comparison links from this file.
+  writeFileSync(join(distDir, PageLinksFile), JSON.stringify(buildPageLinks(plan.unlinkedPages, plan.searchPages)));
   updateFile(join(distDir, "_redirects"), (text) => appendRedirects(text, redirectLines, redirectRuleLimit));
   updateFile(join(distDir, "llms.txt"), (text) => appendLlmsTxtSection(text, plan.searchPages));
   return plan.searchPages.length;
@@ -134,7 +137,7 @@ async function planPages(fetchedPages, fileRoom, fetchImageSize) {
   const { stories, leftOutCount: leftOutStoryCount, smallPosterCount } = storyPlan;
   const categoryLinkedPages = linkCategoryPages(unlinkedPages, categoryPages);
   const searchPages = linkWebStories(categoryLinkedPages, stories);
-  return { searchPages, categoryPages, stories, leftOutCount, leftOutStoryCount, smallPosterCount };
+  return { searchPages, unlinkedPages, categoryPages, stories, leftOutCount, leftOutStoryCount, smallPosterCount };
 }
 
 /** Returns how many page files fit after the files already built, the Shop Nobi sitemap and the pin feeds. */

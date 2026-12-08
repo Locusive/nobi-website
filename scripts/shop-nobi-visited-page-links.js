@@ -4,6 +4,9 @@
 /** Where the build writes the links, served at the same path. */
 export const PageLinksFile = "shop-nobi-page-links.json";
 
+/** Where the build writes the page shell its Shop pages are drawn into; /index.html is served as the drawn homepage. */
+export const PageShellFile = "shop-nobi-page-shell.txt";
+
 /**
  * Lists each built search page's links from the rest of the build.
  *

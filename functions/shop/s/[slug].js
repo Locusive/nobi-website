@@ -9,6 +9,7 @@ const RefreshHourUtc = 11;
 /** How long the last good copy is kept for when the API cannot answer. */
 const StaleCopySeconds = 30 * 24 * 60 * 60;
 const PageLinksPath = '/shop-nobi-page-links.json';
+const PageShellPath = '/shop-nobi-page-shell.txt';
 const LivePagesCacheKey = `${Origin}/__shop-nobi-page-slugs`;
 const BrowserCacheControl = 'public, max-age=300';
 
@@ -66,6 +67,16 @@ function serveCopy(copy, method) {
   return new Response(method === 'HEAD' ? null : copy.body, { status: 200, headers });
 }
 
+/** Draws the page, or returns null so the build's page file is served when drawing fails. */
+function drawPage(page, livePages, pageLinks, shell) {
+  try {
+    return renderShopSearchPage({ page, livePages, pageLinks, shell });
+  } catch (error) {
+    console.error(`shop page ${page?.slug} could not be drawn: ${error?.message}`);
+    return null;
+  }
+}
+
 /** Where a retired page moved, kept on this site; the Shop home when it has nowhere to go. */
 function retiredPageTarget(answer) {
   const target = answer.body?.redirectTo;
@@ -102,11 +113,10 @@ export async function onRequest(context, apiFetch = fetch, now = () => new Date(
   const livePages = await readLivePages(apiFetch, cache, currentTime, waitUntil);
   const [pageLinks, shellResponse] = await Promise.all([
     readPageLinks(context.env.ASSETS, request.url),
-    context.env.ASSETS.fetch(new Request(new URL('/index.html', request.url))),
+    context.env.ASSETS.fetch(new Request(new URL(PageShellPath, request.url))),
   ]);
-  const html = shellResponse.ok
-    ? renderShopSearchPage({ page: answer.body, livePages: livePages ?? [answer.body], pageLinks, shell: await shellResponse.text() })
-    : null;
+  const shell = shellResponse.ok ? await shellResponse.text() : null;
+  const html = shell ? drawPage(answer.body, livePages ?? [answer.body], pageLinks, shell) : null;
   if (!html) return context.next();
 
   const headers = { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff' };

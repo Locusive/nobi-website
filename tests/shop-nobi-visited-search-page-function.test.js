@@ -33,7 +33,7 @@ function visit(path = "/shop/s/boots", method = "GET") {
   return {
     params: { slug: path.split("/").at(-1) },
     request: new Request(`https://nobi.ai${path}`, { method }),
-    env: { ASSETS: { fetch: async (request) => new URL(request.url).pathname === "/index.html"
+    env: { ASSETS: { fetch: async (request) => new URL(request.url).pathname === "/shop-nobi-page-shell.txt"
       ? new Response(Shell) : Response.json({}) } },
     next: async () => new Response("build file"),
     waitUntil: (promise) => pending.push(promise),
@@ -116,6 +116,17 @@ test("a retired page redirects to where it moved and an unknown page falls throu
   assert.equal(retired.status, 301);
   assert.equal(retired.headers.get("Location"), "https://nobi.ai/shop/s/boots");
   assert.equal(await unknown.text(), "build file");
+});
+
+test("a shell that cannot be drawn into serves the build's page file, not an error", async () => {
+  const context = visit();
+  context.env.ASSETS.fetch = async (request) => new URL(request.url).pathname === "/shop-nobi-page-shell.txt"
+    ? new Response("<html><head><title>Nobi</title></head><body><div id=\"root\"><p>Home</p></div></body></html>")
+    : Response.json({});
+
+  const response = await onRequest(context, api(LiveApi).apiFetch, () => Morning, memoryCache());
+
+  assert.equal(await response.text(), "build file");
 });
 
 test("an unsafe address never reaches the API", async () => {

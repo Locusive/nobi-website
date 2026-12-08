@@ -12,7 +12,7 @@ const shell = `<!doctype html><html><head><title>Nobi corporate</title>
 
 test('Pages invokes the function only for the exact-item route and its existing product middleware', () => {
   const routes = JSON.parse(readFileSync(new URL('../public/_routes.json', import.meta.url)));
-  assert.deepEqual(routes.include, ['/shop/p/*', '/shop/item/*']);
+  assert.deepEqual(routes.include, ['/shop/p/*', '/shop/item/*', '/shop/s/*']);
 });
 
 function context(path = `/shop/item/${id}`, method = 'GET') {

@@ -4,14 +4,13 @@
 import { readFileSync, existsSync, writeFileSync, mkdirSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
-import { renderPage, toScriptJson, writeFlatPageFile } from "./page-html.js";
+import { writeFlatPageFile } from "./page-html.js";
+import { renderPrebuiltPage } from "./shop-nobi-prebuilt-page-html.js";
 import { loadPageRenderer } from "./page-renderer.js";
-import { ShopNobiPinFeed } from "../src/utils/shopNobiPage.js";
 import { searchPagePath } from "../src/utils/shopNobiSearchPage.js";
 import { categoryPagePath } from "../src/utils/shopNobiCategoryPage.js";
-import { buildPrebuiltContentSeo, PrebuiltContentElementId, PrebuiltContentKind } from "../src/utils/shopNobiPrebuiltContent.js";
+import { PrebuiltContentKind } from "../src/utils/shopNobiPrebuiltContent.js";
 import { BodumPath, withoutProductPrices } from "../src/utils/shopNobiProductPage.js";
-import { IndexableRobots } from "../src/utils/previewImage.js";
 import { withAuthoredSearchPageCopy } from "./shop-nobi-editorial-copy.js";
 
 /**
@@ -74,16 +73,4 @@ function readShell(distDir) {
     throw new Error("prerender-shop: dist/index.html not found; run vite build first.");
   }
   return readFileSync(shellPath, "utf8");
-}
-
-/**
- * Builds one page's HTML. The embedded content goes first in the head so the assistant bundle's start-up code,
- * which reads a search page's search from it, always finds it.
- */
-function renderPrebuiltPage(content, shell, body) {
-  const seo = buildPrebuiltContentSeo(content);
-  const head = { ...seo, robots: seo.noindex ? "noindex, nofollow" : IndexableRobots, feed: ShopNobiPinFeed };
-  const html = renderPage(head, shell, body);
-  const contentElement = `<script type="application/json" id="${PrebuiltContentElementId}">${toScriptJson(content)}</script>`;
-  return html.replace("<head>", () => `<head>\n    ${contentElement}`);
 }

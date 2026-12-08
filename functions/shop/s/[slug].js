@@ -73,9 +73,8 @@ function retiredPageTarget(answer) {
 }
 
 /**
- * Builds a Shop search page when it is visited: the page and its products come from the API, which checks they are
- * still for sale, and the HTML is the same the build writes. Each page is kept in Cloudflare's cache until the next
- * 11:00 UTC; when the API cannot answer, the last good copy or the page file from the build is served.
+ * Builds a Shop search page on each visit from the API's live-checked page, keeping it until the next 11:00 UTC.
+ * When the API cannot answer, it serves the last good copy, else the build's page file.
  */
 export async function onRequest(context, apiFetch = fetch, now = () => new Date(), cache = caches.default) {
   const { request } = context;

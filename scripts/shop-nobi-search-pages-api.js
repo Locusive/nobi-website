@@ -20,8 +20,7 @@ export function readApiBaseUrl(env) {
 }
 
 /**
- * Fetches the page data as the API has it. The website takes whatever the API answers, however long ago the API read
- * its pages, so a deploy never fails because the API was busy.
+ * Fetches the page data as the API has it, however long ago the API read its pages.
  *
  * @param {string} apiBaseUrl The API base address.
  * @param {{timeoutMs?: number}} options A timeout override for local tests.

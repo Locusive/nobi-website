@@ -1,6 +1,5 @@
-// Bundles scripts/shop-search-page-renderer.jsx into one module the /shop/s/{slug} Pages Function imports. The page
-// code also holds build helpers that read and write files; a Function has no files, so those imports get stand-ins
-// that fail if called, and a data file read with readFileSync(new URL(...)) is written into the bundle.
+// Bundles scripts/shop-search-page-renderer.jsx for the /shop/s/{slug} Pages Function. A Function has no files, so
+// file imports get stand-ins that fail if called, and data files read at load time are written into the bundle.
 
 import { readFileSync } from "fs";
 import { join, dirname, resolve } from "path";

@@ -13,7 +13,7 @@ const STORIES = [
     slug: "/customers/lucchese",
     logo: "/media/logos/lucchese.svg",
     name: "Lucchese",
-    headline: "33x ROI in 90 days",
+    headline: "33x ROI in year one",
     body: "Lucchese replaced keyword search with Nobi and generated $1M+ in incremental revenue in year one, with a 21% conversion lift verified in an A/B test.",
     stats: [
       { value: "21%", label: "Conversion lift" },

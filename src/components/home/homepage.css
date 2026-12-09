@@ -162,3 +162,10 @@ section[id] { scroll-margin-top: 92px; }
 .nb-faq[open] .nb-faq-mark { transform: rotate(45deg); }
 .nb-faq-mark { transition: transform .18s ease; display: inline-block; }
 .nb-faq > summary:focus-visible { outline: 2px solid #6d3bff; outline-offset: 3px; border-radius: 6px; }
+
+/* Phones: the two-line hero title would shrink too far, so it wraps at a readable size, and the switch link is shorter. */
+@media (max-width: 640px) {
+  .nb-hero-title { font-size: 38px !important; line-height: 1.04 !important; }
+  .nb-hero-title span { display: inline !important; white-space: normal !important; }
+  .nb-hero-switch-more { display: none; }
+}

@@ -14,11 +14,14 @@ export default function MoreFeatures() {
       <div style={{ maxWidth: 1120, margin: "0 auto", width: "100%" }}>
         <div style={{ textAlign: "center", maxWidth: "40ch", margin: "0 auto" }}>
           <span style={{ fontFamily: "'SF Mono',ui-monospace,Menlo,monospace", fontSize: 12.5, letterSpacing: "0.2em", textTransform: "uppercase", color: "#6d3bff", fontWeight: 600 }}>
-            And more
+            Beyond search
           </span>
           <h2 style={{ margin: "14px 0 0", fontSize: "clamp(30px,3.6vw,46px)", fontWeight: 700, letterSpacing: "-0.03em", color: "#1b1626", lineHeight: 1.05 }}>
-            Everything else you get
+            More than a search bar
           </h2>
+          <p style={{ margin: "16px auto 0", fontSize: "clamp(16px,1.3vw,19px)", lineHeight: 1.5, color: "#5b5568" }}>
+            One agent, from the first question to the final click.
+          </p>
         </div>
         <div className="nb-grid3" style={{ marginTop: "clamp(40px,5vw,60px)", display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "clamp(16px,2vw,24px)" }}>
           {GRID_FEATURE_SLUGS.map((slug) => (

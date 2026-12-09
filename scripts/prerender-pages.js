@@ -10,6 +10,7 @@ import { loadPageRenderer } from "./page-renderer.js";
 import { CANONICAL_DESCRIPTION, LINKEDIN_URL } from "../src/constants/positioning.js";
 import { ShopNobiPageHead } from "../src/utils/shopNobiPage.js";
 import { AboutSeo } from "../src/content/about.js";
+import { SwitchSeo } from "../src/content/switch.js";
 import { ProductSchemaSummary, ProductSeo } from "../src/content/product.js";
 import { FEATURES, buildFeaturePath } from "../src/content/features.js";
 import { FEATURE_PAGES } from "../src/content/featurePages.js";
@@ -49,6 +50,7 @@ const product = (name, description, path) => ({
 
 const PAGES = [
   AboutSeo,
+  SwitchSeo,
   DuvetSizeSeo,
   UsbCPowerSeo,
   PhoneCaseSeo,
@@ -56,7 +58,7 @@ const PAGES = [
   SearchFromLinkSeo,
   GiftGuidesSeo,
   {
-    path: "/", title: "Nobi: Modern Site Search That Converts",
+    path: "/", title: "Nobi: A Modern Search and Support Agent That Converts",
     description: CANONICAL_DESCRIPTION,
     schema: [ORG, SITE, {
       "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Nobi",

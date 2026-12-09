@@ -4,6 +4,8 @@ import { startNobiField } from "./nobiField";
 import { useDemoForm } from "../../context/DemoFormContext";
 import { trackDemoFormOpened } from "../../utils/usageSignals";
 import { getSignupUrl } from "../../utils/signupUrl";
+import ScrollLink from "./ScrollLink";
+import { SwitchSeo } from "../../content/switch";
 
 const QUERIES = [
   "trail running shoes, wide fit",
@@ -108,6 +110,29 @@ export default function Hero() {
             padding: "104px 24px 40px",
           }}
         >
+          <ScrollLink
+            to={SwitchSeo.path}
+            className="nb-hero-switch"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              marginBottom: 22,
+              padding: "7px 14px",
+              borderRadius: 999,
+              background: "rgba(255,255,255,0.14)",
+              border: "1px solid rgba(255,255,255,0.35)",
+              color: "#fff7ee",
+              fontSize: 14,
+              fontWeight: 600,
+              textDecoration: "none",
+              backdropFilter: "blur(6px)",
+              WebkitBackdropFilter: "blur(6px)",
+            }}
+          >
+            Switching AI shopping assistants?<span className="nb-hero-switch-more"> See why brands choose Nobi</span>{" "}
+            <span aria-hidden="true">&rarr;</span>
+          </ScrollLink>
           <div
             style={{
               color: "rgba(255,247,238,0.82)",
@@ -117,21 +142,22 @@ export default function Hero() {
               textTransform: "uppercase",
             }}
           >
-            Semantic &middot; Conversational &middot; Converting
+            AI search agent for any site
           </div>
           <h1
+            className="nb-hero-title"
             style={{
               margin: "24px 0 0",
               fontWeight: 800,
               color: "#fff7ee",
-              fontSize: "clamp(42px,6vw,88px)",
+              fontSize: "clamp(22px,6vw,84px)",
               lineHeight: 0.98,
               letterSpacing: "-0.038em",
               textShadow: "0 2px 40px rgba(45,20,90,0.3)",
             }}
           >
-            <span style={{ display: "block", whiteSpace: "nowrap" }}>Modern site search</span>
-            <span style={{ display: "block", whiteSpace: "nowrap" }}>that converts</span>
+            <span style={{ display: "block", whiteSpace: "nowrap" }}>A modern search and</span>
+            <span style={{ display: "block", whiteSpace: "nowrap" }}>support agent that converts</span>
           </h1>
           <p
             style={{
@@ -142,8 +168,8 @@ export default function Hero() {
               maxWidth: "46ch",
             }}
           >
-            Keyword search is outdated. Nobi's modern techniques drive better results, so more of your visitors
-            convert.
+            Nobi understands what visitors mean, answers their questions from your own content, and shows them the
+            right product or next step.
           </p>
 
           <div style={{ width: "min(560px,94%)", marginTop: 38 }}>

@@ -110,29 +110,6 @@ export default function Hero() {
             padding: "104px 24px 40px",
           }}
         >
-          <ScrollLink
-            to={SwitchSeo.path}
-            className="nb-hero-switch"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              marginBottom: 22,
-              padding: "7px 14px",
-              borderRadius: 999,
-              background: "rgba(255,255,255,0.14)",
-              border: "1px solid rgba(255,255,255,0.35)",
-              color: "#fff7ee",
-              fontSize: 14,
-              fontWeight: 600,
-              textDecoration: "none",
-              backdropFilter: "blur(6px)",
-              WebkitBackdropFilter: "blur(6px)",
-            }}
-          >
-            Switching AI shopping assistants?<span className="nb-hero-switch-more"> See why brands choose Nobi</span>{" "}
-            <span aria-hidden="true">&rarr;</span>
-          </ScrollLink>
           <div
             style={{
               color: "rgba(255,247,238,0.82)",
@@ -150,9 +127,9 @@ export default function Hero() {
               margin: "24px 0 0",
               fontWeight: 800,
               color: "#fff7ee",
-              fontSize: "clamp(22px,6vw,84px)",
-              lineHeight: 0.98,
-              letterSpacing: "-0.038em",
+              fontSize: "clamp(22px,4.6vw,66px)",
+              lineHeight: 1.02,
+              letterSpacing: "-0.035em",
               textShadow: "0 2px 40px rgba(45,20,90,0.3)",
             }}
           >
@@ -168,8 +145,7 @@ export default function Hero() {
               maxWidth: "46ch",
             }}
           >
-            Nobi understands what visitors mean, answers their questions from your own content, and shows them the
-            right product or next step.
+            Nobi understands what visitors mean and answers their questions, so more of them buy.
           </p>
 
           <div style={{ width: "min(560px,94%)", marginTop: 38 }}>
@@ -264,6 +240,22 @@ export default function Hero() {
                 Book A Demo
               </span>
             </div>
+            <ScrollLink
+              to={SwitchSeo.path}
+              className="nb-hero-switch"
+              style={{
+                display: "inline-block",
+                marginTop: 22,
+                color: "rgba(255,247,238,0.86)",
+                fontSize: 14.5,
+                fontWeight: 500,
+                textDecoration: "underline",
+                textDecorationColor: "rgba(255,247,238,0.4)",
+                textUnderlineOffset: 4,
+              }}
+            >
+              Switching AI shopping assistants? See why brands choose Nobi &rarr;
+            </ScrollLink>
           </div>
         </div>
       </div>

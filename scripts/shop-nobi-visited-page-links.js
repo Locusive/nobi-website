@@ -1,6 +1,5 @@
-// The links a Shop search page gets from the rest of the build: the category page above it, its web story and its
-// product comparison. The build splits them over a few small files, and a page built when visited reads only its own
-// file, so it stays within Cloudflare's processing time for each visit.
+// A Shop search page's links from the rest of the build: its category page, web story and product comparison. They
+// are split over 64 small files, so a page built when visited reads only its own and stays within Cloudflare's limit.
 
 /** The folder the build writes the links files to, served at the same path. */
 export const PageLinksFolder = "shop-nobi-page-links";

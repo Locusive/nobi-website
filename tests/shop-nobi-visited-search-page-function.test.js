@@ -11,10 +11,11 @@ const Morning = new Date("2026-12-08T08:00:00Z");
 
 const Page = {
   slug: "boots", query: "boots", title: "Boots", description: "Compare boots from top stores.", guide: [], faq: [],
-  categoryPath: null, breadcrumbs: [], relatedSlugs: [], refreshedAt: "2026-12-08T09:10:00Z",
+  categoryPath: null, breadcrumbs: [], relatedSlugs: ["tall-boots"], refreshedAt: "2026-12-08T09:10:00Z",
   products: [{ name: "Roper Boot", storeName: "Lucchese", url: "https://lucchese.com/products/roper?variant=1",
     imageUrl: "https://cdn.shopify.com/roper.jpg", price: 425, currency: "USD", isInStock: true, paidLink: false }],
   publicationFilteredProducts: false,
+  linkedPages: [{ slug: "tall-boots", query: "tall boots", title: "Tall Boots" }],
 };
 
 /** Stands in for Cloudflare's cache. */
@@ -56,13 +57,12 @@ function api(answers) {
 
 const LiveApi = {
   "/v1/shop/page/boots": { status: 200, body: Page },
-  "/v1/shop/page-slugs": { status: 200, body: { pages: [{ slug: "boots", query: "boots", title: "Boots" }] } },
 };
 
 test("a first visit builds the page from the API and keeps it until 11:00 UTC", async () => {
   const cache = memoryCache();
   const context = visit();
-  const { apiFetch } = api(LiveApi);
+  const { apiFetch, asked } = api(LiveApi);
 
   const response = await onRequest(context, apiFetch, () => Morning, cache);
   await context.settle();
@@ -71,6 +71,8 @@ test("a first visit builds the page from the API and keeps it until 11:00 UTC", 
   assert.equal(response.status, 200);
   assert.match(html, /<h1[^>]*>Boots<\/h1>/);
   assert.match(html, /Roper Boot/);
+  assert.match(html, /<a href="\/shop\/s\/tall-boots"/, "a linked live page is linked");
+  assert.deepEqual(asked, ["/v1/shop/page/boots"], "only the one page is read from the API");
   assert.equal(cache.copies.get("https://nobi.ai/shop/s/boots").headers.get("Cache-Control"), "public, max-age=10800");
   assert.ok(cache.copies.has("https://nobi.ai/shop/s/boots?last-good-copy"));
 });
@@ -116,6 +118,19 @@ test("a retired page redirects to where it moved and an unknown page falls throu
   assert.equal(retired.status, 301);
   assert.equal(retired.headers.get("Location"), "https://nobi.ai/shop/s/boots");
   assert.equal(await unknown.text(), "build file");
+});
+
+test("a page answer without linked pages is served but not kept", async () => {
+  const cache = memoryCache();
+  const context = visit();
+  const { linkedPages, ...pageWithoutLinks } = Page;
+  const { apiFetch } = api({ "/v1/shop/page/boots": { status: 200, body: pageWithoutLinks } });
+
+  const response = await onRequest(context, apiFetch, () => Morning, cache);
+  await context.settle();
+
+  assert.match(await response.text(), /Roper Boot/);
+  assert.equal(cache.copies.size, 0);
 });
 
 test("a shell that cannot be drawn into serves the build's page file, not an error", async () => {

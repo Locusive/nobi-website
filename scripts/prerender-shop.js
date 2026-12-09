@@ -24,7 +24,7 @@ import { buildEditorialFeed } from "./shop-nobi-editorial-feed.js";
 import { webStoryPath } from "../src/utils/shopNobiWebStory.js";
 import { fetchImageSize as fetchImageSizeOnline } from "./image-size.js";
 import { buildPinFeedFiles, listPinFeedFiles } from "./shop-nobi-pin-feed.js";
-import { buildPageLinks, PageLinksFile, PageShellFile } from "./shop-nobi-visited-page-links.js";
+import { buildPageLinks, PageLinksFolder, PageShellFile, splitPageLinks } from "./shop-nobi-visited-page-links.js";
 import { appendLlmsTxtSection, appendRedirects, buildRetiredRedirects, buildShopNobiSitemap, readValidTime } from "./shop-nobi-search-page-listings.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -102,7 +102,10 @@ export async function prerenderShopNobiSearchPages({
   writeFileSync(join(distDir, ShopNobiSitemapFile), sitemap);
   writePinFeeds(distDir, plan.searchPages);
   // Pages built when visited read their category, story and comparison links from this file.
-  writeFileSync(join(distDir, PageLinksFile), JSON.stringify(buildPageLinks(plan.unlinkedPages, plan.searchPages)));
+  mkdirSync(join(distDir, PageLinksFolder), { recursive: true });
+  splitPageLinks(buildPageLinks(plan.unlinkedPages, plan.searchPages)).forEach((links, fileNumber) => {
+    writeFileSync(join(distDir, PageLinksFolder, `${fileNumber}.json`), JSON.stringify(links));
+  });
   writeFileSync(join(distDir, PageShellFile), readFileSync(join(distDir, "index.html"), "utf8"));
   updateFile(join(distDir, "_redirects"), (text) => appendRedirects(text, redirectLines, redirectRuleLimit));
   updateFile(join(distDir, "llms.txt"), (text) => appendLlmsTxtSection(text, plan.searchPages));

@@ -6,6 +6,8 @@ import { encodePaidLink } from "../src/utils/shopNobiPaidLink.js";
 import { readProductPlacement } from "../src/utils/shopNobiProductPlacement.js";
 
 const SlugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+/** The longest slug kept; a page's file name adds ".html" and file systems allow 255 characters. */
+const MaxSlugLength = 200;
 const CurrencyPattern = /^[A-Z]{3}$/;
 const IdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const UpdatedDateFormat = { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" };
@@ -38,10 +40,10 @@ const GreenRefillMembershipHolds = [
  * Returns whether a slug is safe to use in a file name and an address.
  *
  * @param {unknown} slug The slug to check.
- * @returns {boolean} True for lowercase letters and digits joined by single dashes.
+ * @returns {boolean} True for at most 200 lowercase letters and digits joined by single dashes.
  */
 export function isSafeSlug(slug) {
-  return typeof slug === "string" && SlugPattern.test(slug);
+  return typeof slug === "string" && slug.length <= MaxSlugLength && SlugPattern.test(slug);
 }
 
 /**

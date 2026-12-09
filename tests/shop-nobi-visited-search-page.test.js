@@ -6,7 +6,7 @@ import { linkCategoryPages, buildCategoryPages } from "../scripts/shop-nobi-cate
 import { linkWebStories } from "../scripts/shop-nobi-web-story-plan.js";
 import { withAuthoredSearchPageCopy } from "../scripts/shop-nobi-editorial-copy.js";
 import { renderPrebuiltPage } from "../scripts/shop-nobi-prebuilt-page-html.js";
-import { buildPageLinks } from "../scripts/shop-nobi-visited-page-links.js";
+import { buildPageLinks, pageLinksFileNumber, pageLinksPath, splitPageLinks } from "../scripts/shop-nobi-visited-page-links.js";
 import { PrebuiltContentKind } from "../src/utils/shopNobiPrebuiltContent.js";
 import { searchPagePath } from "../src/utils/shopNobiSearchPage.js";
 import { buildShopPageRenderer } from "../scripts/build-shop-page-renderer.js";
@@ -62,6 +62,32 @@ test("a page built when visited is the same HTML the build writes for it", async
     assert.equal(html, htmlBySlug.get(page.slug), `${page.slug} differs`);
   }
   assert.match(htmlBySlug.get("boots"), /<a href="\/shop\/s\/leather-boots"/, "related pages link to each other");
+});
+
+test("a page built from only the live pages it links to is the same HTML as from every live page", async () => {
+  const { htmlBySlug, pageLinks } = await renderAsTheBuildDoes();
+  const { renderShopSearchPage } = await import(await buildShopPageRenderer());
+  const page = ApiPages[0];
+  const linkedPages = ApiPages.filter(({ slug }) => page.relatedSlugs.includes(slug))
+    .map(({ slug, query, title }) => ({ slug, query, title }));
+  const fileLinks = splitPageLinks(pageLinks)[pageLinksFileNumber(page.slug)];
+
+  const html = renderShopSearchPage({ page, livePages: [page, ...linkedPages], pageLinks: fileLinks, shell: Shell });
+
+  assert.equal(html, htmlBySlug.get(page.slug));
+});
+
+test("every page's links land in exactly one of the 64 links files", () => {
+  const linksBySlug = Object.fromEntries(["boots", "tall-boots", "leather-boots"].map((slug) => [slug, { slug }]));
+
+  const files = splitPageLinks(linksBySlug);
+
+  assert.equal(files.length, 64);
+  for (const slug of Object.keys(linksBySlug)) {
+    assert.deepEqual(files[pageLinksFileNumber(slug)][slug], { slug });
+    assert.equal(pageLinksPath(slug), `/shop-nobi-page-links/${pageLinksFileNumber(slug)}.json`);
+  }
+  assert.equal(files.reduce((count, file) => count + Object.keys(file).length, 0), 3);
 });
 
 test("a page with an unsafe slug is not built", async () => {

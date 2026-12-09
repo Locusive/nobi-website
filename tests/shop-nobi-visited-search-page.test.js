@@ -77,6 +77,13 @@ test("a page built from only the live pages it links to is the same HTML as from
   assert.equal(html, htmlBySlug.get(page.slug));
 });
 
+test("a page whose address is too long for a file name is not built", () => {
+  const longSlug = Array.from({ length: 40 }, (_, index) => `word${index}`).join("-");
+
+  assert.ok(longSlug.length > 200);
+  assert.equal(selectUsablePages([{ ...ApiPages[0], slug: longSlug }, ApiPages[1]]).length, 1);
+});
+
 test("every page's links land in exactly one of the 64 links files", () => {
   const linksBySlug = Object.fromEntries(["boots", "tall-boots", "leather-boots"].map((slug) => [slug, { slug }]));
 

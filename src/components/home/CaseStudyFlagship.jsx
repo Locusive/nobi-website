@@ -2,7 +2,7 @@ import React from "react";
 
 const STATS = [
   { value: "$1M+", label: "extra revenue in year one" },
-  { value: "39x", label: "return on investment" },
+  { value: "33x", label: "return on investment" },
   { value: "2.5x", label: "more likely to buy" },
 ];
 

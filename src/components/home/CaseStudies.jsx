@@ -2,7 +2,7 @@ import React from "react";
 import ScrollLink from "./ScrollLink";
 
 const STUDIES = [
-  { to: "/customers/lucchese", logo: "/media/logos/lucchese.svg", alt: "Lucchese", height: 21, stat: "39x", label: "return on investment" },
+  { to: "/customers/lucchese", logo: "/media/logos/lucchese.svg", alt: "Lucchese", height: 21, stat: "33x", label: "return on investment" },
   { to: "/customers/untuckit", logo: "/media/logos/untuckit.svg", alt: "UNTUCKit", height: 16, stat: "+17.1%", label: "conversion-rate lift" },
   { to: "/customers/kilte", logo: "/media/logos/kilte.webp", alt: "Kilte", height: 19, stat: "+21.7%", label: "conversion-rate lift" },
 ];

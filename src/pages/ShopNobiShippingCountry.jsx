@@ -7,7 +7,7 @@ export default function ShopNobiShippingCountry() {
   useSEO(ShippingCountrySeo);
   const [country, setCountry] = useState('');
   const recordedView = useRef(false);
-  const countryName = country === 'CA' ? 'Canada' : 'United States';
+  const storeLinkText = country === 'CA' ? 'View on the Canadian store' : 'View on the U.S. store';
 
   useEffect(() => {
     if (recordedView.current) return;
@@ -37,12 +37,12 @@ export default function ShopNobiShippingCountry() {
           <h2 className="font-semibold">{product.name}</h2>
           <p className="mt-1">{product.option}</p>
           {country && <a className="mt-3 inline-block underline" href={product.links[country]}
-            aria-label={`View ${product.name} on the ${countryName} store`}
+            aria-label={`${storeLinkText} for ${product.name}`}
             onClick={() => recordShippingCountryAction('retailer-open', country, product.id)}
             onAuxClick={event => {
               if (event.button === 1) recordShippingCountryAction('retailer-open', country, product.id);
             }}>
-            View on the {country === 'CA' ? 'Canadian' : 'U.S.'} store
+            {storeLinkText}
           </a>}
         </li>)}
       </ul>

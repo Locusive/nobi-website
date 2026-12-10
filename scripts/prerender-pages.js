@@ -28,6 +28,7 @@ import { GiftBudgetSeo } from "../src/utils/giftBudget.js";
 import { SearchFromLinkSeo } from "../src/utils/searchFromLink.js";
 import { SpanishCatalogSeo } from "../src/utils/shopNobiSpanishCatalog.js";
 import { ShippingCountrySeo } from "../src/utils/shopNobiShippingCountry.js";
+import { PeerChoiceSeo } from "../src/utils/shopNobiPeerChoice.js";
 import { DreoFilterMatchSeo } from "../src/utils/shopNobiDreoFilterMatch.js";
 import { GiftGuidesSeo } from "../src/content/giftGuides.js";
 import { GiftChooserSeo } from "../src/content/giftChooserProducts.js";
@@ -61,6 +62,7 @@ const PAGES = [
   SearchFromLinkSeo,
   SpanishCatalogSeo,
   ShippingCountrySeo,
+  PeerChoiceSeo,
   DreoFilterMatchSeo,
   GiftGuidesSeo,
   {

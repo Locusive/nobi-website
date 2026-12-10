@@ -17,6 +17,8 @@ const MUTED = "#615b70";
 const PURPLE = "#6d3bff";
 const HERO_BG = "#6656ce";
 const NOBI_TINT = "#f4f0ff";
+// The font the homepage, pricing and product pages use.
+const SITE_FONT = "'Schibsted Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif";
 
 const CUSTOMER_LOGOS = [
   { src: "/media/logos/untuckit.svg", alt: "UNTUCKit", height: 20 },
@@ -82,15 +84,12 @@ function Cell({ cell }) {
   );
 }
 
-/**
- * Nobi and the picked tool, feature by feature, then the rows where the tool is stronger. On phones each feature's
- * name sits above its two cells.
- */
+/** Nobi and the picked tool, feature by feature. On phones each feature's name sits above its two cells. */
 function ComparisonTable({ tool }) {
   const hasOther = Boolean(tool.cells);
   const rows = [
     ...COMPARISON_ROWS.map((row) => ({ label: row.label, them: tool.cells?.[row.key], nobi: NOBI_CELLS[row.key] })),
-    ...(tool.stronger?.length ? [{ group: `Where ${tool.name} is stronger` }, ...tool.stronger] : []),
+    ...(tool.extraRows ?? []),
   ];
   const head = (content, nobi) => (
     <div style={{ padding: "18px 20px", display: "flex", alignItems: "center", minHeight: 72, height: "100%", boxSizing: "border-box", background: nobi ? NOBI_TINT : "transparent", borderRadius: nobi ? "16px 16px 0 0" : 0 }}>
@@ -107,15 +106,6 @@ function ComparisonTable({ tool }) {
       {rows.map((row, i) => {
         const line = { borderTop: "1px solid #ebe8f2", padding: "16px 20px" };
         const nobiCell = { ...line, background: NOBI_TINT, borderRadius: i === rows.length - 1 ? "0 0 16px 16px" : 0 };
-        if (row.group) {
-          return (
-            <div role="row" key="group" className="nb-switch-group" style={{ display: "contents" }}>
-              <div role="rowheader" className="nb-switch-label" style={{ ...line, borderTop: "2px solid #e2ddee", paddingTop: 22, fontSize: 12.5, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: MUTED }}>{row.group}</div>
-              {hasOther && <div role="cell" style={{ ...line, borderTop: "2px solid #e2ddee" }} />}
-              <div role="cell" style={{ ...nobiCell, borderTop: "2px solid #e2ddee" }} />
-            </div>
-          );
-        }
         return (
           <div role="row" key={row.label} style={{ display: "contents" }}>
             <div role="rowheader" className="nb-switch-label" style={{ ...line, fontSize: 15, fontWeight: 700, color: INK }}>{row.label}</div>
@@ -124,6 +114,31 @@ function ComparisonTable({ tool }) {
           </div>
         );
       })}
+    </div>
+  );
+}
+
+/** Under the table: where Nobi is stronger, and where the picked tool is. */
+function Wins({ tool }) {
+  const box = (title, points, nobi) => (
+    <div style={{ borderRadius: 18, padding: "22px 24px", background: nobi ? NOBI_TINT : "#faf9fc", border: nobi ? "1px solid #e4dcff" : "1px solid #ebe8f2" }}>
+      <h3 style={{ margin: 0, fontSize: 19, fontWeight: 800, letterSpacing: "-0.01em", color: INK }}>{title}</h3>
+      <ul style={{ listStyle: "none", margin: "14px 0 0", padding: 0, display: "flex", flexDirection: "column", gap: 10 }}>
+        {points.map((point) => (
+          <li key={point} style={{ display: "flex", gap: 10, fontSize: 15.5, lineHeight: 1.45, color: INK }}>
+            <span aria-hidden="true" style={{ flex: "none", width: 22, height: 22, marginTop: 1, borderRadius: 999, background: nobi ? PURPLE : "#e6f6ec", color: nobi ? "#fff" : "#1f8a4c", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+              <Check size={13} strokeWidth={3} />
+            </span>
+            {point}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+  return (
+    <div className="nb-grid2" style={{ marginTop: 32, display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 16 }}>
+      {box("Where Nobi is stronger", tool.wins.nobi, true)}
+      {box(`Where ${tool.name} is stronger`, tool.wins.them, false)}
     </div>
   );
 }
@@ -214,103 +229,106 @@ export default function Switch() {
   };
 
   return (
-    <PageLayout contentTop={0}>
-      {/* Hero: pick the tool you use today */}
-      <section style={{ position: "relative", overflow: "hidden", background: HERO_BG }}>
-        <div aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(60% 55% at 92% 12%, rgba(255,168,120,0.45), rgba(255,168,120,0) 70%), radial-gradient(55% 50% at 8% 92%, rgba(233,140,205,0.4), rgba(233,140,205,0) 72%)" }} />
-        <div style={{ position: "relative", maxWidth: 940, margin: "0 auto", padding: "clamp(140px,13vw,176px) 24px clamp(56px,6vw,80px)", textAlign: "center" }}>
-          <div style={{ color: "rgba(255,247,238,0.82)", fontSize: 13, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase" }}>Switch to Nobi</div>
-          <h1 style={{ margin: "20px auto 0", color: "#fff7ee", fontSize: "clamp(34px,4.8vw,60px)", fontWeight: 800, lineHeight: 1.04, letterSpacing: "-0.035em", textWrap: "balance" }}>
-            Compare Nobi to what you use today
-          </h1>
-          <p style={{ margin: "16px auto 0", color: "rgba(255,247,238,0.86)", fontSize: "clamp(17px,1.4vw,20px)", lineHeight: 1.5 }}>
-            Pick your current tool
-          </p>
-          <div role="tablist" aria-label="Your current tool" className="nb-switch-picker" style={{ marginTop: 32, display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 12 }}>
-            {SWITCH_TOOLS.map((t) => {
-              const selected = t.id === toolId;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  aria-controls="switch-comparison"
-                  onClick={() => pick(t.id)}
-                  style={{ position: "relative", cursor: "pointer", fontFamily: "inherit", height: 84, borderRadius: 16, display: "flex", alignItems: "center", justifyContent: "center", background: "#fff", border: "none", outline: selected ? "4px solid #ffd2b0" : "none", boxShadow: selected ? "0 20px 40px -18px rgba(30,12,80,0.7)" : "0 10px 24px -20px rgba(30,12,80,0.6)" }}
-                >
-                  <ToolMark tool={t} />
-                  {selected && (
-                    <span aria-hidden="true" style={{ position: "absolute", top: 8, right: 8, width: 22, height: 22, borderRadius: 999, background: PURPLE, color: "#fff", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
-                      <Check size={14} strokeWidth={3} />
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* The comparison for the picked tool */}
-      <section id="switch-comparison" role="tabpanel" style={{ scrollMarginTop: 90, background: "#fff", padding: "clamp(56px,6vw,88px) 24px" }}>
-        <div style={{ maxWidth: 1040, margin: "0 auto" }}>
-          <h2 style={{ ...H2, textAlign: "center" }}>{tool.cells ? `Nobi vs. ${tool.name}` : "What you get with Nobi"}</h2>
-          <div style={{ marginTop: 36 }}>
-            <ComparisonTable tool={tool} />
-          </div>
-          {tool.proof && (
-            <ScrollLink to={tool.proof.to} style={{ display: "flex", justifyContent: "center", alignItems: "baseline", flexWrap: "wrap", gap: "4px 12px", marginTop: 32, textDecoration: "none" }}>
-              <span style={{ fontSize: 30, fontWeight: 800, letterSpacing: "-0.03em", color: PURPLE }}>{tool.proof.value}</span>
-              <span style={{ fontSize: 15.5, color: MUTED }}>{tool.proof.text} &rarr;</span>
-            </ScrollLink>
-          )}
-          {tool.blog && (
-            <div style={{ marginTop: 20, textAlign: "right" }}>
-              <ScrollLink to={`/blog/${tool.blog}`} style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "#5a32c4", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>
-                Read the full Nobi vs. {tool.name} comparison <ArrowRight size={16} />
-              </ScrollLink>
+    <div style={{ fontFamily: SITE_FONT }}>
+      <PageLayout contentTop={0}>
+        {/* Hero: pick the tool you use today */}
+        <section style={{ position: "relative", overflow: "hidden", background: HERO_BG }}>
+          <div aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(60% 55% at 92% 12%, rgba(255,168,120,0.45), rgba(255,168,120,0) 70%), radial-gradient(55% 50% at 8% 92%, rgba(233,140,205,0.4), rgba(233,140,205,0) 72%)" }} />
+          <div style={{ position: "relative", maxWidth: 940, margin: "0 auto", padding: "clamp(140px,13vw,176px) 24px clamp(56px,6vw,80px)", textAlign: "center" }}>
+            <div style={{ color: "rgba(255,247,238,0.82)", fontSize: 13, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase" }}>Switch to Nobi</div>
+            <h1 style={{ margin: "20px auto 0", color: "#fff7ee", fontSize: "clamp(34px,4.8vw,60px)", fontWeight: 800, lineHeight: 1.04, letterSpacing: "-0.035em", textWrap: "balance" }}>
+              Compare Nobi to what you use today
+            </h1>
+            <p style={{ margin: "16px auto 0", color: "rgba(255,247,238,0.86)", fontSize: "clamp(17px,1.4vw,20px)", lineHeight: 1.5 }}>
+              Pick your current tool
+            </p>
+            <div role="tablist" aria-label="Your current tool" className="nb-switch-picker" style={{ marginTop: 32, display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 12 }}>
+              {SWITCH_TOOLS.map((t) => {
+                const selected = t.id === toolId;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    aria-controls="switch-comparison"
+                    onClick={() => pick(t.id)}
+                    style={{ position: "relative", cursor: "pointer", fontFamily: "inherit", height: 84, borderRadius: 16, display: "flex", alignItems: "center", justifyContent: "center", background: "#fff", border: "none", outline: selected ? "4px solid #ffd2b0" : "none", boxShadow: selected ? "0 20px 40px -18px rgba(30,12,80,0.7)" : "0 10px 24px -20px rgba(30,12,80,0.6)" }}
+                  >
+                    <ToolMark tool={t} />
+                    {selected && (
+                      <span aria-hidden="true" style={{ position: "absolute", top: 8, right: 8, width: 22, height: 22, borderRadius: 999, background: PURPLE, color: "#fff", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+                        <Check size={14} strokeWidth={3} />
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
             </div>
-          )}
+          </div>
+        </section>
+
+        {/* The comparison for the picked tool */}
+        <section id="switch-comparison" role="tabpanel" style={{ scrollMarginTop: 90, background: "#fff", padding: "clamp(56px,6vw,88px) 24px" }}>
+          <div style={{ maxWidth: 1040, margin: "0 auto" }}>
+            <h2 style={{ ...H2, textAlign: "center" }}>{tool.cells ? `Nobi vs. ${tool.name}` : "What you get with Nobi"}</h2>
+            <div style={{ marginTop: 36 }}>
+              <ComparisonTable tool={tool} />
+            </div>
+            {tool.wins && <Wins tool={tool} />}
+            {tool.proof && (
+              <ScrollLink to={tool.proof.to} style={{ display: "flex", justifyContent: "center", alignItems: "baseline", flexWrap: "wrap", gap: "4px 12px", marginTop: 32, textDecoration: "none" }}>
+                <span style={{ fontSize: 30, fontWeight: 800, letterSpacing: "-0.03em", color: PURPLE }}>{tool.proof.value}</span>
+                <span style={{ fontSize: 15.5, color: MUTED }}>{tool.proof.text} &rarr;</span>
+              </ScrollLink>
+            )}
+            {tool.blog && (
+              <div style={{ marginTop: 20, textAlign: "right" }}>
+                <ScrollLink to={`/blog/${tool.blog}`} style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "#5a32c4", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>
+                  Read the full Nobi vs. {tool.name} comparison <ArrowRight size={16} />
+                </ScrollLink>
+              </div>
+            )}
+          </div>
+        </section>
+
+        <div style={{ background: "#f8f7fb", paddingTop: "clamp(56px,6vw,80px)" }}>
+          <StoreDemo
+            title="See Nobi on your own store"
+            text="Search a real store the way shoppers would, or enter yours and compare it with what your shoppers see today."
+            background="#f8f7fb"
+          />
         </div>
-      </section>
 
-      <div style={{ background: "#f8f7fb", paddingTop: "clamp(56px,6vw,80px)" }}>
-        <StoreDemo
-          title="See Nobi on your own store"
-          text="Search a real store the way shoppers would, or enter yours and compare it with what your shoppers see today."
-          background="#f8f7fb"
-        />
-      </div>
+        <SwitchSteps tool={tool} />
+        <SwitchFaqs tool={tool} />
 
-      <SwitchSteps tool={tool} />
-      <SwitchFaqs tool={tool} />
+        {/* Proof */}
+        <section style={{ background: "#f8f7fb", padding: "clamp(56px,6vw,80px) 24px", textAlign: "center" }}>
+          <div style={{ fontSize: "clamp(24px,2.8vw,34px)", fontWeight: 800, letterSpacing: "-0.03em", color: INK }}>
+            On average, <span style={{ color: PURPLE }}>21.7% more conversions</span> with Nobi
+          </div>
+          <div style={{ marginTop: 28, display: "flex", flexWrap: "wrap", gap: "20px 48px", justifyContent: "center", alignItems: "center" }}>
+            {CUSTOMER_LOGOS.map((logo) => (
+              <img key={logo.alt} src={logo.src} alt={logo.alt} style={{ height: logo.height, width: "auto", filter: "grayscale(1)", opacity: 0.65 }} />
+            ))}
+          </div>
+          <ScrollLink to="/customers" style={{ display: "inline-flex", alignItems: "center", gap: 8, marginTop: 28, color: "#5a32c4", fontSize: 16, fontWeight: 600, textDecoration: "none" }}>
+            Read the customer stories <ArrowRight size={17} />
+          </ScrollLink>
+        </section>
 
-      {/* Proof */}
-      <section style={{ background: "#f8f7fb", padding: "clamp(56px,6vw,80px) 24px", textAlign: "center" }}>
-        <div style={{ fontSize: "clamp(24px,2.8vw,34px)", fontWeight: 800, letterSpacing: "-0.03em", color: INK }}>
-          On average, <span style={{ color: PURPLE }}>21.7% more conversions</span> with Nobi
-        </div>
-        <div style={{ marginTop: 28, display: "flex", flexWrap: "wrap", gap: "20px 48px", justifyContent: "center", alignItems: "center" }}>
-          {CUSTOMER_LOGOS.map((logo) => (
-            <img key={logo.alt} src={logo.src} alt={logo.alt} style={{ height: logo.height, width: "auto", filter: "grayscale(1)", opacity: 0.65 }} />
-          ))}
-        </div>
-        <ScrollLink to="/customers" style={{ display: "inline-flex", alignItems: "center", gap: 8, marginTop: 28, color: "#5a32c4", fontSize: 16, fontWeight: 600, textDecoration: "none" }}>
-          Read the customer stories <ArrowRight size={17} />
-        </ScrollLink>
-      </section>
-
-      {/* Close */}
-      <section style={{ background: HERO_BG, padding: "clamp(72px,8vw,110px) 24px", textAlign: "center" }}>
-        <h2 style={{ margin: 0, color: "#fff7ee", fontSize: "clamp(30px,3.8vw,48px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.05 }}>
-          Try Nobi next to what you have
-        </h2>
-        <p style={{ margin: "16px auto 30px", maxWidth: "42ch", color: "rgba(255,247,238,0.86)", fontSize: "clamp(16px,1.3vw,19px)", lineHeight: 1.5 }}>
-          Free for 30 days, with 100,000 messages. No need to turn anything off.
-        </p>
-        <Actions />
-      </section>
-    </PageLayout>
+        {/* Close */}
+        <section style={{ background: HERO_BG, padding: "clamp(72px,8vw,110px) 24px", textAlign: "center" }}>
+          <h2 style={{ margin: 0, color: "#fff7ee", fontSize: "clamp(30px,3.8vw,48px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.05 }}>
+            Try Nobi next to what you have
+          </h2>
+          <p style={{ margin: "16px auto 30px", maxWidth: "42ch", color: "rgba(255,247,238,0.86)", fontSize: "clamp(16px,1.3vw,19px)", lineHeight: 1.5 }}>
+            Free for 30 days, with 100,000 messages. No need to turn anything off.
+          </p>
+          <Actions />
+        </section>
+      </PageLayout>
+    </div>
   );
 }

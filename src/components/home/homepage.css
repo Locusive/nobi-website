@@ -182,7 +182,6 @@ section[id] { scroll-margin-top: 92px; }
   .nb-switch-table-solo { grid-template-columns: 1fr !important; }
   .nb-switch-table .nb-switch-corner { display: none; }
   .nb-switch-table .nb-switch-label { grid-column: 1 / -1; padding-bottom: 4px !important; }
-  .nb-switch-group [role="cell"] { display: none; }
   .nb-switch-table .nb-switch-label + [role="cell"], .nb-switch-table .nb-switch-label + [role="cell"] + [role="cell"] { border-top: none !important; padding: 8px 12px 14px !important; }
 }
 

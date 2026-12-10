@@ -6,8 +6,9 @@
 // "no" from silence. Re-check prices when the posts are updated.
 //
 // A cell's `v` is yes, partial, no, unknown or info (plain text, no mark); `note` is the short text shown in the table.
-// Each tool's `stronger` rows are where the posts say it's the better fit: they're shown under "Where {tool} is
-// stronger", with Nobi's honest answer beside each.
+// Each tool's `extraRows` are the features the posts say it does better; they're ordinary rows in its table, with
+// Nobi's honest answer beside each. `wins` is the summary under the table: where Nobi is stronger and where the tool
+// is. Each point must match a row of the table.
 
 export const COMPARISON_ROWS = [
   { key: "semantic", label: "Understands plain-language searches" },
@@ -48,6 +49,10 @@ const NOBI_ON = {
 export const SWITCH_TOOLS = [
   {
     id: "shopify",
+    wins: {
+      nobi: ["Answers shopper questions, with a citation on every answer", "A shopping assistant on search, product pages and the cart", "Full merchandising: hide, boost, bury and slot"],
+      them: ["Free and built into your Shopify plan", "Related and complementary product recommendations, free"],
+    },
     name: "Shopify search",
     logo: { src: "/media/logos/switch/shopify.svg", height: 30 },
     cells: {
@@ -59,7 +64,7 @@ export const SWITCH_TOOLS = [
       trial: { v: "yes", note: "Included free" },
       setup: { v: "yes", note: "Built in" },
     },
-    stronger: [
+    extraRows: [
       { label: "Product recommendations", them: { v: "yes", note: "Related and complementary products, free" }, nobi: NOBI_ON.recs },
     ],
     move: { title: "Add Nobi to your Shopify store in minutes", text: "Shopify search stays on while you test. Your catalog syncs on its own." },
@@ -70,6 +75,10 @@ export const SWITCH_TOOLS = [
   },
   {
     id: "algolia",
+    wins: {
+      nobi: ["Semantic search on every plan, not just Elevate", "Answers shopper questions, with citations", "A shopping assistant built in", "Live with a snippet, not an engineering build"],
+      them: ["Full API control over ranking and your frontend", "A larger integration marketplace", "Per-shopper personalization"],
+    },
     name: "Algolia",
     logo: { src: "/media/logos/switch/algolia.svg", height: 28 },
     move: { title: "Algolia takes weeks to months. Nobi takes a snippet.", text: "Algolia is an engineering build. Nobi comes with its own search UI, so there's nothing to build." },
@@ -86,7 +95,7 @@ export const SWITCH_TOOLS = [
       trial: { v: "yes", note: "Free Build plan, for development" },
       setup: { v: "no", note: "An engineering build, weeks to months" },
     },
-    stronger: [
+    extraRows: [
       { label: "API for a custom search UI", them: { v: "yes", note: "Full API control over ranking and frontend" }, nobi: NOBI_ON.api },
       { label: "Integrations", them: { v: "yes", note: "A larger integration marketplace" }, nobi: NOBI_ON.integrations },
       { label: "Per-shopper personalization", them: { v: "yes", note: "Advanced Personalization on Grow Plus and Elevate" }, nobi: NOBI_ON.personalization },
@@ -94,6 +103,10 @@ export const SWITCH_TOOLS = [
   },
   {
     id: "klevu",
+    wins: {
+      nobi: ["Answers shopper questions in the same search bar", "A shopping assistant built in", "Published pricing, from $29 a month"],
+      them: ["Per-shopper personalization, on the Expert tier", "Merchandising on category and collection pages"],
+    },
     name: "Klevu",
     logo: { src: "/media/logos/switch/klevu.png", height: 34 },
     move: { title: "Klevu takes days to go live. Nobi takes a snippet.", text: "Add Nobi beside Klevu and compare them on the same traffic." },
@@ -110,13 +123,17 @@ export const SWITCH_TOOLS = [
       trial: UNKNOWN,
       setup: { v: "yes", note: "Shopify App Store install, live in days" },
     },
-    stronger: [
+    extraRows: [
       { label: "Per-shopper personalization", them: { v: "yes", note: "On the Expert tier" }, nobi: NOBI_ON.personalization },
       { label: "Category and collection pages", them: { v: "yes", note: "Smart Category Merchandising" }, nobi: NOBI_ON.categoryPages },
     ],
   },
   {
     id: "searchspring",
+    wins: {
+      nobi: ["Understands plain-language searches without a rule for each", "Answers shopper questions, with citations", "A shopping assistant built in", "Published pricing, from $29 a month"],
+      them: ["Merchandising on category and collection pages", "Every result traces to a rule you can audit"],
+    },
     name: "Searchspring",
     logo: { src: "/media/logos/switch/searchspring.svg", height: 34 },
     move: { title: "Searchspring takes days to go live. Nobi takes a snippet.", text: "Add Nobi beside Searchspring and compare them on the same traffic." },
@@ -133,13 +150,17 @@ export const SWITCH_TOOLS = [
       trial: UNKNOWN,
       setup: { v: "yes", note: "Days on a standard Shopify store" },
     },
-    stronger: [
+    extraRows: [
       { label: "Category and collection pages", them: { v: "yes", note: "Rules for category and collection pages" }, nobi: NOBI_ON.categoryPages },
       { label: "Rule-by-rule control", them: { v: "yes", note: "Every result traces to a rule you can audit" }, nobi: { v: "partial", note: "Semantic ranking, with hide, boost, bury and slot on top" } },
     ],
   },
   {
     id: "constructor",
+    wins: {
+      nobi: ["Answers shopper questions, with citations", "Usage-based pricing, with no revenue share", "Live with a snippet, without a data team"],
+      them: ["Results reranked for each shopper in real time", "Search, browse, category and collection pages on one model"],
+    },
     name: "Constructor",
     logo: { src: "/media/logos/switch/constructor.svg", height: 24 },
     move: { title: "Constructor takes weeks to months. Nobi takes a snippet.", text: "No data team and no enterprise rollout. Add Nobi and test it on your traffic." },
@@ -156,13 +177,17 @@ export const SWITCH_TOOLS = [
       trial: UNKNOWN,
       setup: { v: "no", note: "Weeks to months, with a data team" },
     },
-    stronger: [
+    extraRows: [
       { label: "Per-shopper personalization", them: { v: "yes", note: "Reranks results for each shopper in real time" }, nobi: NOBI_ON.personalization },
       { label: "Category and collection pages", them: { v: "yes", note: "Search, browse, category and collection pages" }, nobi: NOBI_ON.categoryPages },
     ],
   },
   {
     id: "boost",
+    wins: {
+      nobi: ["Search that understands meaning, not just keywords", "Answers shopper questions, with citations", "A shopping assistant built in"],
+      them: ["Recommendation widgets included in the app", "A Shopify App Store install"],
+    },
     name: "Boost Commerce",
     logo: { src: "/media/logos/switch/boost.svg", height: 40 },
     move: { title: "Move from Boost to Nobi in minutes", text: "Add the snippet, keep Boost running, and compare them on the same traffic." },
@@ -179,12 +204,16 @@ export const SWITCH_TOOLS = [
       trial: UNKNOWN,
       setup: { v: "yes", note: "Shopify App Store install" },
     },
-    stronger: [
+    extraRows: [
       { label: "Product recommendations", them: { v: "yes", note: "Recommendation widgets included" }, nobi: NOBI_ON.recs },
     ],
   },
   {
     id: "rep",
+    wins: {
+      nobi: ["Storefront search, with merchandising controls", "Answers that cite their source", "Search and chat in one tool"],
+      them: ["Email, Instagram, Messenger and WhatsApp", "Live agents can join the chat", "Post-order tasks in chat"],
+    },
     name: "Rep AI",
     logo: { src: "/media/logos/switch/rep.svg", height: 26 },
     move: { title: "Add Nobi next to Rep AI in minutes", text: "Nobi adds storefront search and catalog-grounded answers. Keep Rep AI for the channels Nobi doesn't cover." },
@@ -202,7 +231,7 @@ export const SWITCH_TOOLS = [
       trial: { v: "yes", note: "14 days" },
       setup: { v: "partial", note: "Same-day install; flows take more work" },
     },
-    stronger: [
+    extraRows: [
       { label: "Email, SMS and social", them: { v: "yes", note: "Email, Instagram, Messenger and WhatsApp" }, nobi: NOBI_ON.channels },
       { label: "Live agents in chat", them: { v: "yes", note: "Live-agent drop-in" }, nobi: NOBI_ON.liveAgent },
       { label: "Order tasks in chat", them: { v: "yes", note: "Handles post-order tasks" }, nobi: NOBI_ON.orderTasks },
@@ -210,6 +239,10 @@ export const SWITCH_TOOLS = [
   },
   {
     id: "envive",
+    wins: {
+      nobi: ["Published pricing, from $29 a month", "A free trial you start yourself, with no demo call"],
+      them: ["A model trained for your brand", "Catalog enrichment and SEO content"],
+    },
     name: "Envive",
     move: { title: "Move from Envive in minutes", text: "Envive doesn't publish a setup timeline. Nobi goes in with a snippet, and your catalog syncs on its own on Shopify." },
     faqs: [
@@ -226,7 +259,7 @@ export const SWITCH_TOOLS = [
       trial: { v: "unknown", note: "Not listed on envive.ai" },
       setup: { v: "unknown", note: "No timeline published" },
     },
-    stronger: [
+    extraRows: [
       { label: "A model trained for your brand", them: { v: "yes", note: "Custom-trained for each brand" }, nobi: NOBI_ON.customModel },
       { label: "Catalog enrichment and SEO content", them: { v: "yes", note: "Enriches product data and writes SEO content" }, nobi: NOBI_ON.enrichment },
     ],

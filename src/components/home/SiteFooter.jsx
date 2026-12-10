@@ -15,7 +15,6 @@ const COLUMNS = [
       { to: "/pricing", label: "Pricing" },
       { to: SwitchSeo.path, label: "Switch to Nobi" },
       { to: "/faqs", label: "FAQs" },
-      { href: "https://docs.nobi.ai", label: "Docs", external: true },
     ],
   },
   {
@@ -32,13 +31,13 @@ const COLUMNS = [
     links: [
       { to: "/blog", label: "Blog" },
       { to: "/glossary", label: "Glossary" },
-      { to: "/bot", label: "NobiBot" },
+      { href: "https://docs.nobi.ai", label: "Docs", external: true },
     ],
   },
   {
     title: "Shop Nobi",
     links: [
-      { href: "/shop", label: "Shop Nobi searches" },
+      { href: "/shop", label: "Ask AI what to buy" },
       { href: "/shop/mcp", label: "Shop Nobi for AI agents" },
       { href: "/gift-guides", label: "Gift guides" },
       { href: "/about", label: "About Shop Nobi" },

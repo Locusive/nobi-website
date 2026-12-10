@@ -38,8 +38,9 @@ export function peerChoiceShareUrl(origin, choice) {
   return url.href;
 }
 
-export function peerChoiceListingPath(choice) {
-  return `/shop/item/${choice.variantId}?${traffic}`;
+export function peerChoiceListingPath(choice, isPeerArrival) {
+  const path = `/shop/item/${choice.variantId}`;
+  return isPeerArrival ? `${path}?${traffic}` : path;
 }
 
 export function isPeerChoiceListing(variantId, params) {

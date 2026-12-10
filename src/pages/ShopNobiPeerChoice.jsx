@@ -51,7 +51,7 @@ export default function ShopNobiPeerChoice() {
         {(reply ? [reply] : headphoneChoices).map(choice => <li className="rounded-lg border border-black/20 p-4 dark:border-white/30" key={choice.key}>
           <h2 className="font-semibold">{choice.name}</h2>
           <p className="mt-1">{choice.fit}</p>
-          <a className="mt-3 inline-block underline" href={peerChoiceListingPath(choice)}>View {choice.name} listing</a>
+          <a className="mt-3 inline-block underline" href={peerChoiceListingPath(choice, isInvitation || Boolean(reply))}>View {choice.name} listing</a>
           {isInvitation && !reply && <button className="ml-4 underline px-2 py-2" type="button"
             aria-pressed={selection === choice} onClick={() => choose(choice)}>Pick {choice.name}</button>}
         </li>)}

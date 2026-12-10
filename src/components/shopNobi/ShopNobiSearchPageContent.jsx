@@ -4,7 +4,6 @@ import { handleProductLinkClick } from "../../utils/shopNobiProductClick";
 import { FirstProductPosition, sendSearchPageShownProducts } from "../../utils/shopNobiShownProducts";
 import { formatPrice, readCrumbPath, readRelatedSearchPath } from "../../utils/shopNobiSearchPage";
 import { CommissionNotice, readStoreLinkRel } from "../../utils/shopNobiPage";
-import { MaxiDressFitImagePath, MaxiDressFitSlug } from "../../utils/shopNobiSearchPageFitImage";
 import { landingVariant, participatesInLandingExperiment, ProductsFirstVariant, recordLandingSearchSubmit } from "../../utils/shopNobiLandingExperiment";
 
 /**
@@ -49,12 +48,12 @@ export default function ShopNobiSearchPageContent({ page }) {
         ))}
       </ul>
       {productsFirst && <section className="mt-10" aria-label="Buying guidance"><BuyingGuide page={page} /></section>}
-      {page.slug === MaxiDressFitSlug && (
+      {page.fitImage && (
         <figure className="mt-8 max-w-md">
-          <img src={MaxiDressFitImagePath} alt="Dress diagram marking the high shoulder and hem"
+          <img src={page.fitImage.path} alt={page.fitImage.alt}
             width={840} height={470} loading="lazy" className="h-auto w-full rounded-xl" />
           <figcaption className="mt-2 text-sm text-black/70 dark:text-white/70">
-            Lay a dress you like flat. Measure from the highest point of the shoulder to the hem, then compare that length with the retailer’s garment measurements.
+            {page.fitImage.caption}
           </figcaption>
         </figure>
       )}

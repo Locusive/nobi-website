@@ -129,8 +129,14 @@ async function writeGiftGuides(distDir, giftGuides) {
  */
 async function planPages(fetchedPages, fileRoom, fetchImageSize) {
   const usablePages = selectUsablePages(fetchedPages);
-  const categoryLimit = Math.min(countCategories(usablePages), Math.max(0, fileRoom));
-  const { pages: unlinkedPages, leftOutCount } = buildSearchPages(usablePages, fileRoom - categoryLimit);
+  // Valid slugs can still exceed the filesystem's 255-byte component limit when written as .html.
+  // The request-time renderer can serve those URLs without writing a static file.
+  const staticPages = usablePages.filter(({ slug }) => Buffer.byteLength(`${slug}.html`, "utf8") <= 255);
+  if (staticPages.length !== usablePages.length) {
+    console.warn(`prerender-shop: skipped static files for ${usablePages.length - staticPages.length} overlong page slug(s).`);
+  }
+  const categoryLimit = Math.min(countCategories(staticPages), Math.max(0, fileRoom));
+  const { pages: unlinkedPages, leftOutCount } = buildSearchPages(staticPages, fileRoom - categoryLimit);
   const categoryPages = buildCategoryPages(unlinkedPages, categoryLimit);
 
   const storyRoom = fileRoom - categoryPages.length - unlinkedPages.length;

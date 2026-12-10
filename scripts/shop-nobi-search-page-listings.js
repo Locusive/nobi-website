@@ -3,7 +3,6 @@
 
 import { BodumPath } from "../src/utils/shopNobiProductPage.js";
 import { BaseUrl } from "../src/utils/shopNobiPage.js";
-import { MaxiDressFitImagePath, MaxiDressFitSlug } from "../src/utils/shopNobiSearchPageFitImage.js";
 import { htmlEscape } from "./prerender-blog.js";
 import { searchPagePath, searchPageUrl } from "../src/utils/shopNobiSearchPage.js";
 import { categoryPageUrl } from "../src/utils/shopNobiCategoryPage.js";
@@ -33,7 +32,7 @@ export function buildShopNobiSitemap(categoryPages, searchPages, stories, fallba
     ...categoryPages.map((category) => ({ url: categoryPageUrl(category.slug), refreshedAt: category.refreshedAt })),
     ...searchPages.filter((page) => page.products?.length > 0).map((page) => ({ url: searchPageUrl(page.slug), refreshedAt: readValidTime(page.lastModifiedAt) ?? page.refreshedAt,
       images: [...new Set([
-        ...(page.slug === MaxiDressFitSlug ? [`${BaseUrl}${MaxiDressFitImagePath}`] : []),
+        ...(page.fitImage ? [`${BaseUrl}${page.fitImage.path}`] : []),
         ...page.products.map(product => product.imageUrl).filter(Boolean),
       ])].slice(0, SitemapImageLimitPerPage) })),
     ...stories.map(({ page }) => ({ url: webStoryUrl(page.slug), refreshedAt: page.refreshedAt })),

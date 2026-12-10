@@ -68,9 +68,11 @@ test("a page built when visited is the same HTML the build writes for it", async
   assert.ok(htmlBySlug.get("gold-maxi-dresses").includes(`src="${image}"`));
   assert.ok(!htmlBySlug.get("boots").includes(image));
   const { pages } = buildSearchPages(selectUsablePages(ApiPages), ApiPages.length);
-  const sitemap = buildShopNobiSitemap([], pages, [], "2026-12-10");
+  const sitemap = buildShopNobiSitemap([], pages.map(withAuthoredSearchPageCopy), [], "2026-12-10");
   const entries = sitemap.split("</url>");
-  assert.ok(entries.find(entry => entry.includes("/shop/s/gold-maxi-dresses</loc>")).includes(image));
+  const goldEntry = entries.find(entry => entry.includes("/shop/s/gold-maxi-dresses</loc>"));
+  assert.ok(goldEntry.includes(image));
+  assert.ok(goldEntry.includes("<lastmod>2026-12-10T08:23:58Z</lastmod>"));
   assert.ok(entries.filter(entry => entry.includes(image)).length === 1);
 });
 

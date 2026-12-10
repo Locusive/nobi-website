@@ -7,6 +7,7 @@ import { formatPrice, readCrumbPath, readRelatedSearchPath } from "../../utils/s
 import { CommissionNotice, readStoreLinkRel } from "../../utils/shopNobiPage";
 import { ShoppingRequestStarter } from "./ShopNobiShoppingRequest.jsx";
 import ShopNobiGrinderFit from './ShopNobiGrinderFit.jsx';
+import { SamsungStorefrontCategory, SamsungStorefrontEntry, SamsungStorefrontTags } from "../../utils/shopNobiSamsungStorefront.js";
 import { PuzzleRentOrBuyCategory, PuzzleRentOrBuyEntry, PuzzleRentOrBuyTags } from "../../utils/shopNobiPuzzleRentOrBuy.js";
 import { DormFridgeCategory, DormFridgeEntry, DormFridgeTags } from "../../utils/shopNobiDormFridgePolicy.js";
 import { ConditionCompareEntry } from "../../utils/shopNobiConditionCompare.js";
@@ -56,6 +57,10 @@ export default function ShopNobiSearchPageContent({ page }) {
         && Object.entries(DormFridgeTags).every(([name, value]) => incomingTrafficTags[name] === value)) {
       sendShopNobiEvent("Shop Nobi Dorm Fridge Search Submitted", {});
     }
+    if (page.slug === SamsungStorefrontCategory
+        && Object.entries(SamsungStorefrontTags).every(([name, value]) => incomingTrafficTags[name] === value)) {
+      sendShopNobiEvent("Shop Nobi Samsung Storefront Search Submitted", {});
+    }
     if (page.slug === PuzzleRentOrBuyCategory
         && Object.entries(PuzzleRentOrBuyTags).every(([name, value]) => incomingTrafficTags[name] === value)) {
       sendShopNobiEvent("Shop Nobi Puzzle Rent or Buy Search Submitted", {});
@@ -74,6 +79,9 @@ export default function ShopNobiSearchPageContent({ page }) {
         <a className="underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" href={HeadphoneFeedPath}>Follow JBL prices in your RSS reader</a>
         <span aria-hidden="true"> · </span>
         <a className="underline underline-offset-2" href={ConditionCompareEntry}>Compare new and refurbished Bose QuietComfort</a>
+      </p>}
+      {page.slug === SamsungStorefrontCategory && <p className="mt-4 text-sm">
+        <a className="underline underline-offset-2" href={SamsungStorefrontEntry}>Check a Samsung appliance seller</a>
       </p>}
       {page.slug === PuzzleRentOrBuyCategory && <p className="mt-4 text-sm">
         <a className="underline underline-offset-2" href={PuzzleRentOrBuyEntry}>Compare borrowing and buying wooden puzzles</a>

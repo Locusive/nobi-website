@@ -35,6 +35,7 @@ const UsbCPowerCheck = lazy(() => import("./pages/UsbCPowerCheck.jsx"));
 const PhoneCaseCheck = lazy(() => import("./pages/PhoneCaseCheck.jsx"));
 const GiftBudget = lazy(() => import("./pages/GiftBudget.jsx"));
 const SearchFromLink = lazy(() => import("./pages/SearchFromLink.jsx"));
+const ShopNobiSamsungStorefront = lazy(() => import("./pages/ShopNobiSamsungStorefront.jsx"));
 const ShopNobiPuzzleRentOrBuy = lazy(() => import("./pages/ShopNobiPuzzleRentOrBuy.jsx"));
 const ShopNobiDormFridgePolicy = lazy(() => import("./pages/ShopNobiDormFridgePolicy.jsx"));
 const ShopNobiConditionCompare = lazy(() => import("./pages/ShopNobiConditionCompare.jsx"));
@@ -153,6 +154,7 @@ function App() {
           <Route path="/tools/phone-case-check" element={<PhoneCaseCheck />} />
           <Route path="/tools/gift-budget" element={<GiftBudget />} />
           <Route path="/tools/search-from-link" element={<SearchFromLink />} />
+          <Route path="/tools/samsung-appliance-seller-check" element={<ShopNobiSamsungStorefront />} />
           <Route path="/tools/wooden-puzzle-rent-or-buy" element={<ShopNobiPuzzleRentOrBuy />} />
           <Route path="/tools/dorm-fridge-capacity" element={<ShopNobiDormFridgePolicy />} />
           <Route path="/tools/bose-new-vs-refurbished" element={<ShopNobiConditionCompare />} />

@@ -2,6 +2,7 @@ import { renderShopSearchPage } from '../../../generated/shop-search-page-render
 import { pageLinksPath } from '../../../scripts/shop-nobi-visited-page-links.js';
 import { shoppingRequestTopic } from '../../../src/utils/shopNobiShoppingRequest.js';
 import { GiftSplitSlug } from '../../../src/utils/shopNobiGiftSplit.js';
+import { CoffeeUnitPricesSlug } from '../../../src/utils/shopNobiCoffeeUnitPrices.js';
 
 const Origin = 'https://nobi.ai';
 const ApiOrigin = 'https://api.nobi.ai';
@@ -92,7 +93,8 @@ export async function onRequest(context, apiFetch = fetch, now = () => new Date(
   // Preview deployments must not read or populate the production host's cache.
   const canonicalKey = `${url.origin}/shop/s/${slug}`;
   // Existing edge copies can predate the new controls on these pages.
-  const layout = slug === GiftSplitSlug ? 'gift-split-v1' : shoppingRequestTopic(slug) ? 'shopping-request-v1' : null;
+  const layout = slug === CoffeeUnitPricesSlug ? 'coffee-unit-price-v1'
+    : slug === GiftSplitSlug ? 'gift-split-v1' : shoppingRequestTopic(slug) ? 'shopping-request-v1' : null;
   const freshKey = layout ? `${canonicalKey}?layout=${layout}` : canonicalKey;
   const staleKey = `${canonicalKey}?last-good-copy`;
   const fresh = await cache.match(freshKey);

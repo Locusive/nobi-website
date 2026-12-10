@@ -5,13 +5,13 @@ const BaseUrl = "https://nobi.ai";
 
 export const SwitchSeo = Object.freeze({
   path: "/switch",
-  title: "Switching AI Shopping Assistants? Why Brands Choose Nobi | Nobi",
+  title: "Switching AI Shopping Assistants? Test Nobi Against Yours | Nobi",
   description:
-    "Moving off your current AI shopping assistant or site search? Nobi brings search, product answers, recommendations and cart help in one install, proven in A/B tests against the tool you run today.",
+    "For brands switching AI shopping assistants: run Nobi side by side with your current tool in an A/B test, and keep whichever sells more.",
   schema: [{
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "Switching AI shopping assistants? Why brands choose Nobi",
+    name: "Test Nobi against your current AI shopping assistant",
     url: `${BaseUrl}/switch`,
     about: { "@type": "SoftwareApplication", name: "Nobi", applicationCategory: "BusinessApplication", url: BaseUrl },
   }],

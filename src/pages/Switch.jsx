@@ -1,195 +1,187 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import PageLayout from "../components/PageLayout";
+import ScrollLink from "../components/home/ScrollLink";
+import FooterCTA from "../components/home/FooterCTA";
+import { FEATURE_SAMPLES } from "../components/features/featureSamples";
 import { SwitchSeo } from "../content/switch";
+import { ALL_FEATURES_PATH, buildFeaturePath } from "../content/features";
 import { useSEO } from "../hooks/useSEO";
-import { getSignupUrl } from "../utils/signupUrl";
 import { useDemoForm } from "../context/DemoFormContext";
-import { FEATURES, buildFeaturePath } from "../content/features";
+import { trackDemoFormOpened } from "../utils/usageSignals";
+import { getSignupUrl } from "../utils/signupUrl";
+import "../components/home/homepage.css";
 
-const featureName = (slug) => FEATURES.find((feature) => feature.slug === slug)?.name ?? slug;
+const INK = "#1b1626";
+const MUTED = "#615b70";
+const PURPLE = "#6d3bff";
 
-const GRADIENT = "bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent";
-
-// What a brand runs today, and the Nobi features that take each job over.
-const REPLACEMENTS = [
-  {
-    today: "An AI sales agent or stylist",
-    nobi: "Support agent and product Q&A",
-    body: "Answers fit, materials, compatibility and shipping questions from your own catalog, pages and policies, with a source for every answer.",
-    slugs: ["automated-support", "product-page-qa"],
-  },
-  {
-    today: "AI search",
-    nobi: "AI search, typeahead and AI filters",
-    body: "Understands what shoppers mean, sets filters from plain language, and never returns a dead end.",
-    slugs: ["ai-search", "search-as-you-type", "ask-ai-filters"],
-  },
-  {
-    today: "Upsells and recommendations",
-    nobi: "Recommendations and cart assistant",
-    body: "Related products on product pages and a helpful nudge in the cart, so more orders leave with more in them.",
-    slugs: ["product-recommendations", "cart-assistant"],
-  },
-  {
-    today: "Revenue reporting",
-    nobi: "Insights",
-    body: "What shoppers search for, ask about, click and buy, and the revenue that runs through Nobi.",
-    slugs: ["insights"],
-  },
-  {
-    today: "Agentic commerce",
-    nobi: "ChatGPT and Claude connectors",
-    body: "Your store inside ChatGPT and Claude, under your own name.",
-    slugs: ["ai-connectors"],
-  },
+// Results from the published customer stories. Each one was measured against the brand's previous search.
+const RESULTS = [
+  { logo: "/media/logos/lucchese.svg", alt: "Lucchese", height: 26, value: "+21%", label: "conversions in an A/B test", to: "/customers/lucchese" },
+  { logo: "/media/logos/untuckit.svg", alt: "UNTUCKit", height: 18, value: "+17.1%", label: "conversion rate in a two-month pilot", to: "/customers/untuckit" },
+  { logo: "/media/logos/kilte.webp", alt: "Kilte", height: 24, value: "+21.7%", label: "conversions, head to head", to: "/customers/kilte" },
 ];
 
-const REASONS = [
-  {
-    title: "Proven in A/B tests, not just dashboards",
-    body: "Lucchese saw a 21% conversion lift against Shopify search in an A/B test. Kilte won a head-to-head by 21.7%. UNTUCKit saw +17.1% in a two-month pilot.",
-  },
-  {
-    title: "Answers only from your content",
-    body: "Nobi answers from your catalog, pages and policies, and says so when it doesn't know. You control what shows, where and when.",
-  },
-  {
-    title: "Live in minutes, on any platform",
-    body: "Paste one snippet. Shopify catalogs sync automatically, and any other store, headless included, points Nobi to its product feed.",
-  },
-  {
-    title: "Simple, usage-based pricing",
-    body: "Message bundles from $29 a month, with 100,000 free messages during your 30-day trial.",
-  },
+// What a brand's current assistant does, shown as the Nobi screens that do it.
+const CAPABILITIES = [
+  { slug: "ai-search", headline: "Finds the right product", line: "Search that understands what shoppers mean." },
+  { slug: "automated-support", headline: "Answers every question", line: "Fit, materials, shipping, from your own content." },
+  { slug: "cart-assistant", headline: "Grows every order", line: "Recommendations on the product page and in the cart." },
 ];
 
 const STEPS = [
-  { title: "Try it on your store", body: "Sign up free and see Nobi on your own catalog in the dashboard, with no credit card." },
-  { title: "Test it against what you run today", body: "Hook Nobi into your A/B testing tool, or let us run the test with you." },
-  { title: "Move your traffic when the numbers say so", body: "Roll out search, answers, recommendations and the cart assistant at your own pace." },
+  { title: "Install in minutes", line: "One snippet. Your catalog syncs on its own." },
+  { title: "Test it against your current tool", line: "Split your traffic, or let us run the test with you." },
+  { title: "Keep the winner", line: "Move your traffic when the numbers say so." },
 ];
 
-/** The page for brands moving off another AI shopping assistant or site search. */
+const SAMPLE_WIDTH = 480;
+const SAMPLE_SCALE = 0.62;
+const SAMPLE_SHADOW = "0 24px 50px -30px rgba(20,16,40,0.35)";
+
+/** The hero's picture: Lucchese's A/B test, Nobi against the search it replaced. */
+function AbTestPicture() {
+  const rows = [
+    { name: "Shopify search", width: "68%", color: "rgba(27,22,38,0.18)", note: "Before" },
+    { name: "Nobi", width: "82%", color: PURPLE, note: "+21%" },
+  ];
+  return (
+    <div role="img" aria-label="Lucchese's A/B test: Nobi converted 21% more shoppers than Shopify search" style={{ width: "100%", maxWidth: 460, background: "#fff", borderRadius: 22, padding: "26px 28px 24px", boxShadow: "0 40px 80px -40px rgba(30,12,80,0.6)" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <img src="/media/logos/lucchese.svg" alt="" style={{ height: 22, width: "auto" }} />
+        <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: MUTED }}>A/B test</span>
+      </div>
+      <div style={{ marginTop: 22, fontSize: 13, color: MUTED }}>Conversion rate</div>
+      <div style={{ marginTop: 14, display: "flex", flexDirection: "column", gap: 16 }}>
+        {rows.map((row) => (
+          <div key={row.name}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, fontWeight: 600, color: INK }}>
+              <span>{row.name}</span>
+              <span style={{ color: row.name === "Nobi" ? PURPLE : MUTED }}>{row.note}</span>
+            </div>
+            <div style={{ marginTop: 8, height: 14, borderRadius: 999, background: "#f1eef8" }}>
+              <div style={{ width: row.width, height: "100%", borderRadius: 999, background: row.color }} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** The page for brands that run an AI shopping assistant today and are switching, or looking for something new. */
 export default function Switch() {
   const { onOpen } = useDemoForm();
   useSEO(SwitchSeo);
 
+  const openDemo = () => {
+    trackDemoFormOpened();
+    onOpen();
+  };
+
   return (
-    <PageLayout>
-      <div className="bg-gradient-to-b from-white via-white to-slate-50 text-black min-h-screen">
-        <section className="relative overflow-hidden">
-          <div className="absolute -left-32 -top-24 w-80 h-80 bg-purple-200/50 blur-3xl" aria-hidden />
-          <div className="absolute right-[-120px] top-16 w-96 h-96 bg-blue-200/50 blur-3xl" aria-hidden />
-          <div className="relative mx-auto max-w-4xl px-6 pb-16 pt-16 sm:pt-20 text-center space-y-6">
-            <p className="text-sm font-semibold tracking-[0.2em] text-fuchsia-600 uppercase">Switching or looking for something new?</p>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05] text-slate-900 text-balance">
-              Keep everything your shoppers rely on. <span className={GRADIENT}>Get more of it.</span>
+    <PageLayout contentTop={0}>
+      {/* Hero: who it's for, the offer, and the proof */}
+      <section style={{ position: "relative", overflow: "hidden", background: "#6656ce" }}>
+        <div aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(60% 55% at 92% 12%, rgba(255,168,120,0.45), rgba(255,168,120,0) 70%), radial-gradient(55% 50% at 8% 92%, rgba(233,140,205,0.4), rgba(233,140,205,0) 72%)" }} />
+        <div className="nb-feat-row" style={{ position: "relative", maxWidth: 1120, margin: "0 auto", padding: "clamp(150px,14vw,190px) 24px clamp(80px,9vw,120px)", display: "flex", alignItems: "center", gap: "clamp(40px,6vw,80px)" }}>
+          <div className="nb-feat-col" style={{ flex: "1 1 420px", minWidth: 280 }}>
+            <div style={{ color: "rgba(255,247,238,0.82)", fontSize: 13, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+              For brands switching AI shopping assistants
+            </div>
+            <h1 style={{ margin: "20px 0 0", color: "#fff7ee", fontSize: "clamp(36px,4.6vw,60px)", fontWeight: 800, lineHeight: 1.02, letterSpacing: "-0.035em" }}>
+              Test Nobi against your current assistant
             </h1>
-            <p className="text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-              Nobi brings AI search, product answers, recommendations and cart help together in one install, and proves
-              it in an A/B test against the tool you run today.
+            <p style={{ margin: "20px 0 0", maxWidth: "40ch", color: "rgba(255,247,238,0.86)", fontSize: "clamp(17px,1.4vw,20px)", lineHeight: 1.5 }}>
+              Run both side by side in an A/B test, and keep whichever sells more.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-2">
-              <button
-                onClick={onOpen}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl font-semibold transition bg-black text-white hover:opacity-90 shadow-sm h-12 px-7 text-base"
-              >
-                Talk to us about switching
-              </button>
-              <a
-                href={getSignupUrl()}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl font-medium transition border border-slate-300 bg-white text-slate-900 hover:border-slate-400 h-12 px-7 text-base"
-              >
-                Start free
+            <div style={{ marginTop: 32, display: "flex", gap: 13, flexWrap: "wrap" }}>
+              <span onClick={openDemo} style={{ cursor: "pointer", display: "inline-block", background: "#fff", color: "#5a32c4", borderRadius: 12, padding: "14px 25px", fontSize: 15.5, fontWeight: 700, boxShadow: "0 14px 30px -14px rgba(40,16,90,0.5)" }}>
+                Book A Demo
+              </span>
+              <a href={getSignupUrl()} style={{ display: "inline-block", background: "rgba(255,255,255,0.1)", color: "#fff7ee", border: "1px solid rgba(255,255,255,0.45)", borderRadius: 12, padding: "14px 25px", fontSize: 15.5, fontWeight: 600, textDecoration: "none" }}>
+                Start Free
               </a>
             </div>
           </div>
-        </section>
+          <div className="nb-feat-col" style={{ flex: "1 1 360px", minWidth: 280, display: "flex", justifyContent: "center", alignItems: "center" }}>
+            <AbTestPicture />
+          </div>
+        </div>
+      </section>
 
-        <section className="bg-white border-t border-slate-100 py-16">
-          <div className="mx-auto max-w-5xl px-6">
-            <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900 text-center">What you run today, on Nobi</h2>
-            <div className="mt-10 divide-y divide-slate-100 rounded-3xl border border-slate-200 bg-white">
-              {REPLACEMENTS.map((row) => (
-                <div key={row.today} className="grid md:grid-cols-[1fr_1.6fr] gap-3 md:gap-8 p-6 sm:p-8">
-                  <div>
-                    <div className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">You have</div>
-                    <div className="mt-1 text-lg font-semibold text-slate-900">{row.today}</div>
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold uppercase tracking-[0.16em] text-violet-600">On Nobi</div>
-                    <div className="mt-1 text-lg font-semibold text-slate-900">{row.nobi}</div>
-                    <p className="mt-2 text-slate-600 leading-relaxed">{row.body}</p>
-                    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
-                      {row.slugs.map((slug) => (
-                        <Link key={slug} to={buildFeaturePath(slug)} className="text-violet-600 hover:text-violet-800">
-                          {featureName(slug)} →
-                        </Link>
-                      ))}
+      {/* Results */}
+      <section style={{ background: "#fff", padding: "clamp(64px,7vw,96px) 24px" }}>
+        <div style={{ maxWidth: 1040, margin: "0 auto" }}>
+          <h2 style={{ margin: 0, textAlign: "center", fontSize: "clamp(28px,3.2vw,40px)", fontWeight: 700, letterSpacing: "-0.03em", color: INK }}>
+            Brands that tested Nobi kept it
+          </h2>
+          <div className="nb-grid3" style={{ marginTop: "clamp(32px,4vw,48px)", display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 20 }}>
+            {RESULTS.map((result) => (
+              <ScrollLink key={result.alt} to={result.to} className="nb-feature-tile" style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 18, padding: "28px 28px 26px", border: "1px solid rgba(20,16,40,0.09)", borderRadius: 20, textDecoration: "none" }}>
+                <img src={result.logo} alt={result.alt} style={{ height: result.height, width: "auto" }} />
+                <div>
+                  <div style={{ fontSize: 46, fontWeight: 800, lineHeight: 1, letterSpacing: "-0.03em", color: PURPLE }}>{result.value}</div>
+                  <div style={{ marginTop: 8, fontSize: 15, color: MUTED }}>{result.label}</div>
+                </div>
+              </ScrollLink>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* What it does */}
+      <section style={{ background: "#f8f7fb", padding: "clamp(64px,7vw,96px) 24px" }}>
+        <div style={{ maxWidth: 1120, margin: "0 auto" }}>
+          <h2 style={{ margin: 0, textAlign: "center", fontSize: "clamp(28px,3.2vw,40px)", fontWeight: 700, letterSpacing: "-0.03em", color: INK }}>
+            Everything your assistant does today
+          </h2>
+          <div className="nb-grid3" style={{ marginTop: "clamp(32px,4vw,48px)", display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 20 }}>
+            {CAPABILITIES.map(({ slug, headline, line }) => {
+              const Sample = FEATURE_SAMPLES[slug];
+              return (
+                <ScrollLink key={slug} to={buildFeaturePath(slug)} className="nb-feature-tile" style={{ display: "flex", flexDirection: "column", overflow: "hidden", background: "#fff", border: "1px solid rgba(20,16,40,0.09)", borderRadius: 20, textDecoration: "none" }}>
+                  <div aria-hidden="true" style={{ position: "relative", height: 220, overflow: "hidden", background: "#f1eef8" }}>
+                    <div style={{ position: "absolute", top: 24, left: "50%", width: SAMPLE_WIDTH, transform: `translateX(-50%) scale(${SAMPLE_SCALE})`, transformOrigin: "top center", pointerEvents: "none" }}>
+                      <Sample shadow={SAMPLE_SHADOW} />
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                  <div style={{ padding: "22px 24px 24px" }}>
+                    <div style={{ fontSize: 20, fontWeight: 700, letterSpacing: "-0.02em", color: INK }}>{headline}</div>
+                    <p style={{ margin: "6px 0 0", fontSize: 15, lineHeight: 1.5, color: MUTED }}>{line}</p>
+                  </div>
+                </ScrollLink>
+              );
+            })}
           </div>
-        </section>
+          <div style={{ marginTop: 32, textAlign: "center" }}>
+            <ScrollLink to={ALL_FEATURES_PATH} style={{ display: "inline-flex", alignItems: "center", gap: 8, color: "#5a32c4", fontSize: 16, fontWeight: 600, textDecoration: "none" }}>
+              See everything Nobi does <ArrowRight size={17} />
+            </ScrollLink>
+          </div>
+        </div>
+      </section>
 
-        <section className="py-16">
-          <div className="mx-auto max-w-5xl px-6">
-            <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900 text-center">Why brands choose Nobi</h2>
-            <div className="mt-10 grid sm:grid-cols-2 gap-5">
-              {REASONS.map((reason) => (
-                <div key={reason.title} className="rounded-3xl border border-slate-200 bg-white p-7">
-                  <div className="text-lg font-semibold text-slate-900">{reason.title}</div>
-                  <p className="mt-2 text-slate-600 leading-relaxed">{reason.body}</p>
-                </div>
-              ))}
-            </div>
-            <p className="mt-8 text-center">
-              <Link to="/customers" className="font-semibold text-violet-600 hover:text-violet-800">Read the customer stories →</Link>
-            </p>
-          </div>
-        </section>
+      {/* How switching works */}
+      <section style={{ background: "#fff", padding: "clamp(64px,7vw,96px) 24px" }}>
+        <div style={{ maxWidth: 1040, margin: "0 auto" }}>
+          <h2 style={{ margin: 0, textAlign: "center", fontSize: "clamp(28px,3.2vw,40px)", fontWeight: 700, letterSpacing: "-0.03em", color: INK }}>
+            How switching works
+          </h2>
+          <ol className="nb-grid3" style={{ listStyle: "none", margin: "clamp(32px,4vw,48px) 0 0", padding: 0, display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 32 }}>
+            {STEPS.map((step, i) => (
+              <li key={step.title}>
+                <div style={{ fontSize: 46, fontWeight: 800, lineHeight: 1, letterSpacing: "-0.03em", color: PURPLE }}>{i + 1}</div>
+                <div style={{ marginTop: 14, fontSize: 20, fontWeight: 700, letterSpacing: "-0.02em", color: INK }}>{step.title}</div>
+                <p style={{ margin: "6px 0 0", fontSize: 15.5, lineHeight: 1.5, color: MUTED }}>{step.line}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-        <section className="bg-white border-t border-slate-100 py-16">
-          <div className="mx-auto max-w-5xl px-6">
-            <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900 text-center">How switching works</h2>
-            <ol className="mt-10 grid md:grid-cols-3 gap-5">
-              {STEPS.map((step, i) => (
-                <li key={step.title} className="rounded-3xl border border-slate-200 bg-slate-50 p-7">
-                  <div className="text-sm font-semibold text-violet-600">0{i + 1}</div>
-                  <div className="mt-2 text-lg font-semibold text-slate-900">{step.title}</div>
-                  <p className="mt-2 text-slate-600 leading-relaxed">{step.body}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className="bg-gradient-to-b from-[#17122f] to-[#1c1540] text-white py-20">
-          <div className="mx-auto max-w-2xl px-6 text-center space-y-8">
-            <div className="space-y-4">
-              <h2 className="text-3xl sm:text-4xl font-semibold">Make the switch without the risk</h2>
-              <p className="text-lg text-white/70">See Nobi on your own store, then let the numbers decide.</p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button
-                onClick={onOpen}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl font-medium transition bg-white text-black hover:bg-white/90 shadow-sm h-12 px-6 text-base"
-              >
-                Talk to us about switching
-              </button>
-              <a
-                href={getSignupUrl()}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl font-medium transition border border-white/30 bg-white/10 text-white h-12 px-6 text-base hover:border-white/50"
-              >
-                Start free
-              </a>
-            </div>
-          </div>
-        </section>
-      </div>
+      <FooterCTA heading="Put Nobi up against your current assistant." body="Book a demo and we'll set up the A/B test with you." />
     </PageLayout>
   );
 }

@@ -7,6 +7,7 @@ import { useAdoptedAssistantContainer } from '../hooks/useAdoptedAssistantContai
 import { useSEO } from '../hooks/useSEO';
 import { canonicalVariantId, exactProductApiUrl, exactProductPath, readExactProductCard } from '../utils/shopNobiExactProduct';
 import { readStoreLinkRel, ShopNobiImage } from '../utils/shopNobiPage';
+import { isBarcodePilotArrival, recordBarcodePilot } from '../utils/shopNobiBarcodePilot';
 import { sendShopNobiEvent } from '../utils/shopNobiOutboundClick';
 import '../components/home/homepage.css';
 
@@ -24,12 +25,15 @@ export default function ShopExactProductPage() {
   const { key, search } = useLocation();
   const searchSlot = useRef(null);
   const lastQrArrival = useRef(null);
+  const lastBarcodeArrival = useRef(null);
   useAdoptedAssistantContainer(searchSlot);
   const [state, setState] = useState({ loading: true, card: null });
   const path = exactProductPath(variantId);
-  const isQrPilotItem = canonicalVariantId(variantId) === qrPilotVariant;
-  const isHomeScreenPilotItem = canonicalVariantId(variantId) === homeScreenPilotVariant;
+  const exactVariant = canonicalVariantId(variantId);
+  const isQrPilotItem = exactVariant === qrPilotVariant;
+  const isHomeScreenPilotItem = exactVariant === homeScreenPilotVariant;
   const tags = new URLSearchParams(search);
+  const isBarcodeArrival = isBarcodePilotArrival(exactVariant, tags);
   const isQrArrival = isQrPilotItem && tags.get('utm_source') === 'product_qr'
     && tags.get('utm_medium') === 'offline_referral' && tags.get('utm_campaign') === qrPilotCampaign;
 
@@ -39,10 +43,17 @@ export default function ShopExactProductPage() {
     recordQrPilot('tagged-arrival');
   }, [isQrArrival, key]);
 
+  useEffect(() => {
+    if (!isBarcodeArrival || lastBarcodeArrival.current === key) return;
+    lastBarcodeArrival.current = key;
+    recordBarcodePilot('listing-opened', { variantId: exactVariant });
+  }, [exactVariant, isBarcodeArrival, key]);
+
   const trackPilotStoreClick = event => {
     if (event.button !== 0 && event.button !== 1) return;
     if (isQrArrival) recordQrPilot('retailer-click');
     if (isHomeScreenPilotItem) recordHomeScreenStoreClick(search);
+    if (isBarcodeArrival) recordBarcodePilot('retailer-click', { variantId: exactVariant });
   };
 
   useEffect(() => {

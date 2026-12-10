@@ -4,6 +4,7 @@ import { shoppingRequestTopic } from '../../../src/utils/shopNobiShoppingRequest
 import { GiftSplitSlug } from '../../../src/utils/shopNobiGiftSplit.js';
 import { CoffeeUnitPricesSlug } from '../../../src/utils/shopNobiCoffeeUnitPrices.js';
 import { MessengerBagFitSlug } from '../../../src/utils/shopNobiMessengerBagFit.js';
+import { GrinderFitCategory } from '../../../src/utils/shopNobiGrinderFit.js';
 import { HeadphoneFeedCategory } from '../../../src/utils/shopNobiHeadphoneFeed.js';
 
 const Origin = 'https://nobi.ai';
@@ -21,6 +22,7 @@ const LayoutVersions = new Map([
   [GiftSplitSlug, 'gift-split-v1'],
   [MessengerBagFitSlug, 'messenger-bag-fit-v1'],
   [HeadphoneFeedCategory, 'headphone-rss-v1'],
+  [GrinderFitCategory, 'grinder-fit-v1'],
 ]);
 
 /**

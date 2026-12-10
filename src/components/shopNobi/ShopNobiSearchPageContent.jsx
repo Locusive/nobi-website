@@ -6,6 +6,8 @@ import { FirstProductPosition, sendSearchPageShownProducts } from "../../utils/s
 import { formatPrice, readCrumbPath, readRelatedSearchPath } from "../../utils/shopNobiSearchPage";
 import { CommissionNotice, readStoreLinkRel } from "../../utils/shopNobiPage";
 import { ShoppingRequestStarter } from "./ShopNobiShoppingRequest.jsx";
+import ShopNobiGrinderFit from './ShopNobiGrinderFit.jsx';
+import { GrinderFitCategory } from '../../utils/shopNobiGrinderFit.js';
 import ShopNobiGiftSplit from "./ShopNobiGiftSplit.jsx";
 import { GiftSplitSlug, giftSplitItems, readGiftSplit, recordGiftSplit } from "../../utils/shopNobiGiftSplit.js";
 import ShopNobiCoffeeUnitPrices from "./ShopNobiCoffeeUnitPrices.jsx";
@@ -54,6 +56,7 @@ export default function ShopNobiSearchPageContent({ page }) {
       {page.slug === HeadphoneFeedCategory && <p className="mt-4 text-sm">
         <a className="underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" href={HeadphoneFeedPath}>Follow JBL prices in your RSS reader</a>
       </p>}
+      {page.slug === GrinderFitCategory && <ShopNobiGrinderFit products={page.products} search={search} locationKey={key} />}
       {page.slug === MessengerBagFitSlug && page.products.length > 0 && <ShopNobiMessengerBagFit search={search} />}
       {page.slug === GiftSplitSlug && <ShopNobiGiftSplit key={key} items={giftItems} arrival={giftArrival} locationKey={key} />}
       {page.slug === CoffeeUnitPricesSlug && <ShopNobiCoffeeUnitPrices products={page.products} search={search} locationKey={key}

@@ -2,6 +2,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { LiveSearchAnchor, watchLandingOutcomes } from "../utils/shopNobiLandingExperiment";
 import { watchSearchFromLinkOutcomes } from "../utils/searchFromLink.js";
+import { SpanishCatalogSeo } from "../utils/shopNobiSpanishCatalog.js";
 import { focusRootSearch, rootSearchVariant, watchRootSearch } from "../utils/shopNobiRootSearchCta";
 import { isRecordedDemoLanding, startRecordedDemo, watchRecordedDemoOutcomes } from "../utils/shopNobiRecordedDemo.js";
 import { useLocation } from "react-router-dom";
@@ -90,6 +91,7 @@ export default function ShopPage({ prebuiltContent: builtContent = null }) {
       <div id={LiveSearchAnchor} ref={slotRef} className={prebuiltContent?.kind === PrebuiltContentKind.CategoryPage && place === PrebuiltContentPlace.BelowSearch ? CategorySearchClass : undefined} />
       {isEmptyRoot && !liveResultsHaveDrawn && <p className="mx-auto max-w-6xl px-4 py-3 text-sm text-black dark:text-white">
         <a className="underline" href="/tools/search-from-link#package-barcode-check">Check a LEGO package barcode</a>
+        <a className="ml-5 underline" lang="es" href={SpanishCatalogSeo.path}>Explorar en español</a>
       </p>}
       {prebuiltContent?.kind === PrebuiltContentKind.SearchPage && prebuiltContent.data.slug === "audio-components" && <div className="mx-auto max-w-6xl px-4 pb-8 text-black dark:text-white"><AudioBuyingGuide /></div>}
       {prebuiltContent?.kind === PrebuiltContentKind.SearchPage && prebuiltContent.data.slug === "duvet-covers" && <p className="mx-auto max-w-6xl px-4 pb-8 text-black dark:text-white"><a className="underline" href="/tools/duvet-cover-size">Compare cover and insert dimensions</a> before choosing an exact size.</p>}

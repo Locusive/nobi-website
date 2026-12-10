@@ -13,6 +13,7 @@ import { ElectionNightPath } from "../src/content/electionNight.js";
 import { ShopNobiMcpPath } from "../src/content/shopNobiMcp.js";
 import { AboutSeo } from "../src/content/about.js";
 import { SwitchSeo } from "../src/content/switch.js";
+import { SpanishCatalogSeo } from "../src/utils/shopNobiSpanishCatalog.js";
 import { FEATURES, buildFeaturePath } from "../src/content/features.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -37,6 +38,7 @@ const STATIC_PAGES = [
   { path: "/gift-guides", priority: "0.7", changefreq: "monthly" },
   { path: "/tools/gift-chooser",       priority: "0.6", changefreq: "monthly" },
   { path: "/tools/search-from-link", priority: "0.6", changefreq: "monthly" },
+  { path: SpanishCatalogSeo.path, priority: "0.6", changefreq: "monthly" },
   { path: "/",                       priority: "1.0", changefreq: "weekly"  },
   { path: "/product",                priority: "0.9", changefreq: "monthly" },
   ...FEATURES.map((feature) => ({ path: buildFeaturePath(feature.slug), priority: "0.8", changefreq: "monthly" })),

@@ -40,7 +40,10 @@ const PaidStoreLinkRel = "sponsored nofollow noopener";
 export const ShopNobiPinFeed = { title: "Shop Nobi searches", url: `${BaseUrl}/shop/pins.xml` };
 
 /** The /shop head values in the form the build writes. Crawlers follow its links; store links carry rel="nofollow". */
-export const ShopNobiPageHead = { ...ShopNobiPageSeo, robots: IndexableRobots, feed: ShopNobiPinFeed };
+export const ShopNobiPageHead = {
+  ...ShopNobiPageSeo, robots: IndexableRobots, feed: ShopNobiPinFeed,
+  openSearch: { title: "Shop Nobi Browse", url: "/shop-category-search.xml" },
+};
 
 /**
  * Returns the rel of a store link.

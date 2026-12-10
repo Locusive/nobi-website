@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Open a Shop Nobi category</title>
+  <link rel="search" type="application/opensearchdescription+xml" title="Shop Nobi Browse" href="/shop-category-search.xml">
+  <script src="/shop-category-jump.js" defer></script>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    main { max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; }
+    input, button { padding: .6rem; font: inherit; }
+    input { max-width: 100%; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="/shop">Shop Nobi</a>
+    <h1>Open a product category</h1>
+    <form id="category-form">
+      <label for="category-term">Category name</label>
+      <input id="category-term" maxlength="60" required autocomplete="off">
+      <button type="submit">Browse</button>
+    </form>
+    <p id="category-feedback" role="status"></p>
+    <ul>
+      <li><a href="/shop/s/laptop-backpacks">Laptop backpacks</a></li>
+      <li><a href="/shop/s/waterproof-hiking-boots-under-150">Waterproof hiking boots</a></li>
+      <li><a href="/shop/s/wireless-noise-cancelling-headphones-under-300">Noise-cancelling headphones</a></li>
+    </ul>
+    <p>In Firefox, go to <a href="https://support.mozilla.org/en-US/kb/add-custom-search-engine-firefox">Settings → Search → Search Shortcuts → Add</a>. Name the shortcut Shop Nobi Browse and enter the URL below.</p>
+    <label for="shortcut-template">Search engine URL for Settings</label>
+    <input id="shortcut-template" size="44" readonly value="https://nobi.ai/shop-category-jump?via=engine#q=%s">
+  </main>
+</body>
+</html>

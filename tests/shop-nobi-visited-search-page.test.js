@@ -10,6 +10,7 @@ import { buildPageLinks, pageLinksFileNumber, pageLinksPath, splitPageLinks } fr
 import { PrebuiltContentKind } from "../src/utils/shopNobiPrebuiltContent.js";
 import { searchPagePath } from "../src/utils/shopNobiSearchPage.js";
 import { buildShopPageRenderer } from "../scripts/build-shop-page-renderer.js";
+import { buildShopNobiSitemap } from "../scripts/shop-nobi-search-page-listings.js";
 
 const Shell = `<!doctype html><html><head><title>Nobi</title>
 <meta name="description" content="Nobi home"></head><body><div id="root"></div><script src="/assets/app.js"></script></body></html>`;
@@ -37,6 +38,7 @@ const ApiPages = [
   apiPage("boots", "Boots", ["leather-boots", "tall-boots"]),
   apiPage("leather-boots", "Leather Boots", ["boots"]),
   apiPage("tall-boots", "Tall Boots", ["boots", "leather-boots"]),
+  apiPage("gold-maxi-dresses", "Gold Maxi Dresses", []),
 ];
 
 /** Renders every page the way the build writes its page files today. */
@@ -62,6 +64,16 @@ test("a page built when visited is the same HTML the build writes for it", async
     assert.equal(html, htmlBySlug.get(page.slug), `${page.slug} differs`);
   }
   assert.match(htmlBySlug.get("boots"), /<a href="\/shop\/s\/leather-boots"/, "related pages link to each other");
+  const image = "/media/shop/maxi-dress-shoulder-to-hem.webp";
+  assert.ok(htmlBySlug.get("gold-maxi-dresses").includes(`src="${image}"`));
+  assert.ok(!htmlBySlug.get("boots").includes(image));
+  const { pages } = buildSearchPages(selectUsablePages(ApiPages), ApiPages.length);
+  const sitemap = buildShopNobiSitemap([], pages.map(withAuthoredSearchPageCopy), [], "2026-12-10");
+  const entries = sitemap.split("</url>");
+  const goldEntry = entries.find(entry => entry.includes("/shop/s/gold-maxi-dresses</loc>"));
+  assert.ok(goldEntry.includes(image));
+  assert.ok(goldEntry.includes("<lastmod>2026-12-10T08:23:58Z</lastmod>"));
+  assert.ok(entries.filter(entry => entry.includes(image)).length === 1);
 });
 
 test("a page built from only the live pages it links to is the same HTML as from every live page", async () => {

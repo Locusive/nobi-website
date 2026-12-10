@@ -187,7 +187,14 @@ const SelectedPageCopy = {
  */
 export function withAuthoredSearchPageCopy(page) {
   const revisions = [];
-  const authored = applyAuthoredCopy(page, revisions);
+  const copy = applyAuthoredCopy(page, revisions);
+  const authored = page.slug === "gold-maxi-dresses" && copy.products?.length
+    ? { ...copy, fitImage: {
+      path: "/media/shop/maxi-dress-shoulder-to-hem.webp",
+      alt: "Dress diagram marking the high shoulder and hem",
+      caption: "Lay a dress you like flat. Measure from the highest point of the shoulder to the hem, then compare that length with the retailer’s garment measurements.",
+    } }
+    : copy;
   if (page.products?.length) recordEditorialRevision(revisions, page, authored, AuthoredRevisionBySlug[page.slug]);
   // Clarification branches keep their reviewed bodies but can still carry generic source metadata.
   const metadata = authored.products?.length

@@ -87,7 +87,8 @@ export async function onRequest(context, apiFetch = fetch, now = () => new Date(
     return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
   }
 
-  const freshKey = `${Origin}/shop/s/${slug}`;
+  // Preview deployments must not read or populate the production host's cache.
+  const freshKey = `${url.origin}/shop/s/${slug}`;
   const staleKey = `${freshKey}?last-good-copy`;
   const fresh = await cache.match(freshKey);
   if (fresh) return serveCopy(fresh, request.method);

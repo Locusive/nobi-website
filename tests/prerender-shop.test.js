@@ -53,6 +53,23 @@ test("each page is written once, as <slug>.html, and a page with an unsafe slug 
   assert.ok(!existsSync(join(distDir, "shop/escape.html")) && !existsSync(join(distDir, "shop/s/escape.html")));
 });
 
+test("overlong slugs do not prevent the other search pages from building", async () => {
+  const fixture = readFixturePageData();
+  const allowed = "a".repeat(200);
+  const overlong = "b".repeat(251);
+  fixture.pages = [allowed, overlong].map(slug => ({ ...fixture.pages[0], slug }));
+  const folder = makeDistCopy();
+  try {
+    assert.equal(await prerenderWith({ body: fixture }, folder), 1);
+    assert.deepEqual(readdirSync(join(folder, "shop", "s")), [`${allowed}.html`]);
+    const sitemap = readFileSync(join(folder, "sitemap-shop.xml"), "utf8");
+    assert.ok(sitemap.includes(allowed));
+    assert.ok(!sitemap.includes(overlong));
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+});
+
 test("the head carries the page's own title, description, canonical, robots and link previews, escaped", async (t) => {
   const data = readFixturePageData();
   data.pages[0].products = data.pages[0].products.slice(0, 2);

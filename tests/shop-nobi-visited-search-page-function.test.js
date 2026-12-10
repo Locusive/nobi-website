@@ -29,11 +29,11 @@ function memoryCache() {
 }
 
 /** A visit to a Shop page, with the build's files served by ASSETS. */
-function visit(path = "/shop/s/boots", method = "GET") {
+function visit(path = "/shop/s/boots", method = "GET", origin = "https://nobi.ai") {
   const pending = [];
   return {
     params: { slug: path.split("/").at(-1) },
-    request: new Request(`https://nobi.ai${path}`, { method }),
+    request: new Request(`${origin}${path}`, { method }),
     env: { ASSETS: { fetch: async (request) => new URL(request.url).pathname === "/shop-nobi-page-shell.txt"
       ? new Response(Shell) : Response.json({}) } },
     next: async () => new Response("build file"),
@@ -89,6 +89,27 @@ test("a later visit is served from the cache without asking the API", async () =
   assert.equal(response.status, 200);
   assert.match(await response.text(), /Roper Boot/);
   assert.deepEqual(asked, []);
+});
+
+test("a preview uses its own page and fallback cache entries", async () => {
+  const cache = memoryCache();
+  const production = visit();
+  await onRequest(production, api(LiveApi).apiFetch, () => Morning, cache);
+  await production.settle();
+
+  const previewOrigin = "https://preview.nobi-website.pages.dev";
+  const preview = visit("/shop/s/boots", "GET", previewOrigin);
+  const previewApi = api({
+    ...LiveApi,
+    "/v1/shop/page/boots": { status: 200, body: { ...Page, products: [{ ...Page.products[0], name: "Preview Boot" }] } },
+  });
+  const response = await onRequest(preview, previewApi.apiFetch, () => Morning, cache);
+  await preview.settle();
+
+  assert.match(await response.text(), /Preview Boot/);
+  assert.deepEqual(previewApi.asked, ["/v1/shop/page/boots"]);
+  assert.ok(cache.copies.has(`${previewOrigin}/shop/s/boots?last-good-copy`));
+  assert.match(await cache.copies.get("https://nobi.ai/shop/s/boots").text(), /Roper Boot/);
 });
 
 test("when the API cannot answer, the last good copy is served, else the build's page file", async () => {

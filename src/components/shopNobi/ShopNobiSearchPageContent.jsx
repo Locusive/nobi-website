@@ -48,6 +48,15 @@ export default function ShopNobiSearchPageContent({ page }) {
         ))}
       </ul>
       {productsFirst && <section className="mt-10" aria-label="Buying guidance"><BuyingGuide page={page} /></section>}
+      {page.fitImage && (
+        <figure className="mt-8 max-w-md">
+          <img src={page.fitImage.path} alt={page.fitImage.alt}
+            width={840} height={470} loading="lazy" className="h-auto w-full rounded-xl" />
+          <figcaption className="mt-2 text-sm text-black/70 dark:text-white/70">
+            {page.fitImage.caption}
+          </figcaption>
+        </figure>
+      )}
       {page.productComparisonPath && <p className="mt-6"><a className="underline" href={page.productComparisonPath}>Compare sellers for the Bodum Tribute 34 oz French press</a></p>}
       <Questions faq={page.faq} />
       <WebStoryLink storyPath={page.storyPath} />

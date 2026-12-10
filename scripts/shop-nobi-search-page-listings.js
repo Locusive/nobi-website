@@ -31,7 +31,10 @@ export function buildShopNobiSitemap(categoryPages, searchPages, stories, fallba
     ...(productPage?.products.length ? [{ url: `${BaseUrl}${BodumPath}`, refreshedAt: productPage.offersCheckedAt }] : []),
     ...categoryPages.map((category) => ({ url: categoryPageUrl(category.slug), refreshedAt: category.refreshedAt })),
     ...searchPages.filter((page) => page.products?.length > 0).map((page) => ({ url: searchPageUrl(page.slug), refreshedAt: readValidTime(page.lastModifiedAt) ?? page.refreshedAt,
-      images: [...new Set((page.products ?? []).map(product => product.imageUrl).filter(Boolean))].slice(0, SitemapImageLimitPerPage) })),
+      images: [...new Set([
+        ...(page.fitImage ? [`${BaseUrl}${page.fitImage.path}`] : []),
+        ...page.products.map(product => product.imageUrl).filter(Boolean),
+      ])].slice(0, SitemapImageLimitPerPage) })),
     ...stories.map(({ page }) => ({ url: webStoryUrl(page.slug), refreshedAt: page.refreshedAt })),
     ...editorialStories.map(({ page }) => ({ url: webStoryUrl(page.slug), refreshedAt: page.refreshedAt })),
     ...giftGuides.map((guide) => ({ url: `${BaseUrl}${guide.path}`, refreshedAt: guide.lastModifiedAt,
@@ -39,7 +42,7 @@ export function buildShopNobiSitemap(categoryPages, searchPages, stories, fallba
   ];
   const entries = pageEntries.map((entry) => {
     const lastModified = readValidTime(entry.refreshedAt) ?? fallbackLastModified;
-    // Products have already passed the same URL and merchant-rights checks used by the rendered page.
+    // Product photos have passed the URL and merchant-rights checks used by the rendered page.
     const images = (entry.images ?? []).map(url => `\n    <image:image><image:loc>${htmlEscape(url)}</image:loc></image:image>`).join("");
     return `  <url>\n    <loc>${htmlEscape(entry.url)}</loc>\n    <lastmod>${htmlEscape(lastModified)}</lastmod>${images}\n  </url>`;
   });

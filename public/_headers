@@ -3,3 +3,6 @@
 /blog/*.md
   Content-Type: text/markdown; charset=utf-8
   X-Robots-Tag: all
+
+/shop-category-search.xml
+  Content-Type: application/opensearchdescription+xml; charset=utf-8

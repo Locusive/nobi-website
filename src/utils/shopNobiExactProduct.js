@@ -1,3 +1,4 @@
+import { LandscapeBulbs, LandscapeEnergyTags } from "./shopNobiLandscapeEnergy.js";
 import { sendShopNobiEvent } from './shopNobiOutboundClick.js';
 
 const VariantIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -41,6 +42,10 @@ export function readExactProductCard(payload, variantId) {
 }
 
 const exactPlacements = new Map([
+  ...LandscapeBulbs.map(bulb => [bulb.variantId, {
+    source: LandscapeEnergyTags.utm_source, medium: LandscapeEnergyTags.utm_medium,
+    campaign: LandscapeEnergyTags.utm_campaign, event: 'Shop Nobi Landscape Energy Retailer Click',
+  }]),
   ['766fed37-a1e0-41c8-8b01-eb20c18630e0', {
     source: 'friendica', medium: 'native_topic', campaign: 'bikepacking_bar_bag_fit_20261210',
     event: 'Shop Nobi Friendica Bikepacking Retailer Click',

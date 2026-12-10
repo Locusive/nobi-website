@@ -7,6 +7,7 @@ import { formatPrice, readCrumbPath, readRelatedSearchPath } from "../../utils/s
 import { CommissionNotice, readStoreLinkRel } from "../../utils/shopNobiPage";
 import { ShoppingRequestStarter } from "./ShopNobiShoppingRequest.jsx";
 import ShopNobiGrinderFit from './ShopNobiGrinderFit.jsx';
+import { ConditionCompareEntry } from "../../utils/shopNobiConditionCompare.js";
 import { LandscapeEnergyEntrySlug, LandscapeEnergyPath } from "../../utils/shopNobiLandscapeEnergy.js";
 import { GrinderFitCategory } from '../../utils/shopNobiGrinderFit.js';
 import ShopNobiGiftSplit from "./ShopNobiGiftSplit.jsx";
@@ -56,6 +57,8 @@ export default function ShopNobiSearchPageContent({ page }) {
       {hasRequestPilot && <ShoppingRequestStarter slug={page.slug} request={request} />}
       {page.slug === HeadphoneFeedCategory && <p className="mt-4 text-sm">
         <a className="underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" href={HeadphoneFeedPath}>Follow JBL prices in your RSS reader</a>
+        <span aria-hidden="true"> · </span>
+        <a className="underline underline-offset-2" href={ConditionCompareEntry}>Compare new and refurbished Bose QuietComfort</a>
       </p>}
       {page.slug === LandscapeEnergyEntrySlug && <p className="mt-4 text-sm">
         <a className="underline underline-offset-2" href={LandscapeEnergyPath}>Estimate yearly landscape lighting costs</a>

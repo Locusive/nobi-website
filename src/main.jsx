@@ -35,6 +35,7 @@ const UsbCPowerCheck = lazy(() => import("./pages/UsbCPowerCheck.jsx"));
 const PhoneCaseCheck = lazy(() => import("./pages/PhoneCaseCheck.jsx"));
 const GiftBudget = lazy(() => import("./pages/GiftBudget.jsx"));
 const SearchFromLink = lazy(() => import("./pages/SearchFromLink.jsx"));
+const ShopNobiConditionCompare = lazy(() => import("./pages/ShopNobiConditionCompare.jsx"));
 const ShopNobiLandscapeEnergy = lazy(() => import("./pages/ShopNobiLandscapeEnergy.jsx"));
 const ShopNobiPackingList = lazy(() => import("./pages/ShopNobiPackingList.jsx"));
 const ShopNobiHolidayReturns = lazy(() => import("./pages/ShopNobiHolidayReturns.jsx"));
@@ -150,6 +151,7 @@ function App() {
           <Route path="/tools/phone-case-check" element={<PhoneCaseCheck />} />
           <Route path="/tools/gift-budget" element={<GiftBudget />} />
           <Route path="/tools/search-from-link" element={<SearchFromLink />} />
+          <Route path="/tools/bose-new-vs-refurbished" element={<ShopNobiConditionCompare />} />
           <Route path="/tools/landscape-lighting-cost" element={<ShopNobiLandscapeEnergy />} />
           <Route path="/tools/travel-packing-list" element={<ShopNobiPackingList />} />
           <Route path="/tools/holiday-return-dates" element={<ShopNobiHolidayReturns />} />

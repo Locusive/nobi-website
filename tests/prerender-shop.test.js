@@ -12,6 +12,16 @@ import { buildSearchPages } from "../scripts/shop-nobi-search-page-view.js";
 
 let distDir;
 
+/** The inline search form sits between a page's summary and its guidance. */
+const SearchFormStart = '<form action="/shop" method="get"';
+
+/** Checks the page opens with its heading, dates, summary and search form, then shows its guidance before the products. */
+function assertTopThenGuide(body, expectedTop, expectedGuide) {
+  const topIndex = body.indexOf(expectedTop);
+  assert.ok(topIndex >= 0, "the page opens with its heading, dates, summary and search form");
+  assert.ok(body.indexOf(expectedGuide, topIndex) > topIndex, "the guidance follows the search form, before the products");
+}
+
 test("built products retain only known placement decisions without inventing decisions for old page data", () => {
   const source = readFixturePageData().pages[0];
   const reasons = ["affiliate", "paid_merchant", "organic", undefined, "Boost"];
@@ -41,6 +51,23 @@ test("each page is written once, as <slug>.html, and a page with an unsafe slug 
     assert.ok(!existsSync(join(distDir, `shop/s/${slug}`)), `No second copy for ${slug}`);
   }
   assert.ok(!existsSync(join(distDir, "shop/escape.html")) && !existsSync(join(distDir, "shop/s/escape.html")));
+});
+
+test("overlong slugs do not prevent the other search pages from building", async () => {
+  const fixture = readFixturePageData();
+  const allowed = "a".repeat(200);
+  const overlong = "b".repeat(251);
+  fixture.pages = [allowed, overlong].map(slug => ({ ...fixture.pages[0], slug }));
+  const folder = makeDistCopy();
+  try {
+    assert.equal(await prerenderWith({ body: fixture }, folder), 1);
+    assert.deepEqual(readdirSync(join(folder, "shop", "s")), [`${allowed}.html`]);
+    const sitemap = readFileSync(join(folder, "sitemap-shop.xml"), "utf8");
+    assert.ok(sitemap.includes(allowed));
+    assert.ok(!sitemap.includes(overlong));
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
 });
 
 test("the head carries the page's own title, description, canonical, robots and link previews, escaped", async (t) => {
@@ -83,11 +110,14 @@ test("filtered listings replace inventory-dependent guidance consistently in the
     '<p class="mt-1 text-sm text-black/50 dark:text-white/50">Content revised October 27, 2026</p>',
     '<p class="mt-2 max-w-3xl text-black/70 dark:text-white/70">',
     "3 product listings are displayed. Confirm the selected variant&#x27;s current price, availability and purchase terms with the retailer.</p>",
+    SearchFormStart,
+  ].join("");
+  const expectedGuide = [
     '<p class="mt-3 max-w-3xl text-black/70 dark:text-white/70">Check each product card for its listed price and currency. Confirm the selected variant&#x27;s current price, availability and purchase terms with the retailer.</p>',
     '<p class="mt-3 max-w-3xl text-black/70 dark:text-white/70">Use the search box below to describe your preferred features, size and budget and look for other options.</p>',
     '<ul class="mt-6 grid',
   ].join("");
-  assert.ok(body.includes(expectedTop));
+  assertTopThenGuide(body, expectedTop, expectedGuide);
   const html = readOutput("shop/s/black-leather-boots.html");
   assert.ok(html.includes('<meta name="description" content="3 product listings are displayed.'));
   assert.ok(!body.includes("Leather &lt;boots&gt; last for years with care."));
@@ -106,10 +136,13 @@ test("missing descriptions use a fallback for populated pages while empty pages 
     '<h1 class="mt-4 text-3xl font-semibold">boots: Search Products</h1>',
     '<p class="mt-1 text-sm text-black/50 dark:text-white/50">Catalog refreshed October 9, 2026</p>',
     '<p class="mt-2 max-w-3xl text-black/70 dark:text-white/70">No product listings are displayed for boots. Enter your preferences in Shop Nobi to search for other options.</p>',
+    SearchFormStart,
+  ].join("");
+  const expectedGuide = [
     '<p class="mt-3 max-w-3xl text-black/70 dark:text-white/70">No product listings are displayed on this page. Use the search box below to describe what you need and look for other options.</p>',
     '<ul class="mt-6 grid',
   ].join("");
-  assert.ok(body.includes(expectedTop));
+  assertTopThenGuide(body, expectedTop, expectedGuide);
   assert.ok(!body.includes(">Questions</h2>"));
   assert.equal(readScriptJson(readOutput("shop/s/boots.html"), "page-schema").length, 2, "No FAQPage without questions");
 });

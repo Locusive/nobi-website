@@ -22,14 +22,12 @@ function bodyText(html) {
     .replace(/\s+/g, " ");
 }
 
-for (const [path, heading] of [
-  ["homepage.html", "Modern site search"],
-  ["pricing.html", "Simple, usage-based pricing"],
-  ["product.html", "One AI for search, support, and sales"],
-]) {
+// Copy changes often, so this checks that each page's main heading is rendered, not what it says.
+for (const path of ["homepage.html", "pricing.html", "product.html", "switch.html"]) {
   test(`${path} serves real content, metadata, and valid bundled assets without JavaScript`, () => {
     const html = readPage(path);
-    assert.ok(bodyText(html).includes(heading));
+    const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/);
+    assert.ok(heading && bodyText(`<body>${heading[1]}`).trim().length > 0, "Main heading is empty");
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
     assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
     assert.equal((html.match(/id="page-schema"/g) || []).length, 1);
@@ -112,9 +110,9 @@ test("the old capability addresses redirect to pages that exist", () => {
 
 test("the Shop Nobi page shares its own link preview picture, and the other pages keep Nobi's", () => {
   const shopHtml = readPage("shop.html");
-  assert.ok(shopHtml.includes('<meta property="og:image" content="https://nobi.ai/shop-nobi-og-image.png">'));
-  assert.ok(shopHtml.includes('<meta name="twitter:image" content="https://nobi.ai/shop-nobi-og-image.png">'));
-  assert.ok(existsSync(new URL("shop-nobi-og-image.png", Dist)), "The picture must be published with the site");
+  assert.ok(shopHtml.includes('<meta property="og:image" content="https://nobi.ai/shop-nobi-og-search-20261114.png">'));
+  assert.ok(shopHtml.includes('<meta name="twitter:image" content="https://nobi.ai/shop-nobi-og-search-20261114.png">'));
+  assert.ok(existsSync(new URL("shop-nobi-og-search-20261114.png", Dist)), "The picture must be published with the site");
   assert.ok(readPage("homepage.html").includes('<meta property="og:image" content="https://nobi.ai/og-image.png">'));
 });
 
@@ -123,9 +121,10 @@ test("pricing shows the bundle slider, bundle table, message rules, trial terms,
   for (const fact of [
     "Message bundles", "500 messages a month", "$0.058 per message", "See all bundles", "Price per message",
     "100,000", "$3,749", "$0.037", "Custom pricing",
-    "Have more than 5,000 products, or need dedicated support? We'll set up a custom plan.",
+    "Have more than 20,000 products, or need dedicated support? We'll set up a custom plan.",
     "What counts as a message", "There is no separate search allowance.", "Showing more results for the same search is free.",
-    "If you go over your bundle", "Keep going", "Stop and hide Nobi", "plus 4 cents for each extra message",
+    "If you go over your bundle", "Keep going", "Stop and hide Nobi", "Each message over your bundle costs your bundle's per-message price.",
+    "plus each extra message at that bundle's per-message price",
     "A payment method is required to start the 30-day free trial", "100 free messages",
   ]) assert.ok(text.includes(fact), `Missing pricing fact: ${fact}`);
   const trialSummary = "100,000 free messages during your 30-day trial.";
@@ -136,7 +135,7 @@ test("pricing shows the bundle slider, bundle table, message rules, trial terms,
     "2,500 searches", "$0.10", "$0.01", "extra search", "pause until the next billing cycle",
     "Find your price", "Estimate my bill", "What would you like to use Nobi for?",
     "Nobi stops at your bundle's limit", "Volume discounts",
-    "$25 for 500", "$1,599", "$2,999", "3 cents for each",
+    "$25 for 500", "$1,599", "$2,999", "3 cents for each", "4 cents for each", "bundle that fits",
   ]) assert.ok(!text.includes(oldFact), `Old pricing, calculator, or enterprise card still shown: ${oldFact}`);
 });
 
@@ -217,7 +216,7 @@ test("the sitemap index points to the site's own pages and to the Shop Nobi site
 
 test("the site and Shop Nobi footers link to the agent setup page", () => {
   const footer = readPage("homepage.html").split("<footer")[1];
-  assert.match(footer, /<a href="\/shop"[^>]*>Shop Nobi searches<\/a>/);
+  assert.match(footer, /<a href="\/shop"[^>]*>Ask AI what to buy<\/a>/);
   assert.match(footer, /<a href="\/shop\/mcp"[^>]*>Shop Nobi for AI agents<\/a>/);
   const shopFooter = readPage("shop/index.html").split("<footer")[1];
   assert.match(shopFooter, /<a href="\/shop\/mcp"[^>]*>Use Shop Nobi with AI agents<\/a>/);

@@ -94,7 +94,7 @@ Dealers who've heard the Chevy Watsonville story (a ChatGPT-powered bot that agr
 
 Nobi also handles the [questions shoppers ask after they find a vehicle](https://nobi.ai/blog/ai-assistant-dealership-website) they like. Warranty coverage, financing options, the trade-in process: Nobi answers from the content you've already published, with an inline citation on every answer showing the exact source.
 
-There's no search engineer required, no synonym lists to maintain, and no ranking rules to tune by hand after setup. Nobi connects to your existing inventory feed with a small site-side install. Pricing starts at $29/month for 500 messages, where a search or a chat question each count as one message. If a dealership goes over its bundle, it can keep going and pay for the bundle that fits that month, or have Nobi stop and hide until next month.
+There's no search engineer required, no synonym lists to maintain, and no ranking rules to tune by hand after setup. Nobi connects to your existing inventory feed with a small site-side install. Pricing starts at $29/month for 500 messages, where a search or a chat question each count as one message. If a dealership goes over its bundle, it can keep going and pay its bundle's per-message price for each extra message, or have Nobi stop and hide until next month.
 
 ## How does Nobi translate a shopper's plain-English description into matching vehicles from your inventory?
 
@@ -111,6 +111,8 @@ Short spec-based searches work differently. A query like "2022 Camry" takes a fa
 Connecting that feed takes the same format your DMS already sends to Cars.com or Autotrader: a feed URL or file upload. You point Nobi at it, and it indexes the VDP attributes it finds: make, model, year, trim, price, mileage, body style, condition, and available feature data. The index refreshes twice daily automatically, so lot changes reach search results within hours.
 
 No new data pipeline required. Nobi reads the standard inventory feed formats dealers already produce for third-party listing sites. If the export goes to Autotrader today, it works with Nobi tomorrow. You don't go back to your DMS vendor for a new configuration.
+
+No feed at all? Nobi can also read your inventory straight from your website, with no feed file. It does this today for dealers on Dealer Inspire, Coast Technology and space.auto, in addition to many other dealer website platforms.
 
 The twice-daily refresh has a practical upside your BDC will notice: a vehicle that sells in the morning is gone from search results by the afternoon cycle. Shoppers stop calling about cars you already delivered. And a vehicle that comes in on trade gets indexed at the next refresh without anyone touching a setting.
 

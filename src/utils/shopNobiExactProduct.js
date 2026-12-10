@@ -1,3 +1,5 @@
+import { sendShopNobiEvent } from './shopNobiOutboundClick.js';
+
 const VariantIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const Base62VariantIdPattern = /^[0-9A-Za-z]{22}$/;
 const Base62Digits = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
@@ -36,4 +38,14 @@ export function readExactProductCard(payload, variantId) {
     if (url.origin !== 'https://api.nobi.ai' || !url.pathname.startsWith('/v1/shop/go/')) return null;
   } catch { return null; }
   return { ...product, paidLink: Boolean(product.paidLink) };
+}
+
+/** Measure the bikepacking placement independently from ordinary search clicks. */
+export function recordFriendicaBikepackingRetailerClick(variantId, browser = globalThis) {
+  if (variantId !== '766fed37-a1e0-41c8-8b01-eb20c18630e0') return;
+  const tags = new URLSearchParams(browser.location.search);
+  if (tags.get('utm_source') !== 'friendica' || tags.get('utm_medium') !== 'native_topic'
+      || tags.get('utm_campaign') !== 'bikepacking_bar_bag_fit_20261210') return;
+  // The campaign-specific name can be read without scanning the raw details JSON.
+  sendShopNobiEvent('Shop Nobi Friendica Bikepacking Retailer Click', { variantId }, browser);
 }

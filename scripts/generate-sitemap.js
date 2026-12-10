@@ -12,6 +12,11 @@ import { BaseusScreenPath } from "../src/content/baseusScreens.js";
 import { ElectionNightPath } from "../src/content/electionNight.js";
 import { ShopNobiMcpPath } from "../src/content/shopNobiMcp.js";
 import { AboutSeo } from "../src/content/about.js";
+import { SwitchSeo } from "../src/content/switch.js";
+import { SpanishCatalogSeo } from "../src/utils/shopNobiSpanishCatalog.js";
+import { ShippingCountrySeo } from "../src/utils/shopNobiShippingCountry.js";
+import { PeerChoiceSeo } from "../src/utils/shopNobiPeerChoice.js";
+import { DreoFilterMatchSeo } from "../src/utils/shopNobiDreoFilterMatch.js";
 import { FEATURES, buildFeaturePath } from "../src/content/features.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -35,11 +40,17 @@ const STATIC_PAGES = [
   { path: "/tools/gift-budget", priority: "0.6", changefreq: "monthly" },
   { path: "/gift-guides", priority: "0.7", changefreq: "monthly" },
   { path: "/tools/gift-chooser",       priority: "0.6", changefreq: "monthly" },
+  { path: "/tools/search-from-link", priority: "0.6", changefreq: "monthly" },
+  { path: SpanishCatalogSeo.path, priority: "0.6", changefreq: "monthly" },
+  { path: ShippingCountrySeo.path, priority: "0.6", changefreq: "monthly" },
+  { path: PeerChoiceSeo.path, priority: "0.6", changefreq: "monthly" },
+  { path: DreoFilterMatchSeo.path, priority: "0.6", changefreq: "monthly" },
   { path: "/",                       priority: "1.0", changefreq: "weekly"  },
   { path: "/product",                priority: "0.9", changefreq: "monthly" },
   ...FEATURES.map((feature) => ({ path: buildFeaturePath(feature.slug), priority: "0.8", changefreq: "monthly" })),
   { path: "/pricing",                priority: "0.8", changefreq: "monthly" },
   { path: "/faqs",                   priority: "0.8", changefreq: "monthly" },
+  { path: SwitchSeo.path,            priority: "0.8", changefreq: "monthly" },
   { path: "/customers",              priority: "0.8", changefreq: "monthly" },
   { path: "/customers/lucchese",     priority: "0.8", changefreq: "monthly" },
   { path: "/customers/untuckit",     priority: "0.8", changefreq: "monthly" },

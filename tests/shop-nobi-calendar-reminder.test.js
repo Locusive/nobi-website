@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { buildPriceRecheckCalendar, downloadPriceRecheck, PriceRecheckVariantId } from '../src/utils/shopNobiCalendarReminder.js';
+import {
+  buildPriceRecheckCalendar, downloadPriceRecheck, isPriceRecheckReturn, PriceRecheckVariantId,
+  recordPriceRecheckRetailerClick,
+} from '../src/utils/shopNobiCalendarReminder.js';
 import { makeBrowser } from './fixtures/shop-nobi-click-browser.js';
 
 test('a calendar reminder keeps the exact item and campaign without invitations or alarms', () => {
@@ -25,6 +28,19 @@ test('tomorrow means the next local calendar day across daylight-saving changes'
     assert.match(buildPriceRecheckCalendar(new Date(year, month, day, 23, 45)),
       new RegExp(`DTSTART:${expected}T180000\\r\\n`));
   }
+});
+
+test('only the exact variant and all three calendar tags identify a return', () => {
+  const text = buildPriceRecheckCalendar().replaceAll('\r\n ', '');
+  const item = new URL(text.match(/^URL:(.+)$/m)[1].trim());
+  assert.ok(isPriceRecheckReturn(PriceRecheckVariantId, item.searchParams));
+  assert.equal(isPriceRecheckReturn(null, item.searchParams), false);
+  const browser = makeBrowser({ pageUrl: item.href });
+  recordPriceRecheckRetailerClick(browser);
+  assert.equal(browser.beacons[0].event.name, 'Shop Nobi Price Recheck Retailer Click');
+  assert.equal(browser.beacons[0].event.details.variantId, PriceRecheckVariantId);
+  item.searchParams.delete('utm_medium');
+  assert.equal(isPriceRecheckReturn(PriceRecheckVariantId, item.searchParams), false);
 });
 
 test('only an explicit download creates the local file and records interest, not an import', async () => {

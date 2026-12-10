@@ -1,5 +1,5 @@
 export const CANONICAL_DESCRIPTION =
-  "Nobi is modern, semantic site search that helps ecommerce brands convert more visitors. Replace outdated keyword search with AI that understands what shoppers are actually looking for.";
+  "Nobi is a modern search and support agent for any site. It understands what visitors mean, answers their questions from your own content, and shows them the right product or next step, so more of them convert.";
 
 export const CANONICAL_LONG_DESCRIPTION =
   "Nobi replaces outdated keyword search with modern, semantic site search that understands what shoppers actually mean - not just the words they typed. Nobi plugs into a merchant's product catalog and acts as the site's main search engine, using AI-based understanding and filtering to surface the right products even when visitors don't use exact product names. The result is more visitors finding what they're looking for, and more of them converting.";

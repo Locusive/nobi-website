@@ -10,6 +10,7 @@ const Bot                = lazy(() => import("./pages/Bot.jsx"));
 const Terms              = lazy(() => import("./pages/Terms.jsx"));
 const Privacy            = lazy(() => import("./pages/Privacy.jsx"));
 const About              = lazy(() => import("./pages/About.jsx"));
+const Switch             = lazy(() => import("./pages/Switch.jsx"));
 const FAQs               = lazy(() => import("./pages/FAQs.jsx"));
 const Blog               = lazy(() => import("./pages/Blog.jsx"));
 const BlogPost           = lazy(() => import("./pages/BlogPost.jsx"));
@@ -34,6 +35,10 @@ const UsbCPowerCheck = lazy(() => import("./pages/UsbCPowerCheck.jsx"));
 const PhoneCaseCheck = lazy(() => import("./pages/PhoneCaseCheck.jsx"));
 const GiftBudget = lazy(() => import("./pages/GiftBudget.jsx"));
 const SearchFromLink = lazy(() => import("./pages/SearchFromLink.jsx"));
+const ShopNobiSpanishCatalog = lazy(() => import("./pages/ShopNobiSpanishCatalog.jsx"));
+const ShopNobiShippingCountry = lazy(() => import("./pages/ShopNobiShippingCountry.jsx"));
+const ShopNobiPeerChoice = lazy(() => import("./pages/ShopNobiPeerChoice.jsx"));
+const ShopNobiDreoFilterMatch = lazy(() => import("./pages/ShopNobiDreoFilterMatch.jsx"));
 const GiftGuides = lazy(() => import("./pages/GiftGuides.jsx"));
 const ShopGiftGuide = lazy(() => import("./pages/ShopGiftGuide.jsx"));
 const GiftChooser = lazy(() => import("./pages/GiftChooser.jsx"));
@@ -122,6 +127,7 @@ function App() {
           <Route path="/terms" element={<Terms />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/about" element={<About />} />
+          <Route path="/switch" element={<Switch />} />
           <Route path="/pricing" element={<Pricing />} />
           {["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname) && (
             <Route path="/pricing/ideas" element={<Navigate to="/pricing" replace />} />
@@ -139,6 +145,10 @@ function App() {
           <Route path="/tools/phone-case-check" element={<PhoneCaseCheck />} />
           <Route path="/tools/gift-budget" element={<GiftBudget />} />
           <Route path="/tools/search-from-link" element={<SearchFromLink />} />
+          <Route path="/tools/comprar-en-espanol" element={<ShopNobiSpanishCatalog />} />
+          <Route path="/tools/shipping-country" element={<ShopNobiShippingCountry />} />
+          <Route path="/tools/headphone-choice" element={<ShopNobiPeerChoice />} />
+          <Route path="/tools/dreo-filter-match" element={<ShopNobiDreoFilterMatch />} />
           <Route path="/gift-guides" element={<GiftGuides />} />
           <Route path="/gift-guides/:slug" element={<ShopGiftGuide />} />
           <Route path="/tools/gift-chooser" element={<GiftChooser />} />

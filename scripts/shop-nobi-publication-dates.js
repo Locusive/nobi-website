@@ -11,6 +11,7 @@ function validDate(value) {
 export function editorialFragments(page) {
   const fragments = ["title", "description"].flatMap(key => page[key] ? [`${key}:${page[key]}`] : []);
   for (const paragraph of page.guide ?? []) fragments.push(`guide:${paragraph}`);
+  if (page.fitImage) fragments.push(`fit-image:${JSON.stringify([page.fitImage.path, page.fitImage.alt, page.fitImage.caption])}`);
   for (const entry of page.faq ?? []) fragments.push(`faq:${JSON.stringify([entry.question, entry.answer])}`);
   for (const source of page.guideSources ?? []) fragments.push(`source:${JSON.stringify([source.label, source.url])}`);
   for (const related of page.related ?? []) fragments.push(`related:${JSON.stringify([related.slug, related.title, related.query])}`);

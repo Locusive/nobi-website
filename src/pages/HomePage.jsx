@@ -17,7 +17,7 @@ import SiteFooter from "../components/home/SiteFooter";
 
 export default function HomePage() {
   useSEO({
-    title: "Nobi: Modern Site Search That Converts",
+    title: "Nobi: A Modern Search and Support Agent That Converts",
     description: CANONICAL_DESCRIPTION,
     path: "/",
     schema: [

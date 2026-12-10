@@ -1,6 +1,8 @@
 // Recorded substantive source revisions in UTC; Ecru uses its retained production release receipt.
 // Provenance: agents/editorial-revision-source-inventory.json. Never use build time or module mtime.
 export const AuthoredRevisionBySlug = {
+  // Original shoulder-to-hem diagram and measuring caption (PR #668).
+  "gold-maxi-dresses": "2026-12-10T08:23:58Z",
   "brown-suede-boots": "2026-10-29T14:38:38Z",
   "steel-analog-watches": "2026-10-29T13:44:52Z",
   "100-cashmere-clothing": "2026-10-28T00:13:26Z",

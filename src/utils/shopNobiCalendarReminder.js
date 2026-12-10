@@ -5,6 +5,16 @@ export const PriceRecheckVariantId = 'c89cd133-b2e2-482e-9f2e-cbf36975b919';
 const Campaign = 'dec06_calendar_price_recheck';
 const ItemUrl = `https://nobi.ai/shop/item/${PriceRecheckVariantId}?utm_source=calendar&utm_medium=local_ics&utm_campaign=${Campaign}`;
 
+export function isPriceRecheckReturn(variantId, params) {
+  return variantId === PriceRecheckVariantId && params.get('utm_source') === 'calendar'
+    && params.get('utm_medium') === 'local_ics' && params.get('utm_campaign') === Campaign;
+}
+
+export function recordPriceRecheckRetailerClick(browser = window) {
+  sendShopNobiEvent('Shop Nobi Price Recheck Retailer Click',
+    { experimentId: Campaign, variantId: PriceRecheckVariantId }, browser);
+}
+
 function foldAsciiLine(line) {
   const continuation = line.slice(75).match(/.{1,74}/g) ?? [];
   return [line.slice(0, 75), ...continuation.map(part => ` ${part}`)].join('\r\n');

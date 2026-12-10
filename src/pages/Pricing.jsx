@@ -8,7 +8,7 @@ import FooterCTA from "../components/home/FooterCTA";
 import SiteFooter from "../components/home/SiteFooter";
 import PricingPlans from "../components/PricingPlans.jsx";
 import "./Pricing.css";
-import { EXTRA_MESSAGE_CENTS, FREE_PREVIEW_MESSAGES, LARGEST_BUNDLE, PRICING_OFFER, PRICING_SEO_DESCRIPTION, SMALLEST_BUNDLE, TRIAL_DAYS, TRIAL_LIMIT_RULE, TRIAL_SUMMARY } from "../constants/pricing";
+import { FREE_PREVIEW_MESSAGES, KEEP_GOING_RULE, LARGEST_BUNDLE, PRICING_OFFER, PRICING_SEO_DESCRIPTION, SMALLEST_BUNDLE, TRIAL_DAYS, TRIAL_LIMIT_RULE, TRIAL_SUMMARY } from "../constants/pricing";
 import { formatCount, formatPrice } from "../utils/priceFormat";
 
 const SMALLEST_PRICE = formatPrice(SMALLEST_BUNDLE.priceCents);
@@ -47,7 +47,7 @@ const PRICING_FAQS = [
   },
   {
     q: "How does pricing work?",
-    a: `You pick a monthly bundle of messages. Bundles start at ${SMALLEST_PRICE} for ${SMALLEST_MESSAGES} messages and go up to ${LARGEST_PRICE} for ${LARGEST_MESSAGES} messages. Bigger bundles cost less per message. Nobi's replies are included. Your plan also includes 5,000 searchable items, 5,000 knowledge base documents, and analytics.`,
+    a: `You pick a monthly bundle of messages. Bundles start at ${SMALLEST_PRICE} for ${SMALLEST_MESSAGES} messages and go up to ${LARGEST_PRICE} for ${LARGEST_MESSAGES} messages. Bigger bundles cost less per message. Nobi's replies are included. Your plan also includes 20,000 searchable items, 5,000 knowledge base documents, and analytics.`,
   },
   {
     q: "What counts as a message?",
@@ -55,11 +55,11 @@ const PRICING_FAQS = [
   },
   {
     q: "What happens if I go over my bundle?",
-    a: `You choose one of two settings for your store. Keep going: Nobi keeps running, and that month is billed at the bundle that fits your usage. Stop and hide Nobi: Nobi stops at your limit and hides from your store until next month. ${TRIAL_LIMIT_RULE}`,
+    a: `You choose one of two settings for your store. Keep going: ${KEEP_GOING_RULE} Stop and hide Nobi: Nobi stops at your limit and hides from your store until next month. ${TRIAL_LIMIT_RULE}`,
   },
   {
     q: `What if I need more than ${LARGEST_MESSAGES} messages?`,
-    a: `Talk to sales for custom pricing. If you stay on Keep going above ${LARGEST_MESSAGES} messages, you pay ${LARGEST_PRICE} plus ${EXTRA_MESSAGE_CENTS} cents for each extra message.`,
+    a: `Talk to sales for custom pricing. If you stay on Keep going above ${LARGEST_MESSAGES} messages, you pay ${LARGEST_PRICE} plus each extra message at that bundle's per-message price.`,
   },
   {
     q: "What kind of support do you offer?",

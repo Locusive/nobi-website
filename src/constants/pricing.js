@@ -22,8 +22,8 @@ export const LARGEST_BUNDLE = MESSAGE_BUNDLES[MESSAGE_BUNDLES.length - 1];
 // The span of bundle prices, for copy such as "Bundles go from $29 for 500 messages to ...".
 export const BUNDLE_RANGE = `from ${formatPrice(SMALLEST_BUNDLE.priceCents)} for ${formatCount(SMALLEST_BUNDLE.messages)} messages to ${formatPrice(LARGEST_BUNDLE.priceCents)} for ${formatCount(LARGEST_BUNDLE.messages)} messages`;
 
-// Above the largest bundle, a store on "Keep going" pays this much for each extra message.
-export const EXTRA_MESSAGE_CENTS = 4;
+// What "Keep going" costs past a bundle: the bundle's price divided by its messages, for each extra message.
+export const KEEP_GOING_RULE = "Nobi keeps running. Each message over your bundle costs your bundle's per-message price.";
 
 export const FREE_PREVIEW_MESSAGES = 100;
 export const TRIAL_DAYS = 30;

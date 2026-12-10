@@ -1,7 +1,12 @@
 // src/pages/ShopPage.jsx
+import { RememberedProductEntry } from "../components/shopNobi/ShopNobiRememberProduct.jsx";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { LiveSearchAnchor, watchLandingOutcomes } from "../utils/shopNobiLandingExperiment";
 import { watchSearchFromLinkOutcomes } from "../utils/searchFromLink.js";
+import { SpanishCatalogSeo } from "../utils/shopNobiSpanishCatalog.js";
+import { shippingCountryEntryPath } from "../utils/shopNobiShippingCountry.js";
+import { peerChoiceCategorySlug, PeerChoiceSeo } from "../utils/shopNobiPeerChoice.js";
+import { DreoFilterMatchSeo } from "../utils/shopNobiDreoFilterMatch.js";
 import { focusRootSearch, rootSearchVariant, watchRootSearch } from "../utils/shopNobiRootSearchCta";
 import { isRecordedDemoLanding, startRecordedDemo, watchRecordedDemoOutcomes } from "../utils/shopNobiRecordedDemo.js";
 import { useLocation } from "react-router-dom";
@@ -88,8 +93,17 @@ export default function ShopPage({ prebuiltContent: builtContent = null }) {
         </div>
       )}
       <div id={LiveSearchAnchor} ref={slotRef} className={prebuiltContent?.kind === PrebuiltContentKind.CategoryPage && place === PrebuiltContentPlace.BelowSearch ? CategorySearchClass : undefined} />
+      {isEmptyRoot && <RememberedProductEntry />}
+      {isEmptyRoot && !liveResultsHaveDrawn && <p className="mx-auto max-w-6xl px-4 py-3 text-sm text-black dark:text-white">
+        <a className="underline" href="/tools/search-from-link#package-barcode-check">Check a LEGO package barcode</a>
+        <a className="ml-5 inline-block underline" href={shippingCountryEntryPath}>Canada and U.S. store links</a>
+        <a className="ml-5 inline-block underline" href="/shop-category-jump">Add a Firefox category shortcut</a>
+        <a className="ml-5 underline" lang="es" href={SpanishCatalogSeo.path}>Explorar en español</a>
+      </p>}
       {prebuiltContent?.kind === PrebuiltContentKind.SearchPage && prebuiltContent.data.slug === "audio-components" && <div className="mx-auto max-w-6xl px-4 pb-8 text-black dark:text-white"><AudioBuyingGuide /></div>}
       {prebuiltContent?.kind === PrebuiltContentKind.SearchPage && prebuiltContent.data.slug === "duvet-covers" && <p className="mx-auto max-w-6xl px-4 pb-8 text-black dark:text-white"><a className="underline" href="/tools/duvet-cover-size">Compare cover and insert dimensions</a> before choosing an exact size.</p>}
+      {prebuiltContent?.kind === PrebuiltContentKind.SearchPage && prebuiltContent.data.slug === peerChoiceCategorySlug && <p className="mx-auto max-w-6xl px-4 pb-8 text-black dark:text-white"><a className="underline" href={PeerChoiceSeo.path}>Ask a friend to choose between two JBL headphones</a></p>}
+      {prebuiltContent?.kind === PrebuiltContentKind.SearchPage && prebuiltContent.data.slug === "air-purifier-accessories" && <p className="mx-auto max-w-6xl px-4 pb-8 text-black dark:text-white"><a className="underline" href={DreoFilterMatchSeo.path}>Find a DREO filter by purifier model</a></p>}
       <AddYourStoreLink isLinkHidden={liveResultsHaveDrawn} />
       {place === PrebuiltContentPlace.BelowSearch && <PrebuiltContent content={prebuiltContent} />}
       <ShopNobiFooter />

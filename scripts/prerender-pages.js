@@ -10,6 +10,7 @@ import { loadPageRenderer } from "./page-renderer.js";
 import { CANONICAL_DESCRIPTION, LINKEDIN_URL } from "../src/constants/positioning.js";
 import { ShopNobiPageHead } from "../src/utils/shopNobiPage.js";
 import { AboutSeo } from "../src/content/about.js";
+import { SwitchSeo } from "../src/content/switch.js";
 import { ProductSchemaSummary, ProductSeo } from "../src/content/product.js";
 import { FEATURES, buildFeaturePath } from "../src/content/features.js";
 import { FEATURE_PAGES } from "../src/content/featurePages.js";
@@ -25,6 +26,10 @@ import { UsbCPowerSeo } from "../src/utils/usbCPower.js";
 import { PhoneCaseSeo } from "../src/utils/phoneCaseChecklist.js";
 import { GiftBudgetSeo } from "../src/utils/giftBudget.js";
 import { SearchFromLinkSeo } from "../src/utils/searchFromLink.js";
+import { SpanishCatalogSeo } from "../src/utils/shopNobiSpanishCatalog.js";
+import { ShippingCountrySeo } from "../src/utils/shopNobiShippingCountry.js";
+import { PeerChoiceSeo } from "../src/utils/shopNobiPeerChoice.js";
+import { DreoFilterMatchSeo } from "../src/utils/shopNobiDreoFilterMatch.js";
 import { GiftGuidesSeo } from "../src/content/giftGuides.js";
 import { GiftChooserSeo } from "../src/content/giftChooserProducts.js";
 
@@ -49,14 +54,19 @@ const product = (name, description, path) => ({
 
 const PAGES = [
   AboutSeo,
+  SwitchSeo,
   DuvetSizeSeo,
   UsbCPowerSeo,
   PhoneCaseSeo,
   GiftBudgetSeo,
   SearchFromLinkSeo,
+  SpanishCatalogSeo,
+  ShippingCountrySeo,
+  PeerChoiceSeo,
+  DreoFilterMatchSeo,
   GiftGuidesSeo,
   {
-    path: "/", title: "Nobi: Modern Site Search That Converts",
+    path: "/", title: "Nobi: A Modern Search and Support Agent That Converts",
     description: CANONICAL_DESCRIPTION,
     schema: [ORG, SITE, {
       "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Nobi",

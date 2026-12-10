@@ -1,9 +1,12 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { readTrafficTags } from "../../utils/shopNobiOutboundClick";
 import { handleProductLinkClick } from "../../utils/shopNobiProductClick";
 import { FirstProductPosition, sendSearchPageShownProducts } from "../../utils/shopNobiShownProducts";
 import { formatPrice, readCrumbPath, readRelatedSearchPath } from "../../utils/shopNobiSearchPage";
 import { CommissionNotice, readStoreLinkRel } from "../../utils/shopNobiPage";
+import { ShoppingRequestStarter } from "./ShopNobiShoppingRequest.jsx";
+import { readShoppingRequest, recordShoppingRequest, shoppingRequestSuggestion, shoppingRequestTopic } from "../../utils/shopNobiShoppingRequest.js";
 import { landingVariant, participatesInLandingExperiment, ProductsFirstVariant, recordLandingSearchSubmit } from "../../utils/shopNobiLandingExperiment";
 
 /**
@@ -14,6 +17,16 @@ import { landingVariant, participatesInLandingExperiment, ProductsFirstVariant, 
  */
 export default function ShopNobiSearchPageContent({ page }) {
   const [incomingTrafficTags, setIncomingTrafficTags] = useState({});
+  const { search, key } = useLocation();
+  const hasRequestPilot = Boolean(shoppingRequestTopic(page.slug));
+  const invitation = readShoppingRequest(search, "invitation");
+  const request = invitation?.slug === page.slug ? invitation : null;
+  const lastRequestArrival = useRef(null);
+  useEffect(() => {
+    if (!request || lastRequestArrival.current === key) return;
+    lastRequestArrival.current = key;
+    recordShoppingRequest("invitation-opened", request);
+  }, [key, request]);
   useEffect(() => setIncomingTrafficTags(readTrafficTags(window.location.href)), []);
   const inExperiment = participatesInLandingExperiment(page);
   const productsFirst = inExperiment && landingVariant(page.slug) === ProductsFirstVariant;
@@ -27,6 +40,7 @@ export default function ShopNobiSearchPageContent({ page }) {
       {page.updatedDate && <p className="mt-1 text-sm text-black/50 dark:text-white/50">Catalog refreshed {page.updatedDate}</p>}
       {page.editorialUpdatedDate && <p className="mt-1 text-sm text-black/50 dark:text-white/50">Content revised {page.editorialUpdatedDate}</p>}
       {page.description && <p className="mt-2 max-w-3xl text-black/70 dark:text-white/70">{page.description}</p>}
+      {hasRequestPilot && <ShoppingRequestStarter slug={page.slug} request={request} />}
       <form action="/shop" method="get" onSubmit={() => recordLandingSearchSubmit(page.slug)}
         className="mt-5 max-w-3xl rounded-xl border border-black/10 bg-black/[0.025] p-4 dark:border-white/20 dark:bg-white/[0.04]">
         <label htmlFor="shop-landing-query" className="block text-sm font-semibold">Looking for something else?</label>
@@ -44,10 +58,19 @@ export default function ShopNobiSearchPageContent({ page }) {
       {!productsFirst && <BuyingGuide page={page} />}
       <ul className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
         {page.products.map((product, index) => (
-          <ProductCard key={index} product={product} position={index + FirstProductPosition} query={page.query} slug={page.slug} landingExperiment={inExperiment} />
+          <ProductCard key={index} product={product} position={index + FirstProductPosition} query={page.query} slug={page.slug} landingExperiment={inExperiment} suggestionPath={shoppingRequestSuggestion(request, product)} />
         ))}
       </ul>
       {productsFirst && <section className="mt-10" aria-label="Buying guidance"><BuyingGuide page={page} /></section>}
+      {page.fitImage && (
+        <figure className="mt-8 max-w-md">
+          <img src={page.fitImage.path} alt={page.fitImage.alt}
+            width={840} height={470} loading="lazy" className="h-auto w-full rounded-xl" />
+          <figcaption className="mt-2 text-sm text-black/70 dark:text-white/70">
+            {page.fitImage.caption}
+          </figcaption>
+        </figure>
+      )}
       {page.productComparisonPath && <p className="mt-6"><a className="underline" href={page.productComparisonPath}>Compare sellers for the Bodum Tribute 34 oz French press</a></p>}
       <Questions faq={page.faq} />
       <WebStoryLink storyPath={page.storyPath} />
@@ -137,7 +160,7 @@ function Breadcrumbs({ page }) {
  * One product: its picture, name, store and price, linking to the store's page in a new tab. A click sets the link to
  * open and is counted. A link that earns a commission has a small notice under it.
  */
-function ProductCard({ product, position, query, slug, landingExperiment }) {
+function ProductCard({ product, position, query, slug, landingExperiment, suggestionPath }) {
   const price = formatPrice(product.price, product.currency);
   const commissionNotice = product.commissionNotice || (product.paidLink ? CommissionNotice : null);
   const handleClick = (event) => handleProductLinkClick(event, { product, position, query, slug, landingExperiment });
@@ -159,6 +182,8 @@ function ProductCard({ product, position, query, slug, landingExperiment }) {
       </a>
       {product.storeName && <p className="text-sm text-black/60 dark:text-white/60">{product.storeName}</p>}
       {price && <p className="text-sm font-semibold">{price}</p>}
+      {suggestionPath && <a className="mt-2 inline-block text-sm underline underline-offset-2" href={suggestionPath}
+        aria-label={`Suggest ${product.name}`}>Suggest this item</a>}
       {commissionNotice && (
         <p className={product.commissionNotice
           ? "mt-1 text-xs leading-snug text-black/70 dark:text-white/70"

@@ -88,6 +88,9 @@ export default function ShopPage({ prebuiltContent: builtContent = null }) {
         </div>
       )}
       <div id={LiveSearchAnchor} ref={slotRef} className={prebuiltContent?.kind === PrebuiltContentKind.CategoryPage && place === PrebuiltContentPlace.BelowSearch ? CategorySearchClass : undefined} />
+      {isEmptyRoot && !liveResultsHaveDrawn && <p className="mx-auto max-w-6xl px-4 py-3 text-sm text-black dark:text-white">
+        <a className="underline" href="/tools/search-from-link#package-barcode-check">Check a LEGO package barcode</a>
+      </p>}
       {prebuiltContent?.kind === PrebuiltContentKind.SearchPage && prebuiltContent.data.slug === "audio-components" && <div className="mx-auto max-w-6xl px-4 pb-8 text-black dark:text-white"><AudioBuyingGuide /></div>}
       {prebuiltContent?.kind === PrebuiltContentKind.SearchPage && prebuiltContent.data.slug === "duvet-covers" && <p className="mx-auto max-w-6xl px-4 pb-8 text-black dark:text-white"><a className="underline" href="/tools/duvet-cover-size">Compare cover and insert dimensions</a> before choosing an exact size.</p>}
       <AddYourStoreLink isLinkHidden={liveResultsHaveDrawn} />

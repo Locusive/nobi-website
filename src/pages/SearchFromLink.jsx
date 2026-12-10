@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import PageLayout from "../components/PageLayout.jsx";
+import ShopNobiBarcodeLookup from "../components/shopNobi/ShopNobiBarcodeLookup.jsx";
 import { useSEO } from "../hooks/useSEO.js";
 import { DesktopProductShortcut, recordSearchFromLink, SearchFromLinkSeo, searchFromLinkPath, suggestSearchFromLink } from "../utils/searchFromLink.js";
 
@@ -45,5 +46,6 @@ export default function SearchFromLink() {
       <p className="mt-2 text-sm text-black/65 dark:text-white/70">The shortcut reads product words from supported page paths. It does not read page contents or transfer the retailer address or tracking parameters. If no words appear, enter the product name here.</p>
     </details>
     <p className="mt-7 max-w-3xl text-sm text-black/65 dark:text-white/70">This is a search starting point, not a match, price or stock check. Confirm the exact item, seller details and current offer before buying.</p>
+    <ShopNobiBarcodeLookup />
   </div></PageLayout>;
 }

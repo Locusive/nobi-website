@@ -15,11 +15,14 @@ import OwnStoreDemo from "./OwnStoreDemo";
 const StoreListState = { Loading: "loading", Ready: "ready", Failed: "failed" };
 const OwnStoreNotice = "Some items may be out of date. Once you sign up, your catalog stays current.";
 
+const DefaultText = "Search a store the way its shoppers would. Results open in Nobi, just like on your site.";
+
 /**
  * Lets a visitor search a real store in Nobi's modal: it starts on Lucchese, and any recently refreshed store,
- * the visitor's own store, or the store a ?demoStore=<id> link names can be shown instead.
+ * the visitor's own store, or the store a ?demoStore=<id> link names can be shown instead. The switch page passes
+ * its own headings and background.
  */
-export default function StoreDemo() {
+export default function StoreDemo({ eyebrow = "Try it yourself", title = "See Nobi on a real store", text = DefaultText, background = "#ffffff" } = {}) {
   const { stores, listState } = useDemoStores();
   const [pickedStore, setPickedStore] = useState(DefaultStore);
   const [isOwnStore, setIsOwnStore] = useState(false);
@@ -57,16 +60,16 @@ export default function StoreDemo() {
   const storeSearches = readStoreSearches(shownStore);
 
   return (
-    <section id="store-demo" ref={sectionRef} style={{ padding: "16px clamp(24px,5vw,80px) 96px", background: "#ffffff" }}>
+    <section id="store-demo" ref={sectionRef} style={{ padding: "16px clamp(24px,5vw,80px) 96px", background }}>
       <div style={{ maxWidth: 720, margin: "0 auto", display: "flex", flexDirection: "column", alignItems: "center" }}>
         <span style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: "#a49dba" }}>
-          Try it yourself
+          {eyebrow}
         </span>
         <h2 style={{ margin: "14px 0 0", fontSize: "clamp(28px,3.6vw,40px)", lineHeight: 1.12, fontWeight: 700, color: "#1b1626", textAlign: "center", textWrap: "balance" }}>
-          See Nobi on a real store
+          {title}
         </h2>
         <p style={{ margin: "12px 0 0", maxWidth: 560, fontSize: 16.5, lineHeight: 1.55, color: "#57536a", textAlign: "center" }}>
-          Search a store the way its shoppers would. Results open in Nobi, just like on your site.
+          {text}
         </p>
         <form role="search" onSubmit={submitForm} onFocus={prepareOnce} className="nb-demo-box">
           <label htmlFor="store-demo-search" className="nb-visually-hidden">Search {shownStore.name}</label>

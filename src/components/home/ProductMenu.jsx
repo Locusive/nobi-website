@@ -3,6 +3,7 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import ScrollLink from "./ScrollLink";
 import EnterpriseTag from "../features/EnterpriseTag";
 import { ALL_FEATURES_PATH, FEATURE_GROUPS, buildFeaturePath, listFeaturesInGroup } from "../../content/features";
+import { SwitchSeo } from "../../content/switch";
 
 // How long the menu waits after the pointer leaves before closing, so a diagonal move to the panel does not close it.
 const CLOSE_DELAY_MS = 140;
@@ -50,9 +51,14 @@ function MenuPanel({ id, onChoose }) {
           ))}
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, padding: "14px 26px", background: "#f7f5fc", borderTop: "1px solid rgba(20,16,40,0.06)" }}>
-          <ScrollLink to={ALL_FEATURES_PATH} onClick={onChoose} className="nb-menu-link" style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 14.5, fontWeight: 700, color: "#6d3bff", textDecoration: "none", padding: "4px 0" }}>
-            Explore all features <ArrowRight size={16} />
-          </ScrollLink>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 28, flexWrap: "wrap" }}>
+            <ScrollLink to={ALL_FEATURES_PATH} onClick={onChoose} className="nb-menu-link" style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 14.5, fontWeight: 700, color: "#6d3bff", textDecoration: "none", padding: "4px 0" }}>
+              Explore all features <ArrowRight size={16} />
+            </ScrollLink>
+            <ScrollLink to={SwitchSeo.path} onClick={onChoose} className="nb-menu-link" style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 14.5, fontWeight: 600, color: "#3a3646", textDecoration: "none", padding: "4px 0" }}>
+              Switching from another tool? Compare Nobi <ArrowRight size={16} />
+            </ScrollLink>
+          </span>
           <span style={{ fontSize: 13, color: "#8a8498" }}>Enterprise features are set up by our team.</span>
         </div>
       </div>

@@ -3,6 +3,7 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import ScrollLink from "./ScrollLink";
 import EnterpriseTag from "../features/EnterpriseTag";
 import { ALL_FEATURES_PATH, FEATURE_GROUPS, buildFeaturePath, listFeaturesInGroup } from "../../content/features";
+import { SwitchSeo } from "../../content/switch";
 
 /** The Product row in the phone menu. Tapping it shows every feature by group, plus a link to all features. */
 export default function MobileProductMenu({ linkStyle, onChoose }) {
@@ -43,6 +44,9 @@ export default function MobileProductMenu({ linkStyle, onChoose }) {
           ))}
           <ScrollLink to={ALL_FEATURES_PATH} onClick={onChoose} className="nb-menu-link" style={{ display: "inline-flex", alignItems: "center", gap: 7, margin: "6px 8px 0", padding: "6px 0", fontSize: 15, fontWeight: 700, color: "#6d3bff", textDecoration: "none" }}>
             Explore all features <ArrowRight size={16} />
+          </ScrollLink>
+          <ScrollLink to={SwitchSeo.path} onClick={onChoose} className="nb-menu-link" style={{ display: "inline-flex", alignItems: "center", gap: 7, margin: "2px 8px 0", padding: "6px 0", fontSize: 15, fontWeight: 600, color: "#3a3646", textDecoration: "none" }}>
+            Switching from another tool? <ArrowRight size={16} />
           </ScrollLink>
         </div>
       )}

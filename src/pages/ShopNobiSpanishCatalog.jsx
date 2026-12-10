@@ -37,11 +37,11 @@ export default function ShopNobiSpanishCatalog() {
           onChange={event => { setWords(event.target.value); setTopic(null); setChecked(false); }} />
         <button className="mt-3 rounded-lg bg-purple-700 px-4 py-3 font-semibold text-white" type="submit">Buscar categoría</button>
       </form>
-      {checked && <div className="mt-5" role="status">
-        {topic ? <a className="underline" href={spanishTopicPath(topic)} onClick={() => recordSpanishCatalogAction('category-selected', topic)}>
+      <div className={checked ? 'mt-5' : undefined} role="status">
+        {checked && (topic ? <a className="underline" href={spanishTopicPath(topic)} onClick={() => recordSpanishCatalogAction('category-selected', topic)}>
           Ver listados de {topic.name.toLowerCase()} (en inglés)
-        </a> : <p>No encontramos esa categoría. Elige una opción de la lista.</p>}
-      </div>}
+        </a> : <p>No encontramos esa categoría. Elige una opción de la lista.</p>)}
+      </div>
       <ul aria-label="Categorías disponibles" className="mt-8 flex flex-wrap gap-4">
         {spanishCatalogTopics.map(option => <li key={option.slug}>
           <a className="underline" href={spanishTopicPath(option)} onClick={() => recordSpanishCatalogAction('category-selected', option)}>

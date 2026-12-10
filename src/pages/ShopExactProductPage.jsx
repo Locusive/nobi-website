@@ -12,6 +12,7 @@ import { isPeerChoiceListing, isPeerChoiceVariant, PeerChoiceSeo, recordPeerChoi
 import { isDreoFilterArrival, recordDreoFilterAction } from '../utils/shopNobiDreoFilterMatch';
 import { sendShopNobiEvent } from '../utils/shopNobiOutboundClick';
 import { isRetailerCartArrival, recordRetailerCartEvent } from '../utils/shopNobiRetailerCart.js';
+import { isHeadphoneFeedArrival } from '../utils/shopNobiHeadphoneFeed.js';
 import { ShoppingRequestRecommendation } from '../components/shopNobi/ShopNobiShoppingRequest.jsx';
 import { readShoppingRequest, recordShoppingRequest, withinShoppingRequestBudget } from '../utils/shopNobiShoppingRequest.js';
 import { SaveExactProduct } from '../components/shopNobi/ShopNobiRememberProduct.jsx';
@@ -37,6 +38,7 @@ export default function ShopExactProductPage() {
   const lastPeerChoiceArrival = useRef(null);
   const lastDreoFilterArrival = useRef(null);
   const lastShoppingRequestArrival = useRef(null);
+  const lastFeedArrival = useRef(null);
   useAdoptedAssistantContainer(searchSlot);
   const [state, setState] = useState({ loading: true, card: null });
   const path = exactProductPath(variantId);
@@ -48,6 +50,13 @@ export default function ShopExactProductPage() {
   const requestReply = readShoppingRequest(search, 'recommendation');
   const loadedCard = state.variantId === exactVariant ? state.card : null;
   const isCalendarReturn = isPriceRecheckReturn(exactVariant, tags);
+  const isFeedArrival = isHeadphoneFeedArrival(exactVariant, tags);
+
+  useEffect(() => {
+    if (!isFeedArrival || !loadedCard || lastFeedArrival.current === key) return;
+    lastFeedArrival.current = key;
+    sendShopNobiEvent('Shop Nobi Headphone Feed Listing Opened');
+  }, [isFeedArrival, key, loadedCard]);
   const suggestionFits = requestSuggestion && loadedCard
     && withinShoppingRequestBudget(loadedCard, requestSuggestion.budget);
 
@@ -91,6 +100,7 @@ export default function ShopExactProductPage() {
   const trackStoreClick = event => {
     if (event.button !== 0 && event.button !== 1) return;
     if (loadedCard) recordExactPlacementRetailerClick(exactVariant);
+    if (loadedCard && isFeedArrival) sendShopNobiEvent('Shop Nobi Headphone Feed Store Clicked');
     if (loadedCard?.store === 'Seattle Coffee Gear' && isRetailerCartArrival(tags)) {
       recordRetailerCartEvent('Shop Nobi Retailer Cart Store Clicked');
     }

@@ -6,15 +6,17 @@ export const MessengerBagFitCampaign = 'bag_fit_messenger_20261210';
 export const MessengerBagFitUrl = `https://m.me/61595189384271?ref=${MessengerBagFitCampaign}`;
 
 export default function ShopNobiMessengerBagFit({ search }) {
+  const tags = new URLSearchParams(search);
+  const campaignTags = [['utm_source', 'facebook'], ['utm_medium', 'messenger_handoff'], ['utm_campaign', MessengerBagFitCampaign]];
+  if (!campaignTags.every(([name, expected]) => {
+    const values = tags.getAll(name);
+    return values.length === 1 && values[0] === expected;
+  })) return null;
+
   function recordHandoff(event) {
-    if (event.button !== 0 && event.button !== 1) return;
-    const tags = new URLSearchParams(search);
-    const campaignTags = [['utm_source', 'facebook'], ['utm_medium', 'messenger_handoff'], ['utm_campaign', MessengerBagFitCampaign]];
-    if (!campaignTags.every(([name, expected]) => {
-      const values = tags.getAll(name);
-      return values.length === 1 && values[0] === expected;
-    })) return;
-    sendShopNobiEvent('Shop Nobi Bag Fit Messenger Clicked', { linkUrl: MessengerBagFitUrl });
+    if (event.button === 0 || event.button === 1) {
+      sendShopNobiEvent('Shop Nobi Bag Fit Messenger Clicked', { linkUrl: MessengerBagFitUrl });
+    }
   }
 
   return (

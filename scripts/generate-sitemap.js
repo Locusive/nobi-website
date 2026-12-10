@@ -41,6 +41,7 @@ const STATIC_PAGES = [
   { path: "/gift-guides", priority: "0.7", changefreq: "monthly" },
   { path: "/tools/gift-chooser",       priority: "0.6", changefreq: "monthly" },
   { path: "/tools/search-from-link", priority: "0.6", changefreq: "monthly" },
+  { path: "/tools/cart-lookup", priority: "0.6", changefreq: "monthly" },
   { path: SpanishCatalogSeo.path, priority: "0.6", changefreq: "monthly" },
   { path: ShippingCountrySeo.path, priority: "0.6", changefreq: "monthly" },
   { path: PeerChoiceSeo.path, priority: "0.6", changefreq: "monthly" },

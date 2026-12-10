@@ -11,6 +11,7 @@ import { isBarcodePilotArrival, recordBarcodePilot } from '../utils/shopNobiBarc
 import { isPeerChoiceListing, isPeerChoiceVariant, PeerChoiceSeo, recordPeerChoice } from '../utils/shopNobiPeerChoice';
 import { isDreoFilterArrival, recordDreoFilterAction } from '../utils/shopNobiDreoFilterMatch';
 import { sendShopNobiEvent } from '../utils/shopNobiOutboundClick';
+import { isRetailerCartArrival, recordRetailerCartEvent } from '../utils/shopNobiRetailerCart.js';
 import { ShoppingRequestRecommendation } from '../components/shopNobi/ShopNobiShoppingRequest.jsx';
 import { readShoppingRequest, recordShoppingRequest, withinShoppingRequestBudget } from '../utils/shopNobiShoppingRequest.js';
 import { SaveExactProduct } from '../components/shopNobi/ShopNobiRememberProduct.jsx';
@@ -90,6 +91,9 @@ export default function ShopExactProductPage() {
   const trackStoreClick = event => {
     if (event.button !== 0 && event.button !== 1) return;
     if (loadedCard) recordExactPlacementRetailerClick(exactVariant);
+    if (loadedCard?.store === 'Seattle Coffee Gear' && isRetailerCartArrival(tags)) {
+      recordRetailerCartEvent('Shop Nobi Retailer Cart Store Clicked');
+    }
     if (loadedCard && isCalendarReturn) recordPriceRecheckRetailerClick();
     if (isQrArrival) recordQrPilot('retailer-click');
     if (isHomeScreenPilotItem) recordHomeScreenStoreClick(search);

@@ -22,14 +22,12 @@ function bodyText(html) {
     .replace(/\s+/g, " ");
 }
 
-for (const [path, heading] of [
-  ["homepage.html", "Modern site search"],
-  ["pricing.html", "Simple, usage-based pricing"],
-  ["product.html", "One AI for search, support, and sales"],
-]) {
+// Copy changes often, so this checks that each page's main heading is rendered, not what it says.
+for (const path of ["homepage.html", "pricing.html", "product.html", "switch.html"]) {
   test(`${path} serves real content, metadata, and valid bundled assets without JavaScript`, () => {
     const html = readPage(path);
-    assert.ok(bodyText(html).includes(heading));
+    const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/);
+    assert.ok(heading && bodyText(`<body>${heading[1]}`).trim().length > 0, "Main heading is empty");
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
     assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
     assert.equal((html.match(/id="page-schema"/g) || []).length, 1);
@@ -218,7 +216,7 @@ test("the sitemap index points to the site's own pages and to the Shop Nobi site
 
 test("the site and Shop Nobi footers link to the agent setup page", () => {
   const footer = readPage("homepage.html").split("<footer")[1];
-  assert.match(footer, /<a href="\/shop"[^>]*>Shop Nobi searches<\/a>/);
+  assert.match(footer, /<a href="\/shop"[^>]*>Ask AI what to buy<\/a>/);
   assert.match(footer, /<a href="\/shop\/mcp"[^>]*>Shop Nobi for AI agents<\/a>/);
   const shopFooter = readPage("shop/index.html").split("<footer")[1];
   assert.match(shopFooter, /<a href="\/shop\/mcp"[^>]*>Use Shop Nobi with AI agents<\/a>/);

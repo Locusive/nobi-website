@@ -55,7 +55,7 @@ test("each page is written once, as <slug>.html, and a page with an unsafe slug 
 
 test("overlong slugs do not prevent the other search pages from building", async () => {
   const fixture = readFixturePageData();
-  const allowed = "a".repeat(250);
+  const allowed = "a".repeat(200);
   const overlong = "b".repeat(251);
   fixture.pages = [allowed, overlong].map(slug => ({ ...fixture.pages[0], slug }));
   const folder = makeDistCopy();

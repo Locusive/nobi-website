@@ -12,6 +12,7 @@ import { BaseusScreenPath } from "../src/content/baseusScreens.js";
 import { ElectionNightPath } from "../src/content/electionNight.js";
 import { ShopNobiMcpPath } from "../src/content/shopNobiMcp.js";
 import { AboutSeo } from "../src/content/about.js";
+import { SwitchSeo } from "../src/content/switch.js";
 import { FEATURES, buildFeaturePath } from "../src/content/features.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -41,6 +42,7 @@ const STATIC_PAGES = [
   ...FEATURES.map((feature) => ({ path: buildFeaturePath(feature.slug), priority: "0.8", changefreq: "monthly" })),
   { path: "/pricing",                priority: "0.8", changefreq: "monthly" },
   { path: "/faqs",                   priority: "0.8", changefreq: "monthly" },
+  { path: SwitchSeo.path,            priority: "0.8", changefreq: "monthly" },
   { path: "/customers",              priority: "0.8", changefreq: "monthly" },
   { path: "/customers/lucchese",     priority: "0.8", changefreq: "monthly" },
   { path: "/customers/untuckit",     priority: "0.8", changefreq: "monthly" },

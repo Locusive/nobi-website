@@ -62,22 +62,22 @@ export function buildFeaturePath(slug) {
 }
 
 /** The features, in menu order within each group. menuLine is the line under the name in the menu.
- *  icon is the lucide glyph beside the name; enterprise marks features the Nobi team sets up for a store. */
+ *  menuHint is the shorter line the Product menu shows. icon is the lucide glyph beside the name; enterprise marks features the Nobi team sets up for a store. */
 export const FEATURES = [
-  { slug: "ai-search", group: FeatureGroupId.Search, name: "AI search", icon: Search, menuLine: "Results that match what people mean" },
-  { slug: "search-as-you-type", group: FeatureGroupId.Search, name: "Typeahead search", icon: Keyboard, menuLine: "Suggestions and products as they type" },
-  { slug: "smart-answers", group: FeatureGroupId.Search, name: "AI answers", icon: Sparkles, menuLine: "An answer, products and pages in one" },
-  { slug: "merchandising", group: FeatureGroupId.Search, name: "Merchandising", icon: SlidersHorizontal, menuLine: "Pin, boost, bury and hide results" },
-  { slug: "automated-support", group: FeatureGroupId.Support, name: "Support agent", icon: LifeBuoy, menuLine: "Resolves questions and hands off to your team" },
-  { slug: "product-page-qa", group: FeatureGroupId.Support, name: "Product Q&A", icon: MessageCircle, menuLine: "Searchable shopper questions on each product", enterprise: true },
-  { slug: "product-recommendations", group: FeatureGroupId.Ecommerce, name: "Product recommendations", icon: Lightbulb, menuLine: "Related products on product pages and in the cart", enterprise: true },
-  { slug: "cart-assistant", group: FeatureGroupId.Ecommerce, name: "Cart assistant", icon: ShoppingCart, menuLine: "A message and suggestions in the cart", enterprise: true },
-  { slug: "ask-ai-filters", group: FeatureGroupId.Ecommerce, name: "AI filters", icon: Filter, menuLine: "Shoppers describe it, Nobi sets the filters" },
-  { slug: "lead-capture", group: FeatureGroupId.Engagement, name: "Lead capture", icon: UserPlus, menuLine: "Collects contact details and routes every lead" },
-  { slug: "proactive-prompts", group: FeatureGroupId.Engagement, name: "Proactive outreach", icon: Zap, menuLine: "Reaches out at the right moment" },
-  { slug: "custom-actions", group: FeatureGroupId.Engagement, name: "Custom actions", icon: Workflow, menuLine: "Runs real actions, like booking a test drive" },
-  { slug: "ai-connectors", group: FeatureGroupId.Connectors, name: "ChatGPT & Claude connectors", icon: Plug, menuLine: "Your store, inside ChatGPT and Claude", enterprise: true },
-  { slug: "insights", group: FeatureGroupId.Insights, name: "Insights", icon: BarChart3, menuLine: "What customers search for, click and buy" },
+  { slug: "ai-search", group: FeatureGroupId.Search, name: "AI search", icon: Search, menuHint: "Gets what people mean", menuLine: "Results that match what people mean" },
+  { slug: "search-as-you-type", group: FeatureGroupId.Search, name: "Typeahead search", icon: Keyboard, menuHint: "Results as they type", menuLine: "Suggestions and products as they type" },
+  { slug: "smart-answers", group: FeatureGroupId.Search, name: "AI answers", icon: Sparkles, menuHint: "Answers inside search", menuLine: "An answer, products and pages in one" },
+  { slug: "merchandising", group: FeatureGroupId.Search, name: "Merchandising", icon: SlidersHorizontal, menuHint: "Pin, boost and hide results", menuLine: "Pin, boost, bury and hide results" },
+  { slug: "automated-support", group: FeatureGroupId.Support, name: "Support agent", icon: LifeBuoy, menuHint: "Answers from your content", menuLine: "Resolves questions and hands off to your team" },
+  { slug: "product-page-qa", group: FeatureGroupId.Support, name: "Product Q&A", icon: MessageCircle, menuHint: "Q&A on every product", menuLine: "Searchable shopper questions on each product", enterprise: true },
+  { slug: "product-recommendations", group: FeatureGroupId.Ecommerce, name: "Product recommendations", icon: Lightbulb, menuHint: "Suggests related products", menuLine: "Related products on product pages and in the cart", enterprise: true },
+  { slug: "cart-assistant", group: FeatureGroupId.Ecommerce, name: "Cart assistant", icon: ShoppingCart, menuHint: "Add-ons in the cart", menuLine: "A message and suggestions in the cart", enterprise: true },
+  { slug: "ask-ai-filters", group: FeatureGroupId.Ecommerce, name: "AI filters", icon: Filter, menuHint: "Filters from plain words", menuLine: "Shoppers describe it, Nobi sets the filters" },
+  { slug: "lead-capture", group: FeatureGroupId.Engagement, name: "Lead capture", icon: UserPlus, menuHint: "Collects and routes leads", menuLine: "Collects contact details and routes every lead" },
+  { slug: "proactive-prompts", group: FeatureGroupId.Engagement, name: "Proactive outreach", icon: Zap, menuHint: "Reaches out at the right time", menuLine: "Reaches out at the right moment" },
+  { slug: "custom-actions", group: FeatureGroupId.Engagement, name: "Custom actions", icon: Workflow, menuHint: "Books test drives and more", menuLine: "Runs real actions, like booking a test drive" },
+  { slug: "ai-connectors", group: FeatureGroupId.Connectors, name: "ChatGPT & Claude connectors", icon: Plug, menuHint: "Your store in AI chats", menuLine: "Your store, inside ChatGPT and Claude", enterprise: true },
+  { slug: "insights", group: FeatureGroupId.Insights, name: "Insights", icon: BarChart3, menuHint: "What customers search and buy", menuLine: "What customers search for, click and buy" },
 ];
 
 /** Lists the features in one group, in menu order. */

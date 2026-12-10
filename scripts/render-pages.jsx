@@ -9,6 +9,7 @@ import { FEATURES, buildFeaturePath } from "../src/content/features.js";
 import ShopPage from "../src/pages/ShopPage.jsx";
 import Privacy from "../src/pages/Privacy.jsx";
 import About from "../src/pages/About.jsx";
+import Switch from "../src/pages/Switch.jsx";
 import Terms from "../src/pages/Terms.jsx";
 import CoveCubbyComparison from "../src/pages/CoveCubbyComparison.jsx";
 import MarleySpoonCost from "../src/pages/MarleySpoonCost.jsx";
@@ -42,6 +43,7 @@ import { ShopNobiMcpPath } from "../src/content/shopNobiMcp.js";
 
 const Pages = { "/": HomePage, "/pricing": Pricing, "/product": Product, "/shop": ShopPage, "/privacy": Privacy, "/terms": Terms };
 Pages["/about"] = About;
+Pages["/switch"] = Switch;
 Pages[CoveCubbyPath] = CoveCubbyComparison;
 Pages[MarleySpoonPath] = MarleySpoonCost;
 Pages[BaseusScreenPath] = BaseusTwoScreens;

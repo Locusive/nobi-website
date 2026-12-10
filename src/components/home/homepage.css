@@ -17,6 +17,9 @@
 .nb-menu-trigger { cursor: pointer; }
 .nb-menu-link { transition: background .15s ease; }
 .nb-menu-link:hover { background: #f5f3fb; }
+.nb-menu-card { transition: border-color .15s ease, box-shadow .15s ease; }
+.nb-menu-card:hover { border-color: rgba(109,59,255,0.35) !important; box-shadow: 0 8px 22px -12px rgba(109,59,255,0.45); }
+.nb-menu-card:focus-visible { outline: 2px solid #6d3bff; outline-offset: 2px; }
 .nb-menu-link:focus-visible, .nb-menu-trigger:focus-visible { outline: 2px solid #6d3bff; outline-offset: 2px; }
 #nb-see:hover { background: #5a2fe0; box-shadow: 0 16px 36px -10px rgba(76,40,130,0.75); }
 
@@ -162,3 +165,30 @@ section[id] { scroll-margin-top: 92px; }
 .nb-faq[open] .nb-faq-mark { transform: rotate(45deg); }
 .nb-faq-mark { transition: transform .18s ease; display: inline-block; }
 .nb-faq > summary:focus-visible { outline: 2px solid #6d3bff; outline-offset: 3px; border-radius: 6px; }
+
+/* Phones: the two-line hero title would shrink too far, so it wraps at a readable size. */
+@media (max-width: 640px) {
+  .nb-hero-title { font-size: 34px !important; line-height: 1.04 !important; }
+  .nb-hero-title span { display: inline !important; white-space: normal !important; }
+}
+
+
+/* The /switch page: the FAQ chevron turns when open; on phones the picker takes two columns and each table row puts
+   the feature's name above its cells. */
+.nb-switch-faq summary::-webkit-details-marker { display: none; }
+.nb-switch-faq[open] .nb-switch-faq-icon { transform: rotate(180deg); }
+@media (max-width: 640px) {
+  .nb-switch-picker { grid-template-columns: repeat(2,1fr) !important; }
+  .nb-switch-picker button { height: 68px !important; }
+  .nb-switch-picker button img { transform: scale(0.82); }
+  .nb-switch-table { grid-template-columns: 1fr 1fr !important; }
+  .nb-switch-table-solo { grid-template-columns: 1fr !important; }
+  .nb-switch-table .nb-switch-corner { display: none; }
+  .nb-switch-table .nb-switch-label { grid-column: 1 / -1; padding-bottom: 4px !important; }
+  .nb-switch-table .nb-switch-label + [role="cell"], .nb-switch-table .nb-switch-label + [role="cell"] + [role="cell"] { border-top: none !important; padding: 8px 12px 14px !important; }
+}
+
+/* The site footer's link columns: two across on phones. */
+@media (max-width: 640px) {
+  .nb-footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}

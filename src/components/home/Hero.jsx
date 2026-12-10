@@ -4,6 +4,8 @@ import { startNobiField } from "./nobiField";
 import { useDemoForm } from "../../context/DemoFormContext";
 import { trackDemoFormOpened } from "../../utils/usageSignals";
 import { getSignupUrl } from "../../utils/signupUrl";
+import ScrollLink from "./ScrollLink";
+import { SwitchSeo } from "../../content/switch";
 
 const QUERIES = [
   "trail running shoes, wide fit",
@@ -117,21 +119,22 @@ export default function Hero() {
               textTransform: "uppercase",
             }}
           >
-            Semantic &middot; Conversational &middot; Converting
+            AI search agent for any site
           </div>
           <h1
+            className="nb-hero-title"
             style={{
               margin: "24px 0 0",
               fontWeight: 800,
               color: "#fff7ee",
-              fontSize: "clamp(42px,6vw,88px)",
-              lineHeight: 0.98,
-              letterSpacing: "-0.038em",
+              fontSize: "clamp(22px,4.6vw,66px)",
+              lineHeight: 1.02,
+              letterSpacing: "-0.035em",
               textShadow: "0 2px 40px rgba(45,20,90,0.3)",
             }}
           >
-            <span style={{ display: "block", whiteSpace: "nowrap" }}>Modern site search</span>
-            <span style={{ display: "block", whiteSpace: "nowrap" }}>that converts</span>
+            <span style={{ display: "block", whiteSpace: "nowrap" }}>A modern search and</span>
+            <span style={{ display: "block", whiteSpace: "nowrap" }}>support agent that converts</span>
           </h1>
           <p
             style={{
@@ -142,8 +145,7 @@ export default function Hero() {
               maxWidth: "46ch",
             }}
           >
-            Keyword search is outdated. Nobi's modern techniques drive better results, so more of your visitors
-            convert.
+            Nobi understands what visitors mean and answers their questions, so more of them buy.
           </p>
 
           <div style={{ width: "min(560px,94%)", marginTop: 38 }}>
@@ -238,6 +240,22 @@ export default function Hero() {
                 Book A Demo
               </span>
             </div>
+            <ScrollLink
+              to={SwitchSeo.path}
+              className="nb-hero-switch"
+              style={{
+                display: "inline-block",
+                marginTop: 22,
+                color: "rgba(255,247,238,0.86)",
+                fontSize: 14.5,
+                fontWeight: 500,
+                textDecoration: "underline",
+                textDecorationColor: "rgba(255,247,238,0.4)",
+                textUnderlineOffset: 4,
+              }}
+            >
+              Switching AI shopping assistants? See why brands choose Nobi &rarr;
+            </ScrollLink>
           </div>
         </div>
       </div>

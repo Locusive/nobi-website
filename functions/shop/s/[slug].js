@@ -1,4 +1,5 @@
 import { renderShopSearchPage } from '../../../generated/shop-search-page-renderer.mjs';
+import { pageLinksPath } from '../../../scripts/shop-nobi-visited-page-links.js';
 
 const Origin = 'https://nobi.ai';
 const ApiOrigin = 'https://api.nobi.ai';
@@ -8,7 +9,6 @@ const ApiTimeoutMs = 4000;
 const RefreshHourUtc = 11;
 /** How long the last good copy is kept for when the API cannot answer. */
 const StaleCopySeconds = 30 * 24 * 60 * 60;
-const PageLinksPath = '/shop-nobi-page-links.json';
 const PageShellPath = '/shop-nobi-page-shell.txt';
 const BrowserCacheControl = 'public, max-age=300';
 
@@ -40,24 +40,15 @@ async function readApi(path, apiFetch) {
   }
 }
 
-/** Every live page's slug, title and search, cached until the next refresh; null when the API cannot answer. */
-async function readLivePages(apiFetch, cache, cacheOrigin, now, waitUntil) {
-  const cacheKey = `${cacheOrigin}/__shop-nobi-page-slugs`;
-  const cached = await cache.match(cacheKey);
-  if (cached) return (await cached.json()).pages;
-  const answer = await readApi('/v1/shop/page-slugs', apiFetch);
-  if (answer.status !== 200 || !Array.isArray(answer.body?.pages)) return null;
-  const copy = Response.json({ pages: answer.body.pages }, {
-    headers: { 'Cache-Control': `public, max-age=${secondsUntilNextRefresh(now)}` },
-  });
-  waitUntil(cache.put(cacheKey, copy));
-  return answer.body.pages;
+/** The build's category, story and comparison links for the pages in this page's links file; none when it is missing. */
+async function readPageLinks(assets, requestUrl, slug) {
+  const response = await assets.fetch(new Request(new URL(pageLinksPath(slug), requestUrl)));
+  return response.ok ? response.json().catch(() => ({})) : {};
 }
 
-/** The build's category, story and comparison links for each page; none when the file is missing. */
-async function readPageLinks(assets, requestUrl) {
-  const response = await assets.fetch(new Request(new URL(PageLinksPath, requestUrl)));
-  return response.ok ? response.json().catch(() => ({})) : {};
+/** The page and the live pages it links to, from the API's answer; null when the answer has no linked pages. */
+function readLinkedPages(page) {
+  return Array.isArray(page.linkedPages) ? [page, ...page.linkedPages] : null;
 }
 
 /** A cached copy, with the browser's caching rule, and no body for a HEAD request. */
@@ -111,9 +102,9 @@ export async function onRequest(context, apiFetch = fetch, now = () => new Date(
 
   const currentTime = now();
   const waitUntil = (promise) => context.waitUntil?.(promise);
-  const livePages = await readLivePages(apiFetch, cache, url.origin, currentTime, waitUntil);
+  const livePages = readLinkedPages(answer.body);
   const [pageLinks, shellResponse] = await Promise.all([
-    readPageLinks(context.env.ASSETS, request.url),
+    readPageLinks(context.env.ASSETS, request.url, slug),
     context.env.ASSETS.fetch(new Request(new URL(PageShellPath, request.url))),
   ]);
   const shell = shellResponse.ok ? await shellResponse.text() : null;
@@ -121,7 +112,7 @@ export async function onRequest(context, apiFetch = fetch, now = () => new Date(
   if (!html) return context.next();
 
   const headers = { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff' };
-  // A page built without the page list has fewer links, so it is served but not kept.
+  // A page built without its linked pages has fewer links, so it is served but not kept.
   if (livePages) {
     waitUntil(cache.put(freshKey, new Response(html, {
       headers: { ...headers, 'Cache-Control': `public, max-age=${secondsUntilNextRefresh(currentTime)}` },

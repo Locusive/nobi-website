@@ -1,7 +1,6 @@
 import React from 'react';
 import { sendShopNobiEvent } from '../../utils/shopNobiOutboundClick.js';
 
-export const MessengerBagFitSlug = 'laptop-backpacks';
 export const MessengerBagFitCampaign = 'bag_fit_messenger_20261210';
 export const MessengerBagFitUrl = `https://m.me/61595189384271?ref=${MessengerBagFitCampaign}`;
 

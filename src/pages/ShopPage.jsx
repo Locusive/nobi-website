@@ -4,6 +4,7 @@ import { LiveSearchAnchor, watchLandingOutcomes } from "../utils/shopNobiLanding
 import { watchSearchFromLinkOutcomes } from "../utils/searchFromLink.js";
 import { SpanishCatalogSeo } from "../utils/shopNobiSpanishCatalog.js";
 import { shippingCountryEntryPath } from "../utils/shopNobiShippingCountry.js";
+import { peerChoiceCategorySlug, PeerChoiceSeo } from "../utils/shopNobiPeerChoice.js";
 import { DreoFilterMatchSeo } from "../utils/shopNobiDreoFilterMatch.js";
 import { focusRootSearch, rootSearchVariant, watchRootSearch } from "../utils/shopNobiRootSearchCta";
 import { isRecordedDemoLanding, startRecordedDemo, watchRecordedDemoOutcomes } from "../utils/shopNobiRecordedDemo.js";
@@ -98,6 +99,7 @@ export default function ShopPage({ prebuiltContent: builtContent = null }) {
       </p>}
       {prebuiltContent?.kind === PrebuiltContentKind.SearchPage && prebuiltContent.data.slug === "audio-components" && <div className="mx-auto max-w-6xl px-4 pb-8 text-black dark:text-white"><AudioBuyingGuide /></div>}
       {prebuiltContent?.kind === PrebuiltContentKind.SearchPage && prebuiltContent.data.slug === "duvet-covers" && <p className="mx-auto max-w-6xl px-4 pb-8 text-black dark:text-white"><a className="underline" href="/tools/duvet-cover-size">Compare cover and insert dimensions</a> before choosing an exact size.</p>}
+      {prebuiltContent?.kind === PrebuiltContentKind.SearchPage && prebuiltContent.data.slug === peerChoiceCategorySlug && <p className="mx-auto max-w-6xl px-4 pb-8 text-black dark:text-white"><a className="underline" href={PeerChoiceSeo.path}>Ask a friend to choose between two JBL headphones</a></p>}
       {prebuiltContent?.kind === PrebuiltContentKind.SearchPage && prebuiltContent.data.slug === "air-purifier-accessories" && <p className="mx-auto max-w-6xl px-4 pb-8 text-black dark:text-white"><a className="underline" href={DreoFilterMatchSeo.path}>Find a DREO filter by purifier model</a></p>}
       <AddYourStoreLink isLinkHidden={liveResultsHaveDrawn} />
       {place === PrebuiltContentPlace.BelowSearch && <PrebuiltContent content={prebuiltContent} />}

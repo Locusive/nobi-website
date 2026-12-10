@@ -15,6 +15,7 @@ import { AboutSeo } from "../src/content/about.js";
 import { SwitchSeo } from "../src/content/switch.js";
 import { SpanishCatalogSeo } from "../src/utils/shopNobiSpanishCatalog.js";
 import { ShippingCountrySeo } from "../src/utils/shopNobiShippingCountry.js";
+import { PeerChoiceSeo } from "../src/utils/shopNobiPeerChoice.js";
 import { DreoFilterMatchSeo } from "../src/utils/shopNobiDreoFilterMatch.js";
 import { FEATURES, buildFeaturePath } from "../src/content/features.js";
 
@@ -42,6 +43,7 @@ const STATIC_PAGES = [
   { path: "/tools/search-from-link", priority: "0.6", changefreq: "monthly" },
   { path: SpanishCatalogSeo.path, priority: "0.6", changefreq: "monthly" },
   { path: ShippingCountrySeo.path, priority: "0.6", changefreq: "monthly" },
+  { path: PeerChoiceSeo.path, priority: "0.6", changefreq: "monthly" },
   { path: DreoFilterMatchSeo.path, priority: "0.6", changefreq: "monthly" },
   { path: "/",                       priority: "1.0", changefreq: "weekly"  },
   { path: "/product",                priority: "0.9", changefreq: "monthly" },

@@ -8,6 +8,7 @@ import { useSEO } from '../hooks/useSEO';
 import { canonicalVariantId, exactProductApiUrl, exactProductPath, readExactProductCard } from '../utils/shopNobiExactProduct';
 import { readStoreLinkRel, ShopNobiImage } from '../utils/shopNobiPage';
 import { isBarcodePilotArrival, recordBarcodePilot } from '../utils/shopNobiBarcodePilot';
+import { isPeerChoiceListing, recordPeerChoice } from '../utils/shopNobiPeerChoice';
 import { isDreoFilterArrival, recordDreoFilterAction } from '../utils/shopNobiDreoFilterMatch';
 import { sendShopNobiEvent } from '../utils/shopNobiOutboundClick';
 import '../components/home/homepage.css';
@@ -27,6 +28,7 @@ export default function ShopExactProductPage() {
   const searchSlot = useRef(null);
   const lastQrArrival = useRef(null);
   const lastBarcodeArrival = useRef(null);
+  const lastPeerChoiceArrival = useRef(null);
   const lastDreoFilterArrival = useRef(null);
   useAdoptedAssistantContainer(searchSlot);
   const [state, setState] = useState({ loading: true, card: null });
@@ -36,6 +38,7 @@ export default function ShopExactProductPage() {
   const isHomeScreenPilotItem = exactVariant === homeScreenPilotVariant;
   const tags = new URLSearchParams(search);
   const isBarcodeArrival = isBarcodePilotArrival(exactVariant, tags);
+  const isPeerChoiceArrival = isPeerChoiceListing(exactVariant, tags);
   const isFilterArrival = isDreoFilterArrival(exactVariant, tags);
   const isQrArrival = isQrPilotItem && tags.get('utm_source') === 'product_qr'
     && tags.get('utm_medium') === 'offline_referral' && tags.get('utm_campaign') === qrPilotCampaign;
@@ -58,11 +61,18 @@ export default function ShopExactProductPage() {
     recordDreoFilterAction('listing-opened', { variantId: exactVariant });
   }, [exactVariant, isFilterArrival, key]);
 
+  useEffect(() => {
+    if (!isPeerChoiceArrival || lastPeerChoiceArrival.current === key) return;
+    lastPeerChoiceArrival.current = key;
+    recordPeerChoice('listing-opened', { variantId: exactVariant });
+  }, [exactVariant, isPeerChoiceArrival, key]);
+
   const trackPilotStoreClick = event => {
     if (event.button !== 0 && event.button !== 1) return;
     if (isQrArrival) recordQrPilot('retailer-click');
     if (isHomeScreenPilotItem) recordHomeScreenStoreClick(search);
     if (isBarcodeArrival) recordBarcodePilot('retailer-click', { variantId: exactVariant });
+    if (isPeerChoiceArrival) recordPeerChoice('retailer-click', { variantId: exactVariant });
     if (isFilterArrival) recordDreoFilterAction('retailer-click', { variantId: exactVariant });
   };
 

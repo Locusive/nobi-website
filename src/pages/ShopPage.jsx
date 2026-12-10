@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { LiveSearchAnchor, watchLandingOutcomes } from "../utils/shopNobiLandingExperiment";
 import { watchSearchFromLinkOutcomes } from "../utils/searchFromLink.js";
 import { SpanishCatalogSeo } from "../utils/shopNobiSpanishCatalog.js";
+import { shippingCountryEntryPath } from "../utils/shopNobiShippingCountry.js";
 import { DreoFilterMatchSeo } from "../utils/shopNobiDreoFilterMatch.js";
 import { focusRootSearch, rootSearchVariant, watchRootSearch } from "../utils/shopNobiRootSearchCta";
 import { isRecordedDemoLanding, startRecordedDemo, watchRecordedDemoOutcomes } from "../utils/shopNobiRecordedDemo.js";
@@ -92,6 +93,7 @@ export default function ShopPage({ prebuiltContent: builtContent = null }) {
       <div id={LiveSearchAnchor} ref={slotRef} className={prebuiltContent?.kind === PrebuiltContentKind.CategoryPage && place === PrebuiltContentPlace.BelowSearch ? CategorySearchClass : undefined} />
       {isEmptyRoot && !liveResultsHaveDrawn && <p className="mx-auto max-w-6xl px-4 py-3 text-sm text-black dark:text-white">
         <a className="underline" href="/tools/search-from-link#package-barcode-check">Check a LEGO package barcode</a>
+        <a className="ml-5 inline-block underline" href={shippingCountryEntryPath}>Canada and U.S. store links</a>
         <a className="ml-5 underline" lang="es" href={SpanishCatalogSeo.path}>Explorar en español</a>
       </p>}
       {prebuiltContent?.kind === PrebuiltContentKind.SearchPage && prebuiltContent.data.slug === "audio-components" && <div className="mx-auto max-w-6xl px-4 pb-8 text-black dark:text-white"><AudioBuyingGuide /></div>}

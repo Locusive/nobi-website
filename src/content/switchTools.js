@@ -66,7 +66,7 @@ export const SWITCH_TOOLS = [
     id: "klevu",
     name: "Klevu",
     logo: { src: "/media/logos/switch/klevu.png", height: 34 },
-    blog: "best-klevu-alternative-for-shopify",
+    blog: "best-klevu-alternatives-for-shopify",
     cells: {
       semantic: { v: "yes", note: "AI matching for long, descriptive searches" },
       answers: { v: "no", note: "Returns a results page; Q&A needs a second tool" },

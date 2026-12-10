@@ -4,7 +4,7 @@ import { useSEO } from '../hooks/useSEO.js';
 import { sendShopNobiEvent } from '../utils/shopNobiOutboundClick.js';
 import { formatPrice } from '../utils/shopNobiSearchPage.js';
 import {
-  LocalPickupCampaign, LocalPickupInventoryPath, LocalPickupPolicy, LocalPickupSeo,
+  LocalPickupCampaign, LocalPickupInventoryPath, LocalPickupListings, LocalPickupPolicy, LocalPickupSeo,
 } from '../utils/shopNobiLocalPickup.js';
 
 function recordPickup(event, details = {}) {
@@ -13,7 +13,7 @@ function recordPickup(event, details = {}) {
 
 export default function ShopNobiLocalPickup() {
   useSEO(LocalPickupSeo);
-  const [offers, setOffers] = useState(null);
+  const [prices, setPrices] = useState(null);
   const visitRecorded = useRef(false);
 
   useEffect(() => {
@@ -25,10 +25,13 @@ export default function ShopNobiLocalPickup() {
     fetch(LocalPickupInventoryPath, { signal: controller.signal })
       .then(response => response.ok ? response.json() : null)
       .then(payload => {
-        if (!controller.signal.aborted) setOffers(Array.isArray(payload?.offers) ? payload.offers : []);
+        if (!controller.signal.aborted) {
+          const confirmed = Array.isArray(payload?.offers) ? payload.offers : [];
+          setPrices(new Map(confirmed.map(offer => [offer.variantId, offer.usdCents])));
+        }
       })
       .catch(() => {
-        if (!controller.signal.aborted) setOffers([]);
+        if (!controller.signal.aborted) setPrices(new Map());
       });
     return () => controller.abort();
   }, []);
@@ -42,15 +45,17 @@ export default function ShopNobiLocalPickup() {
       <h2 className="mt-8 text-xl font-semibold">Pickup-only listings</h2>
       <p className="mt-1 text-sm">Online availability can differ by pickup location.</p>
       <div aria-live="polite">
-        {offers === null && <p className="mt-3 text-sm">Checking Kitchen Kapers listings…</p>}
-        {offers?.length === 0 && <p className="mt-3 text-sm">No pickup-only offers could be verified right now.</p>}
-        {offers?.length > 0 && <ul className="mt-4 divide-y divide-black/15 rounded-xl border border-black/15 dark:divide-white/20 dark:border-white/20">
-          {offers.map(offer => <li key={offer.variantId} className="flex flex-wrap justify-between gap-3 px-4 py-3">
-            <a href={offer.url} className="font-medium underline underline-offset-2"
-              onClick={() => recordPickup('Shop Nobi Local Pickup Retailer Click', { variantId: offer.variantId })}>{offer.name}</a>
-            <span>{formatPrice(offer.usdCents / 100, 'USD')}</span>
-          </li>)}
-        </ul>}
+        {prices === null && <p className="mt-3 text-sm">Checking current prices at Kitchen Kapers…</p>}
+        <ul className="mt-4 divide-y divide-black/15 rounded-xl border border-black/15 dark:divide-white/20 dark:border-white/20">
+          {LocalPickupListings.map(listing => {
+            const cents = prices?.get(listing.variantId);
+            return <li key={listing.variantId} className="flex flex-wrap justify-between gap-3 px-4 py-3">
+              <a href={listing.url} className="font-medium underline underline-offset-2"
+                onClick={() => recordPickup('Shop Nobi Local Pickup Retailer Click', { variantId: listing.variantId })}>{listing.name}</a>
+              <span>{Number.isSafeInteger(cents) && cents > 0 ? formatPrice(cents / 100, 'USD') : 'Check availability at Kitchen Kapers'}</span>
+            </li>;
+          })}
+        </ul>
       </div>
       <p className="mt-8 text-sm"><a className="underline" href="/shop">Search for other products on Shop Nobi</a></p>
     </section>

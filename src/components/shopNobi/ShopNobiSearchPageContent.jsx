@@ -9,6 +9,7 @@ import { ShoppingRequestStarter } from "./ShopNobiShoppingRequest.jsx";
 import ShopNobiGiftSplit from "./ShopNobiGiftSplit.jsx";
 import { GiftSplitSlug, giftSplitItems, readGiftSplit, recordGiftSplit } from "../../utils/shopNobiGiftSplit.js";
 import ShopNobiCoffeeUnitPrices from "./ShopNobiCoffeeUnitPrices.jsx";
+import ShopNobiMessengerBagFit, { MessengerBagFitSlug } from "./ShopNobiMessengerBagFit.jsx";
 import { CoffeeUnitPricesSlug } from "../../utils/shopNobiCoffeeUnitPrices.js";
 import { readShoppingRequest, recordShoppingRequest, shoppingRequestSuggestion, shoppingRequestTopic } from "../../utils/shopNobiShoppingRequest.js";
 import { landingVariant, participatesInLandingExperiment, ProductsFirstVariant, recordLandingSearchSubmit } from "../../utils/shopNobiLandingExperiment";
@@ -48,6 +49,7 @@ export default function ShopNobiSearchPageContent({ page }) {
       {page.editorialUpdatedDate && <p className="mt-1 text-sm text-black/50 dark:text-white/50">Content revised {page.editorialUpdatedDate}</p>}
       {page.description && <p className="mt-2 max-w-3xl text-black/70 dark:text-white/70">{page.description}</p>}
       {hasRequestPilot && <ShoppingRequestStarter slug={page.slug} request={request} />}
+      {page.slug === MessengerBagFitSlug && page.products.length > 0 && <ShopNobiMessengerBagFit search={search} />}
       {page.slug === GiftSplitSlug && <ShopNobiGiftSplit key={key} items={giftItems} arrival={giftArrival} locationKey={key} />}
       {page.slug === CoffeeUnitPricesSlug && <ShopNobiCoffeeUnitPrices products={page.products} search={search} locationKey={key}
         onRetailerClick={(event, product, index) => handleProductLinkClick(event, {

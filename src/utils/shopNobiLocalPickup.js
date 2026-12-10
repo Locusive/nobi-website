@@ -18,6 +18,21 @@ const offers = [
   { handle: 'sodastream-pink-60l-carbonator', variantId: 41279963955396, name: 'SodaStream 60L pink spare carbonator' },
 ];
 
+function pickupOfferUrl(offer) {
+  const listing = new URL('/products/' + offer.handle, merchantOrigin);
+  listing.search = new URLSearchParams({
+    variant: String(offer.variantId), utm_source: 'shop_nobi', utm_medium: 'local_pickup', utm_campaign: LocalPickupCampaign,
+  }).toString();
+  return listing.href;
+}
+
+/** Use these exact product links when the live retailer check cannot confirm a price or availability. */
+export const LocalPickupListings = offers.map(offer => ({
+  variantId: offer.variantId,
+  name: offer.name,
+  url: pickupOfferUrl(offer),
+}));
+
 /** Check the merchant’s current listing without treating online availability as branch inventory. */
 export async function fetchLocalPickupOffers(fetchOffer = fetch) {
   const results = await Promise.all(offers.map(async offer => {
@@ -36,10 +51,7 @@ export async function fetchLocalPickupOffers(fetchOffer = fetch) {
           || !Array.isArray(product.variants)) return null;
       const variant = product.variants.find(entry => entry?.id === offer.variantId);
       if (variant?.available !== true || !Number.isSafeInteger(variant.price) || variant.price <= 0) return null;
-      listing.search = new URLSearchParams({
-        variant: String(offer.variantId), utm_source: 'shop_nobi', utm_medium: 'local_pickup', utm_campaign: LocalPickupCampaign,
-      }).toString();
-      return { variantId: offer.variantId, name: offer.name, usdCents: variant.price, url: listing.href };
+      return { variantId: offer.variantId, usdCents: variant.price };
     } catch {
       return null;
     }

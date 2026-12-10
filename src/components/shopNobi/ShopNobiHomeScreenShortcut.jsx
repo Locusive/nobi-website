@@ -31,7 +31,7 @@ export function recordHomeScreenStoreClick(search) {
   if (hasShortcutTags(search) && isIphone() && isStandalone()) recordShortcut('retailer-click');
 }
 
-export default function ShopNobiHomeScreenShortcut() {
+export default function ShopNobiHomeScreenShortcut({ canSave }) {
   const { key, search } = useLocation();
   const openedKey = useRef(null);
   const prepared = hasShortcutTags(search);
@@ -42,12 +42,29 @@ export default function ShopNobiHomeScreenShortcut() {
   const safariVersion = Number(userAgent.match(/\bVersion\/(\d+)[\d.]*\s+Mobile\/.*\bSafari\//)?.[1]);
 
   useEffect(() => {
-    if (!iphone || !prepared || !standalone || openedKey.current === key) return;
-    openedKey.current = key;
-    recordShortcut('opened-from-home-screen');
+    if (!iphone || !prepared || !standalone) return undefined;
+    const resetActivation = () => { openedKey.current = null; };
+    const recordActivation = () => {
+      if (document.visibilityState !== 'visible' || openedKey.current === key) return;
+      openedKey.current = key;
+      recordShortcut('standalone-activation');
+    };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') resetActivation();
+      else recordActivation();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('pageshow', recordActivation);
+    window.addEventListener('pagehide', resetActivation);
+    recordActivation();
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('pageshow', recordActivation);
+      window.removeEventListener('pagehide', resetActivation);
+    };
   }, [iphone, key, prepared, standalone]);
 
-  if (!iphone || !(safariVersion >= 26) || standalone) return null;
+  if (!canSave || !iphone || !(safariVersion >= 26) || standalone) return null;
   if (prepared) {
     return <p className="mt-5 text-sm">In Safari, tap Share, then Add to Home Screen. Keep Open as Web App turned on and tap Add.</p>;
   }

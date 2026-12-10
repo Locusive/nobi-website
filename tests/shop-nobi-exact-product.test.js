@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { canonicalVariantId, exactProductApiUrl, exactProductPath, readExactProductCard } from '../src/utils/shopNobiExactProduct.js';
+import { canonicalVariantId, exactProductApiUrl, exactProductPath, readExactProductCard, recordFriendicaBikepackingRetailerClick } from '../src/utils/shopNobiExactProduct.js';
 
 const id = '95bf918d-a549-4cdd-ab7d-5e0ab118521d';
 const card = { variantId: id, product: { name: "Printworks Recipe Book Today's Special", store: 'Saint Bernard', price: 50,
@@ -28,4 +28,34 @@ test('resolves the Base62 variant IDs returned by Shop Nobi search without start
   assert.equal(readExactProductCard({ ...card, variantId: uuid }, shortId)?.name, card.product.name);
   assert.equal(canonicalVariantId('zzzzzzzzzzzzzzzzzzzzzz'), null);
   assert.equal(canonicalVariantId('not-a-variant-id'), null);
+});
+
+test('records tagged exact product retailer clicks separately from search results', () => {
+  const campaignVariant = '766fed37-a1e0-41c8-8b01-eb20c18630e0';
+  const location = new URL('https://nobi.ai/shop/item/' + campaignVariant
+    + '?utm_source=friendica&utm_medium=native_topic&utm_campaign=bikepacking_bar_bag_fit_20261210');
+  const calls = [];
+  const browser = {
+    location,
+    document: { referrer: 'https://friendica.world/' },
+    localStorage: { getItem() { return null; } },
+    navigator: {
+      userAgent: 'Mozilla/5.0 Firefox/146.0',
+      sendBeacon(url, body) {
+        calls.push({ url, event: JSON.parse(body) });
+        return true;
+      },
+    },
+  };
+  recordFriendicaBikepackingRetailerClick(campaignVariant, browser);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].event.name, 'Shop Nobi Friendica Bikepacking Retailer Click');
+  assert.deepEqual(calls[0].event.details, {
+    variantId: campaignVariant, pageUrl: location.href, referrer: 'https://friendica.world/',
+    utm_source: 'friendica', utm_medium: 'native_topic', utm_campaign: 'bikepacking_bar_bag_fit_20261210',
+  });
+  recordFriendicaBikepackingRetailerClick(id, browser);
+  recordFriendicaBikepackingRetailerClick(campaignVariant, { ...browser, location: new URL(location.pathname, location.origin) });
+  recordFriendicaBikepackingRetailerClick(campaignVariant, { ...browser, navigator: { ...browser.navigator, webdriver: true } });
+  assert.equal(calls.length, 1);
 });

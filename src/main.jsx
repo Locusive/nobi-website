@@ -36,6 +36,7 @@ const PhoneCaseCheck = lazy(() => import("./pages/PhoneCaseCheck.jsx"));
 const GiftBudget = lazy(() => import("./pages/GiftBudget.jsx"));
 const SearchFromLink = lazy(() => import("./pages/SearchFromLink.jsx"));
 const ShopNobiSpanishCatalog = lazy(() => import("./pages/ShopNobiSpanishCatalog.jsx"));
+const ShopNobiDreoFilterMatch = lazy(() => import("./pages/ShopNobiDreoFilterMatch.jsx"));
 const GiftGuides = lazy(() => import("./pages/GiftGuides.jsx"));
 const ShopGiftGuide = lazy(() => import("./pages/ShopGiftGuide.jsx"));
 const GiftChooser = lazy(() => import("./pages/GiftChooser.jsx"));
@@ -143,6 +144,7 @@ function App() {
           <Route path="/tools/gift-budget" element={<GiftBudget />} />
           <Route path="/tools/search-from-link" element={<SearchFromLink />} />
           <Route path="/tools/comprar-en-espanol" element={<ShopNobiSpanishCatalog />} />
+          <Route path="/tools/dreo-filter-match" element={<ShopNobiDreoFilterMatch />} />
           <Route path="/gift-guides" element={<GiftGuides />} />
           <Route path="/gift-guides/:slug" element={<ShopGiftGuide />} />
           <Route path="/tools/gift-chooser" element={<GiftChooser />} />

@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { LiveSearchAnchor, watchLandingOutcomes } from "../utils/shopNobiLandingExperiment";
 import { watchSearchFromLinkOutcomes } from "../utils/searchFromLink.js";
 import { SpanishCatalogSeo } from "../utils/shopNobiSpanishCatalog.js";
+import { DreoFilterMatchSeo } from "../utils/shopNobiDreoFilterMatch.js";
 import { focusRootSearch, rootSearchVariant, watchRootSearch } from "../utils/shopNobiRootSearchCta";
 import { isRecordedDemoLanding, startRecordedDemo, watchRecordedDemoOutcomes } from "../utils/shopNobiRecordedDemo.js";
 import { useLocation } from "react-router-dom";
@@ -95,6 +96,7 @@ export default function ShopPage({ prebuiltContent: builtContent = null }) {
       </p>}
       {prebuiltContent?.kind === PrebuiltContentKind.SearchPage && prebuiltContent.data.slug === "audio-components" && <div className="mx-auto max-w-6xl px-4 pb-8 text-black dark:text-white"><AudioBuyingGuide /></div>}
       {prebuiltContent?.kind === PrebuiltContentKind.SearchPage && prebuiltContent.data.slug === "duvet-covers" && <p className="mx-auto max-w-6xl px-4 pb-8 text-black dark:text-white"><a className="underline" href="/tools/duvet-cover-size">Compare cover and insert dimensions</a> before choosing an exact size.</p>}
+      {prebuiltContent?.kind === PrebuiltContentKind.SearchPage && prebuiltContent.data.slug === "air-purifier-accessories" && <p className="mx-auto max-w-6xl px-4 pb-8 text-black dark:text-white"><a className="underline" href={DreoFilterMatchSeo.path}>Find a DREO filter by purifier model</a></p>}
       <AddYourStoreLink isLinkHidden={liveResultsHaveDrawn} />
       {place === PrebuiltContentPlace.BelowSearch && <PrebuiltContent content={prebuiltContent} />}
       <ShopNobiFooter />

@@ -27,6 +27,7 @@ import { PhoneCaseSeo } from "../src/utils/phoneCaseChecklist.js";
 import { GiftBudgetSeo } from "../src/utils/giftBudget.js";
 import { SearchFromLinkSeo } from "../src/utils/searchFromLink.js";
 import { SpanishCatalogSeo } from "../src/utils/shopNobiSpanishCatalog.js";
+import { DreoFilterMatchSeo } from "../src/utils/shopNobiDreoFilterMatch.js";
 import { GiftGuidesSeo } from "../src/content/giftGuides.js";
 import { GiftChooserSeo } from "../src/content/giftChooserProducts.js";
 
@@ -58,6 +59,7 @@ const PAGES = [
   GiftBudgetSeo,
   SearchFromLinkSeo,
   SpanishCatalogSeo,
+  DreoFilterMatchSeo,
   GiftGuidesSeo,
   {
     path: "/", title: "Nobi: A Modern Search and Support Agent That Converts",

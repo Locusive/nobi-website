@@ -1,65 +1,58 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import ScrollLink from "./ScrollLink";
-import EnterpriseTag from "../features/EnterpriseTag";
-import { ALL_FEATURES_PATH, FEATURE_GROUPS, buildFeaturePath, listFeaturesInGroup } from "../../content/features";
+import { ALL_FEATURES_PATH, FEATURE_GROUPS, FeatureGroupId, buildFeaturePath, listFeaturesInGroup } from "../../content/features";
 import { SwitchSeo } from "../../content/switch";
 
 // How long the menu waits after the pointer leaves before closing, so a diagonal move to the panel does not close it.
 const CLOSE_DELAY_MS = 140;
 
-/** One feature in the menu: its icon, name, enterprise tag, and one line on what it does. */
-function MenuFeatureLink({ feature, onChoose }) {
-  const Icon = feature.icon;
+// The menu's three columns, each holding two feature groups, so the panel stays short.
+const MENU_COLUMNS = [
+  [FeatureGroupId.Search, FeatureGroupId.Insights],
+  [FeatureGroupId.Support, FeatureGroupId.Ecommerce],
+  [FeatureGroupId.Engagement, FeatureGroupId.Connectors],
+];
 
-  return (
-    <ScrollLink to={buildFeaturePath(feature.slug)} onClick={onChoose} className="nb-menu-link" style={{ display: "flex", gap: 10, padding: "10px 10px", borderRadius: 12, textDecoration: "none" }}>
-      <span style={{ flex: "none", width: 30, height: 30, borderRadius: 8, background: "#f1ecff", color: "#6d3bff", display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <Icon size={16} strokeWidth={2.1} />
-      </span>
-      <span style={{ flex: 1, minWidth: 0, whiteSpace: "normal" }}>
-        <span style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", rowGap: 3 }}>
-          <span style={{ fontSize: 14.5, fontWeight: 600, color: "#1b1626", lineHeight: 1.2 }}>{feature.name}</span>
-          {feature.enterprise && <EnterpriseTag />}
-        </span>
-        <span style={{ display: "block", marginTop: 3, fontSize: 12.5, lineHeight: 1.35, color: "#615b70" }}>{feature.menuLine}</span>
-      </span>
-    </ScrollLink>
-  );
-}
+const groupHeadingStyle = { padding: "0 10px 6px", fontSize: 11.5, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#8a8498" };
 
-/** One column of the menu: the group's name, then each of its features. */
+/** One feature group: a small heading, then each feature's name as a plain link. */
 function MenuGroup({ group, onChoose }) {
   return (
     <div style={{ minWidth: 0 }}>
-      <div style={{ padding: "0 10px 8px", fontSize: 11.5, fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: "#6d3bff" }}>{group.name}</div>
+      <div style={groupHeadingStyle}>{group.name}</div>
       {listFeaturesInGroup(group.id).map((feature) => (
-        <MenuFeatureLink key={feature.slug} feature={feature} onChoose={onChoose} />
+        <ScrollLink key={feature.slug} to={buildFeaturePath(feature.slug)} onClick={onChoose} className="nb-menu-link" style={{ display: "block", padding: "6px 10px", borderRadius: 8, fontSize: 15, fontWeight: 500, color: "#1b1626", textDecoration: "none", whiteSpace: "nowrap" }}>
+          {feature.name}
+        </ScrollLink>
       ))}
     </div>
   );
 }
 
-/** The open menu: every feature group as a column, with the all-features link below. */
+/** The open menu: feature names by group in three columns, with the all-features and switch links below. */
 function MenuPanel({ id, onChoose }) {
+  const groupsById = Object.fromEntries(FEATURE_GROUPS.map((group) => [group.id, group]));
+
   return (
-    <div id={id} className="nb-product-menu" style={{ position: "absolute", top: "100%", left: "50%", transform: "translateX(-50%)", paddingTop: 12, width: "min(1180px, calc(100vw - 24px))", zIndex: 10 }}>
-      <div style={{ background: "#ffffff", border: "1px solid rgba(20,16,40,0.08)", borderRadius: 24, boxShadow: "0 30px 70px -20px rgba(60,40,110,0.35)", overflow: "hidden" }}>
-        <div style={{ display: "grid", gridTemplateColumns: `repeat(${FEATURE_GROUPS.length}, minmax(0, 1fr))`, gap: 4, padding: "22px 12px 14px" }}>
-          {FEATURE_GROUPS.map((group) => (
-            <MenuGroup key={group.id} group={group} onChoose={onChoose} />
+    <div id={id} className="nb-product-menu" style={{ position: "absolute", top: "100%", left: "50%", transform: "translateX(-50%)", paddingTop: 12, width: "min(760px, calc(100vw - 24px))", zIndex: 10 }}>
+      <div style={{ background: "#ffffff", border: "1px solid rgba(20,16,40,0.08)", borderRadius: 20, boxShadow: "0 30px 70px -20px rgba(60,40,110,0.35)", overflow: "hidden" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 12, padding: "22px 16px 16px" }}>
+          {MENU_COLUMNS.map((column) => (
+            <div key={column.join()} style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+              {column.map((groupId) => (
+                <MenuGroup key={groupId} group={groupsById[groupId]} onChoose={onChoose} />
+              ))}
+            </div>
           ))}
         </div>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, padding: "14px 26px", background: "#f7f5fc", borderTop: "1px solid rgba(20,16,40,0.06)" }}>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 28, flexWrap: "wrap" }}>
-            <ScrollLink to={ALL_FEATURES_PATH} onClick={onChoose} className="nb-menu-link" style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 14.5, fontWeight: 700, color: "#6d3bff", textDecoration: "none", padding: "4px 0" }}>
-              Explore all features <ArrowRight size={16} />
-            </ScrollLink>
-            <ScrollLink to={SwitchSeo.path} onClick={onChoose} className="nb-menu-link" style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 14.5, fontWeight: 600, color: "#3a3646", textDecoration: "none", padding: "4px 0" }}>
-              Switching from another tool? Compare Nobi <ArrowRight size={16} />
-            </ScrollLink>
-          </span>
-          <span style={{ fontSize: 13, color: "#8a8498" }}>Enterprise features are set up by our team.</span>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap", padding: "12px 26px", background: "#f7f5fc", borderTop: "1px solid rgba(20,16,40,0.06)" }}>
+          <ScrollLink to={ALL_FEATURES_PATH} onClick={onChoose} className="nb-menu-link" style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 14.5, fontWeight: 700, color: "#6d3bff", textDecoration: "none", padding: "4px 0" }}>
+            Explore all features <ArrowRight size={16} />
+          </ScrollLink>
+          <ScrollLink to={SwitchSeo.path} onClick={onChoose} className="nb-menu-link" style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 14.5, fontWeight: 600, color: "#3a3646", textDecoration: "none", padding: "4px 0" }}>
+            Switching tools? Compare Nobi <ArrowRight size={16} />
+          </ScrollLink>
         </div>
       </div>
     </div>

@@ -169,8 +169,18 @@ section[id] { scroll-margin-top: 92px; }
   .nb-hero-title span { display: inline !important; white-space: normal !important; }
 }
 
-/* The /switch tool picker: two columns on phones. */
+
+/* The /switch page: the FAQ chevron turns when open; on phones the picker takes two columns and each table row puts
+   the feature's name above its cells. */
+.nb-switch-faq summary::-webkit-details-marker { display: none; }
+.nb-switch-faq[open] .nb-switch-faq-icon { transform: rotate(180deg); }
 @media (max-width: 640px) {
   .nb-switch-picker { grid-template-columns: repeat(2,1fr) !important; }
-  .nb-switch-picker button { padding: 14px 10px !important; font-size: 15px !important; }
+  .nb-switch-picker button { height: 68px !important; }
+  .nb-switch-picker button img { transform: scale(0.82); }
+  .nb-switch-table { grid-template-columns: 1fr 1fr !important; }
+  .nb-switch-table-solo { grid-template-columns: 1fr !important; }
+  .nb-switch-table .nb-switch-corner { display: none; }
+  .nb-switch-table .nb-switch-label { grid-column: 1 / -1; padding-bottom: 4px !important; }
+  .nb-switch-table .nb-switch-label + [role="cell"], .nb-switch-table .nb-switch-label + [role="cell"] + [role="cell"] { border-top: none !important; padding: 8px 12px 14px !important; }
 }

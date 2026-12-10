@@ -6,6 +6,7 @@ import { CoffeeUnitPricesSlug } from '../../../src/utils/shopNobiCoffeeUnitPrice
 import { MessengerBagFitSlug } from '../../../src/utils/shopNobiMessengerBagFit.js';
 import { LandscapeEnergyEntrySlug } from "../../../src/utils/shopNobiLandscapeEnergy.js";
 import { GrinderFitCategory } from '../../../src/utils/shopNobiGrinderFit.js';
+import { DormFridgeCategory } from "../../../src/utils/shopNobiDormFridgePolicy.js";
 import { HeadphoneFeedCategory } from '../../../src/utils/shopNobiHeadphoneFeed.js';
 
 const Origin = 'https://nobi.ai';
@@ -25,6 +26,7 @@ const LayoutVersions = new Map([
   [HeadphoneFeedCategory, 'headphone-rss-condition-compare-v2'],
   [LandscapeEnergyEntrySlug, "landscape-energy-v1"],
   [GrinderFitCategory, 'grinder-fit-v1'],
+  [DormFridgeCategory, 'dorm-fridge-policy-v1'],
 ]);
 
 /**

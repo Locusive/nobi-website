@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { readTrafficTags } from "../../utils/shopNobiOutboundClick";
+import { readTrafficTags, sendShopNobiEvent } from "../../utils/shopNobiOutboundClick";
 import { handleProductLinkClick } from "../../utils/shopNobiProductClick";
 import { FirstProductPosition, sendSearchPageShownProducts } from "../../utils/shopNobiShownProducts";
 import { formatPrice, readCrumbPath, readRelatedSearchPath } from "../../utils/shopNobiSearchPage";
 import { CommissionNotice, readStoreLinkRel } from "../../utils/shopNobiPage";
 import { ShoppingRequestStarter } from "./ShopNobiShoppingRequest.jsx";
 import ShopNobiGrinderFit from './ShopNobiGrinderFit.jsx';
+import { DormFridgeCategory, DormFridgeEntry, DormFridgeTags } from "../../utils/shopNobiDormFridgePolicy.js";
 import { ConditionCompareEntry } from "../../utils/shopNobiConditionCompare.js";
 import { LandscapeEnergyEntrySlug, LandscapeEnergyPath } from "../../utils/shopNobiLandscapeEnergy.js";
 import { GrinderFitCategory } from '../../utils/shopNobiGrinderFit.js';
@@ -47,6 +48,15 @@ export default function ShopNobiSearchPageContent({ page }) {
   // Keyed on the slug, so the page records its products once however often it renders.
   useEffect(() => sendSearchPageShownProducts(page), [page.slug]);
 
+  function recordSearchSubmit(event) {
+    recordLandingSearchSubmit(page.slug);
+    if (page.slug === DormFridgeCategory
+        && Object.entries(DormFridgeTags).every(([name, value]) => incomingTrafficTags[name] === value)
+        && new FormData(event.currentTarget).get("q")?.trim()) {
+      sendShopNobiEvent("Shop Nobi Dorm Fridge Search Submitted", {});
+    }
+  }
+
   return (
     <main className="shop-nobi-search-landing mx-auto max-w-6xl px-4 py-8 text-black dark:text-white">
       <Breadcrumbs page={page} />
@@ -60,6 +70,9 @@ export default function ShopNobiSearchPageContent({ page }) {
         <span aria-hidden="true"> · </span>
         <a className="underline underline-offset-2" href={ConditionCompareEntry}>Compare new and refurbished Bose QuietComfort</a>
       </p>}
+      {page.slug === DormFridgeCategory && <p className="mt-4 text-sm">
+        <a className="underline underline-offset-2" href={DormFridgeEntry}>Check mini-fridge capacity limits for SMU and Tufts</a>
+      </p>}
       {page.slug === LandscapeEnergyEntrySlug && <p className="mt-4 text-sm">
         <a className="underline underline-offset-2" href={LandscapeEnergyPath}>Estimate yearly landscape lighting costs</a>
       </p>}
@@ -70,7 +83,7 @@ export default function ShopNobiSearchPageContent({ page }) {
         onRetailerClick={(event, product, index) => handleProductLinkClick(event, {
           product, position: index + FirstProductPosition, query: page.query, slug: page.slug, landingExperiment: inExperiment,
         })} />}
-      <form action="/shop" method="get" onSubmit={() => recordLandingSearchSubmit(page.slug)}
+      <form action="/shop" method="get" onSubmit={recordSearchSubmit}
         className="mt-5 max-w-3xl rounded-xl border border-black/10 bg-black/[0.025] p-4 dark:border-white/20 dark:bg-white/[0.04]">
         <label htmlFor="shop-landing-query" className="block text-sm font-semibold">Looking for something else?</label>
         <p className="mt-1 text-sm text-black/60 dark:text-white/60">Describe the product, brand, size, or budget you want. Search across stores.</p>

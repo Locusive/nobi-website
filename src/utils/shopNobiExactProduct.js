@@ -1,3 +1,4 @@
+import { DormFridgeExamples, DormFridgeTags } from "./shopNobiDormFridgePolicy.js";
 import { LandscapeBulbs, LandscapeEnergyTags } from "./shopNobiLandscapeEnergy.js";
 import { sendShopNobiEvent } from './shopNobiOutboundClick.js';
 
@@ -42,6 +43,10 @@ export function readExactProductCard(payload, variantId) {
 }
 
 const exactPlacements = new Map([
+  ...DormFridgeExamples.map(item => [item.variantId, {
+    source: DormFridgeTags.utm_source, medium: DormFridgeTags.utm_medium,
+    campaign: DormFridgeTags.utm_campaign, event: 'Shop Nobi Dorm Fridge Retailer Click',
+  }]),
   ...LandscapeBulbs.map(bulb => [bulb.variantId, {
     source: LandscapeEnergyTags.utm_source, medium: LandscapeEnergyTags.utm_medium,
     campaign: LandscapeEnergyTags.utm_campaign, event: 'Shop Nobi Landscape Energy Retailer Click',

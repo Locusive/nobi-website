@@ -7,6 +7,11 @@ export const SearchFromLinkSeo = {
   schema: { "@context": "https://schema.org", "@type": "WebApplication", name: "Search from a product link", url: "https://nobi.ai/tools/search-from-link", applicationCategory: "ShoppingApplication", operatingSystem: "Web" },
 };
 export const SearchFromLinkExperimentId = "shop-search-from-link-v1";
+export const DesktopProductShortcut =
+  "javascript:(()=>{const u=location;const m=/^\\/products?\\/([a-z0-9]+(?:-[a-z0-9]+)+)\\/?$/i.exec(u.pathname);" +
+  "if(!/^https?:$/.test(u.protocol))return;const slug=m&&m[1].length<=80?m[1].toLowerCase():'';" +
+  "const a=document.createElement('a');a.href='https://nobi.ai/tools/search-from-link?utm_source=desktop_bookmark&utm_medium=shortcut&utm_campaign=product_link_return_20261210'+(slug?'#shop-nobi-product='+slug:'');" +
+  "a.target='_self';a.referrerPolicy='no-referrer';a.rel='noreferrer';a.hidden=true;document.body.append(a);a.click();a.remove();})();";
 const TrafficTags = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
 const GenericSegments = new Set(["product", "products", "item", "items", "p", "dp", "shop", "buy", "us", "en"]);
 

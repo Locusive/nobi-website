@@ -1,20 +1,45 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import Nav from '../components/home/Nav';
 import ShopNobiFooter from '../components/shopNobi/ShopNobiFooter';
 import { useAdoptedAssistantContainer } from '../hooks/useAdoptedAssistantContainer';
 import { useSEO } from '../hooks/useSEO';
-import { exactProductApiUrl, exactProductPath, readExactProductCard } from '../utils/shopNobiExactProduct';
+import { canonicalVariantId, exactProductApiUrl, exactProductPath, readExactProductCard } from '../utils/shopNobiExactProduct';
 import { readStoreLinkRel, ShopNobiImage } from '../utils/shopNobiPage';
+import { sendShopNobiEvent } from '../utils/shopNobiOutboundClick';
 import '../components/home/homepage.css';
+
+const qrPilotVariant = 'c89cd133-b2e2-482e-9f2e-cbf36975b919';
+const qrPilotCampaign = 'exact_product_handoff_20261210';
+const qrImagePath = '/experiments/roborock-qrevo-s-pro-share-qr.png';
+
+function recordQrPilot(action) {
+  sendShopNobiEvent('Shop Nobi Product QR', { action, qrCampaign: qrPilotCampaign, variantId: qrPilotVariant });
+}
 
 /** A current exact catalog result for a known variant, backed by the model-free public GET. */
 export default function ShopExactProductPage() {
   const { variantId } = useParams();
+  const { key, search } = useLocation();
   const searchSlot = useRef(null);
+  const lastQrArrival = useRef(null);
   useAdoptedAssistantContainer(searchSlot);
   const [state, setState] = useState({ loading: true, card: null });
   const path = exactProductPath(variantId);
+  const isQrPilotItem = canonicalVariantId(variantId) === qrPilotVariant;
+  const tags = new URLSearchParams(search);
+  const isQrArrival = isQrPilotItem && tags.get('utm_source') === 'product_qr'
+    && tags.get('utm_medium') === 'offline_referral' && tags.get('utm_campaign') === qrPilotCampaign;
+
+  useEffect(() => {
+    if (!isQrArrival || lastQrArrival.current === key) return;
+    lastQrArrival.current = key;
+    recordQrPilot('tagged-arrival');
+  }, [isQrArrival, key]);
+
+  const trackQrStoreClick = event => {
+    if (isQrArrival && (event.button === 0 || event.button === 1)) recordQrPilot('retailer-click');
+  };
 
   useEffect(() => {
     const apiUrl = exactProductApiUrl(variantId);
@@ -48,8 +73,14 @@ export default function ShopExactProductPage() {
             <p className="mt-3">At {state.card.store}</p>
             <p className="mt-2 text-xl">{new Intl.NumberFormat('en-US', { style: 'currency', currency: state.card.currency || 'USD' }).format(state.card.price)}</p>
             <p className="mt-2 text-sm">Catalog price and availability can change. Confirm the selected item at the store.</p>
-            <a className="mt-5 inline-block rounded-lg bg-black px-5 py-3 font-semibold text-white dark:bg-white dark:text-black" href={state.card.url} rel={readStoreLinkRel(state.card.paidLink)} target="_blank">View at {state.card.store}</a>
+            <a className="mt-5 inline-block rounded-lg bg-black px-5 py-3 font-semibold text-white dark:bg-white dark:text-black" href={state.card.url} rel={readStoreLinkRel(state.card.paidLink)} target="_blank" onClick={trackQrStoreClick} onAuxClick={trackQrStoreClick}>View at {state.card.store}</a>
             {state.card.paidLink && <p className="mt-2 text-sm">We may earn a commission from this link.</p>}
+            {isQrPilotItem && !isQrArrival && <details className="mt-5">
+              <summary className="cursor-pointer font-semibold">Share this item with a QR code</summary>
+              <p className="mt-2 text-sm">Someone nearby can scan this to open the same listing on Shop Nobi.</p>
+              <img className="mt-3 h-auto w-40" width="280" height="280" src={qrImagePath} alt="QR code for this Shop Nobi listing" loading="lazy" />
+              <a className="mt-2 inline-block underline" href={qrImagePath} download onClick={() => recordQrPilot('download')}>Download QR code</a>
+            </details>}
           </div>
         </article> : <section className="mt-8">
           <h1 className="text-2xl font-semibold">This listing is unavailable right now</h1>

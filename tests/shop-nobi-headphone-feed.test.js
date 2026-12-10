@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import { onRequest } from '../functions/feeds/noise-cancelling-headphones.js';
 import { HeadphoneFeedPath, HeadphoneFeedVariants, headphoneFeedItemPath, isHeadphoneFeedArrival } from '../src/utils/shopNobiHeadphoneFeed.js';
 
@@ -70,4 +71,11 @@ test('attributes only the exact tagged feed product pages', () => {
   assert.equal(isHeadphoneFeedArrival('unrelated-product', tags), false);
   tags.append('utm_source','outside');
   assert.equal(isHeadphoneFeedArrival(firstId, tags), false);
+});
+
+
+test('registers the exact RSS route in the Pages Functions allowlist', () => {
+  const rules = JSON.parse(readFileSync(new URL('../public/_routes.json', import.meta.url), 'utf8'));
+  assert.ok(rules.include.includes(HeadphoneFeedPath));
+  assert.ok(!rules.include.includes('/feeds/*'));
 });

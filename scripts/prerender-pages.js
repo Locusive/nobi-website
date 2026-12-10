@@ -26,6 +26,7 @@ import { UsbCPowerSeo } from "../src/utils/usbCPower.js";
 import { PhoneCaseSeo } from "../src/utils/phoneCaseChecklist.js";
 import { GiftBudgetSeo } from "../src/utils/giftBudget.js";
 import { SearchFromLinkSeo } from "../src/utils/searchFromLink.js";
+import { PackingListSeo } from "../src/utils/shopNobiPackingList.js";
 import { HolidayReturnsSeo } from "../src/utils/shopNobiHolidayReturns.js";
 import { LocalPickupSeo } from "../src/utils/shopNobiLocalPickup.js";
 import { RetailerCartSeo } from "../src/utils/shopNobiRetailerCart.js";
@@ -63,6 +64,7 @@ const PAGES = [
   PhoneCaseSeo,
   GiftBudgetSeo,
   SearchFromLinkSeo,
+  PackingListSeo,
   HolidayReturnsSeo,
   LocalPickupSeo,
   RetailerCartSeo,

@@ -1,17 +1,28 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { barcodeListingPath, matchPilotBarcode, recordBarcodePilot } from '../../utils/shopNobiBarcodePilot.js';
 
 export default function ShopNobiBarcodeLookup() {
+  const { hash } = useLocation();
   const [digits, setDigits] = useState('');
   const [method, setMethod] = useState('typed');
   const [match, setMatch] = useState(null);
   const [message, setMessage] = useState('');
   const [photoSupported, setPhotoSupported] = useState(false);
   const photoAttempt = useRef(0);
+  const section = useRef(null);
 
   useEffect(() => {
     setPhotoSupported(typeof window.BarcodeDetector === 'function' && typeof window.createImageBitmap === 'function');
   }, []);
+
+  useEffect(() => {
+    if (hash !== '#package-barcode-check' || !section.current) return undefined;
+    section.current.open = true;
+    // The route may mount after the router has already restored scroll.
+    const frame = requestAnimationFrame(() => section.current?.scrollIntoView({ block: 'start' }));
+    return () => cancelAnimationFrame(frame);
+  }, [hash]);
 
   function enterDigits(event) {
     photoAttempt.current += 1;
@@ -64,7 +75,7 @@ export default function ShopNobiBarcodeLookup() {
     });
   }
 
-  return <details id="package-barcode-check" className="mt-8 rounded-2xl border border-black/15 p-6 dark:border-white/20">
+  return <details ref={section} id="package-barcode-check" className="mt-8 scroll-mt-20 rounded-2xl border border-black/15 p-6 dark:border-white/20">
     <summary className="cursor-pointer font-semibold">Check a product barcode</summary>
     <p className="mt-3 text-sm">This trial covers the LEGO Classic Large Creative Brick Box and LEGO How We Create Inspiration Deck.</p>
     {photoSupported && <label className="mt-4 block text-sm">

@@ -224,7 +224,7 @@ export default function Switch() {
             Compare Nobi to what you use today
           </h1>
           <p style={{ margin: "16px auto 0", color: "rgba(255,247,238,0.86)", fontSize: "clamp(17px,1.4vw,20px)", lineHeight: 1.5 }}>
-            Pick your current tool.
+            Pick your current tool
           </p>
           <div role="tablist" aria-label="Your current tool" className="nb-switch-picker" style={{ marginTop: 32, display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 12 }}>
             {SWITCH_TOOLS.map((t) => {

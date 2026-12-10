@@ -185,3 +185,8 @@ section[id] { scroll-margin-top: 92px; }
   .nb-switch-group [role="cell"] { display: none; }
   .nb-switch-table .nb-switch-label + [role="cell"], .nb-switch-table .nb-switch-label + [role="cell"] + [role="cell"] { border-top: none !important; padding: 8px 12px 14px !important; }
 }
+
+/* The site footer's link columns: two across on phones. */
+@media (max-width: 640px) {
+  .nb-footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}

@@ -1,3 +1,4 @@
+import { SamsungStorefrontOffers, SamsungStorefrontTags } from "./shopNobiSamsungStorefront.js";
 import { DormFridgeExamples, DormFridgeTags } from "./shopNobiDormFridgePolicy.js";
 import { LandscapeBulbs, LandscapeEnergyTags } from "./shopNobiLandscapeEnergy.js";
 import { sendShopNobiEvent } from './shopNobiOutboundClick.js';
@@ -43,6 +44,10 @@ export function readExactProductCard(payload, variantId) {
 }
 
 const exactPlacements = new Map([
+  ...SamsungStorefrontOffers.map(item => [item.variantId, {
+    source: SamsungStorefrontTags.utm_source, medium: SamsungStorefrontTags.utm_medium,
+    campaign: SamsungStorefrontTags.utm_campaign, event: 'Shop Nobi Samsung Storefront Retailer Click',
+  }]),
   ...DormFridgeExamples.map(item => [item.variantId, {
     source: DormFridgeTags.utm_source, medium: DormFridgeTags.utm_medium,
     campaign: DormFridgeTags.utm_campaign, event: 'Shop Nobi Dorm Fridge Retailer Click',

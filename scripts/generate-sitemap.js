@@ -41,6 +41,7 @@ const STATIC_PAGES = [
   { path: "/gift-guides", priority: "0.7", changefreq: "monthly" },
   { path: "/tools/gift-chooser",       priority: "0.6", changefreq: "monthly" },
   { path: "/tools/search-from-link", priority: "0.6", changefreq: "monthly" },
+  { path: "/tools/wooden-puzzle-rent-or-buy", priority: "0.6", changefreq: "monthly" },
   { path: "/tools/dorm-fridge-capacity", priority: "0.6", changefreq: "monthly" },
   { path: "/tools/bose-new-vs-refurbished", priority: "0.6", changefreq: "monthly" },
   { path: "/tools/landscape-lighting-cost", priority: "0.6", changefreq: "monthly" },

@@ -7,6 +7,7 @@ import { formatPrice, readCrumbPath, readRelatedSearchPath } from "../../utils/s
 import { CommissionNotice, readStoreLinkRel } from "../../utils/shopNobiPage";
 import { ShoppingRequestStarter } from "./ShopNobiShoppingRequest.jsx";
 import ShopNobiGrinderFit from './ShopNobiGrinderFit.jsx';
+import { PuzzleRentOrBuyCategory, PuzzleRentOrBuyEntry, PuzzleRentOrBuyTags } from "../../utils/shopNobiPuzzleRentOrBuy.js";
 import { DormFridgeCategory, DormFridgeEntry, DormFridgeTags } from "../../utils/shopNobiDormFridgePolicy.js";
 import { ConditionCompareEntry } from "../../utils/shopNobiConditionCompare.js";
 import { LandscapeEnergyEntrySlug, LandscapeEnergyPath } from "../../utils/shopNobiLandscapeEnergy.js";
@@ -50,10 +51,14 @@ export default function ShopNobiSearchPageContent({ page }) {
 
   function recordSearchSubmit(event) {
     recordLandingSearchSubmit(page.slug);
+    if (!new FormData(event.currentTarget).get("q")?.trim()) return;
     if (page.slug === DormFridgeCategory
-        && Object.entries(DormFridgeTags).every(([name, value]) => incomingTrafficTags[name] === value)
-        && new FormData(event.currentTarget).get("q")?.trim()) {
+        && Object.entries(DormFridgeTags).every(([name, value]) => incomingTrafficTags[name] === value)) {
       sendShopNobiEvent("Shop Nobi Dorm Fridge Search Submitted", {});
+    }
+    if (page.slug === PuzzleRentOrBuyCategory
+        && Object.entries(PuzzleRentOrBuyTags).every(([name, value]) => incomingTrafficTags[name] === value)) {
+      sendShopNobiEvent("Shop Nobi Puzzle Rent or Buy Search Submitted", {});
     }
   }
 
@@ -69,6 +74,9 @@ export default function ShopNobiSearchPageContent({ page }) {
         <a className="underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" href={HeadphoneFeedPath}>Follow JBL prices in your RSS reader</a>
         <span aria-hidden="true"> · </span>
         <a className="underline underline-offset-2" href={ConditionCompareEntry}>Compare new and refurbished Bose QuietComfort</a>
+      </p>}
+      {page.slug === PuzzleRentOrBuyCategory && <p className="mt-4 text-sm">
+        <a className="underline underline-offset-2" href={PuzzleRentOrBuyEntry}>Compare borrowing and buying wooden puzzles</a>
       </p>}
       {page.slug === DormFridgeCategory && <p className="mt-4 text-sm">
         <a className="underline underline-offset-2" href={DormFridgeEntry}>Check mini-fridge capacity limits for SMU and Tufts</a>

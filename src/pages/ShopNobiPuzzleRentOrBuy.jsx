@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import PageLayout from '../components/PageLayout.jsx';
 import { useSEO } from '../hooks/useSEO.js';
-import { sendShopNobiEvent } from '../utils/shopNobiOutboundClick.js';
+import { readTrafficTags, sendShopNobiEvent } from '../utils/shopNobiOutboundClick.js';
 import {
-  PuzzlePurchaseOffer, PuzzleRentalCatalog, PuzzleRentalPricing, PuzzleRentOrBuyReturn,
-  PuzzleRentOrBuySeo, PuzzleRentOrBuyTags, comparePuzzleCosts,
+  ArtifactPuzzleCommentReturn, PuzzlePurchaseOffer, PuzzleRentalCatalog, PuzzleRentalPricing, PuzzleRentOrBuyReturn,
+  PuzzleRentOrBuySeo, PuzzleRentOrBuyTags, comparePuzzleCosts, isArtifactPuzzleCommentTraffic,
 } from '../utils/shopNobiPuzzleRentOrBuy.js';
 
 const fields = [
@@ -16,8 +16,13 @@ const fields = [
 ];
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 
+function cameFromArtifactComment() {
+  return isArtifactPuzzleCommentTraffic(readTrafficTags(window.location.href));
+}
+
 function record(action) {
-  sendShopNobiEvent('Shop Nobi Puzzle Rent or Buy ' + action, {});
+  const prefix = cameFromArtifactComment() ? 'Shop Nobi Artifact Puzzle Comment ' : 'Shop Nobi Puzzle Rent or Buy ';
+  sendShopNobiEvent(prefix + action, {});
 }
 
 export default function ShopNobiPuzzleRentOrBuy() {
@@ -25,10 +30,12 @@ export default function ShopNobiPuzzleRentOrBuy() {
   const viewed = useRef(false);
   const inputRefs = useRef({});
   const [result, setResult] = useState(undefined);
+  const [returnPath, setReturnPath] = useState(PuzzleRentOrBuyReturn);
 
   useEffect(() => {
     if (viewed.current) return;
     viewed.current = true;
+    if (cameFromArtifactComment()) setReturnPath(ArtifactPuzzleCommentReturn);
     const url = new URL(window.location.href);
     const referrer = document.referrer;
     if (referrer && !/^https?:\/\/(?:[^/]+\.)?nobi\.ai(?:\/|$)/i.test(referrer)) {
@@ -81,7 +88,7 @@ export default function ShopNobiPuzzleRentOrBuy() {
           <li><a className="underline" href={PuzzleRentalCatalog}
             onClick={() => record('Rental Catalog Selected')}
             onAuxClick={event => { if (event.button === 1) record('Rental Catalog Selected'); }}>Find this title in the Hoefnagel library</a></li>
-          <li><a className="underline" href={PuzzleRentOrBuyReturn}>Browse other puzzles on Shop Nobi</a></li>
+          <li><a className="underline" href={returnPath}>Browse other puzzles on Shop Nobi</a></li>
         </ul>
       </section>
     </section>

@@ -8,7 +8,7 @@ import { CommissionNotice, readStoreLinkRel } from "../../utils/shopNobiPage";
 import { ShoppingRequestStarter } from "./ShopNobiShoppingRequest.jsx";
 import ShopNobiGrinderFit from './ShopNobiGrinderFit.jsx';
 import { SamsungStorefrontCategory, SamsungStorefrontEntry, SamsungStorefrontTags } from "../../utils/shopNobiSamsungStorefront.js";
-import { PuzzleRentOrBuyCategory, PuzzleRentOrBuyEntry, PuzzleRentOrBuyTags } from "../../utils/shopNobiPuzzleRentOrBuy.js";
+import { PuzzleRentOrBuyCategory, PuzzleRentOrBuyEntry, PuzzleRentOrBuyTags, isArtifactPuzzleCommentTraffic } from "../../utils/shopNobiPuzzleRentOrBuy.js";
 import { DormFridgeCategory, DormFridgeEntry, DormFridgeTags } from "../../utils/shopNobiDormFridgePolicy.js";
 import { ConditionCompareEntry } from "../../utils/shopNobiConditionCompare.js";
 import { LandscapeEnergyEntrySlug, LandscapeEnergyPath } from "../../utils/shopNobiLandscapeEnergy.js";
@@ -61,9 +61,12 @@ export default function ShopNobiSearchPageContent({ page }) {
         && Object.entries(SamsungStorefrontTags).every(([name, value]) => incomingTrafficTags[name] === value)) {
       sendShopNobiEvent("Shop Nobi Samsung Storefront Search Submitted", {});
     }
-    if (page.slug === PuzzleRentOrBuyCategory
-        && Object.entries(PuzzleRentOrBuyTags).every(([name, value]) => incomingTrafficTags[name] === value)) {
-      sendShopNobiEvent("Shop Nobi Puzzle Rent or Buy Search Submitted", {});
+    if (page.slug === PuzzleRentOrBuyCategory) {
+      if (isArtifactPuzzleCommentTraffic(incomingTrafficTags)) {
+        sendShopNobiEvent("Shop Nobi Artifact Puzzle Comment Search Submitted", {});
+      } else if (Object.entries(PuzzleRentOrBuyTags).every(([name, value]) => incomingTrafficTags[name] === value)) {
+        sendShopNobiEvent("Shop Nobi Puzzle Rent or Buy Search Submitted", {});
+      }
     }
   }
 

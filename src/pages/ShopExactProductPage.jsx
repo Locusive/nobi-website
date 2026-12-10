@@ -5,7 +5,7 @@ import ShopNobiFooter from '../components/shopNobi/ShopNobiFooter';
 import ShopNobiHomeScreenShortcut, { homeScreenPilotVariant, recordHomeScreenStoreClick } from '../components/shopNobi/ShopNobiHomeScreenShortcut';
 import { useAdoptedAssistantContainer } from '../hooks/useAdoptedAssistantContainer';
 import { useSEO } from '../hooks/useSEO';
-import { canonicalVariantId, exactProductApiUrl, exactProductPath, readExactProductCard, recordFriendicaBikepackingRetailerClick } from '../utils/shopNobiExactProduct';
+import { canonicalVariantId, exactProductApiUrl, exactProductPath, readExactProductCard, recordExactPlacementRetailerClick } from '../utils/shopNobiExactProduct';
 import { readStoreLinkRel, ShopNobiImage } from '../utils/shopNobiPage';
 import { isBarcodePilotArrival, recordBarcodePilot } from '../utils/shopNobiBarcodePilot';
 import { isPeerChoiceListing, isPeerChoiceVariant, PeerChoiceSeo, recordPeerChoice } from '../utils/shopNobiPeerChoice';
@@ -89,7 +89,7 @@ export default function ShopExactProductPage() {
 
   const trackStoreClick = event => {
     if (event.button !== 0 && event.button !== 1) return;
-    if (loadedCard) recordFriendicaBikepackingRetailerClick(exactVariant);
+    if (loadedCard) recordExactPlacementRetailerClick(exactVariant);
     if (loadedCard && isCalendarReturn) recordPriceRecheckRetailerClick();
     if (isQrArrival) recordQrPilot('retailer-click');
     if (isHomeScreenPilotItem) recordHomeScreenStoreClick(search);

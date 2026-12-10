@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { canonicalVariantId, exactProductApiUrl, exactProductPath, readExactProductCard, recordFriendicaBikepackingRetailerClick } from '../src/utils/shopNobiExactProduct.js';
+import { canonicalVariantId, exactProductApiUrl, exactProductPath, readExactProductCard, recordExactPlacementRetailerClick } from '../src/utils/shopNobiExactProduct.js';
 
 const id = '95bf918d-a549-4cdd-ab7d-5e0ab118521d';
 const card = { variantId: id, product: { name: "Printworks Recipe Book Today's Special", store: 'Saint Bernard', price: 50,
@@ -47,15 +47,41 @@ test('records tagged exact product retailer clicks separately from search result
       },
     },
   };
-  recordFriendicaBikepackingRetailerClick(campaignVariant, browser);
+  recordExactPlacementRetailerClick(campaignVariant, browser);
   assert.equal(calls.length, 1);
   assert.equal(calls[0].event.name, 'Shop Nobi Friendica Bikepacking Retailer Click');
   assert.deepEqual(calls[0].event.details, {
     variantId: campaignVariant, pageUrl: location.href, referrer: 'https://friendica.world/',
     utm_source: 'friendica', utm_medium: 'native_topic', utm_campaign: 'bikepacking_bar_bag_fit_20261210',
   });
-  recordFriendicaBikepackingRetailerClick(id, browser);
-  recordFriendicaBikepackingRetailerClick(campaignVariant, { ...browser, location: new URL(location.pathname, location.origin) });
-  recordFriendicaBikepackingRetailerClick(campaignVariant, { ...browser, navigator: { ...browser.navigator, webdriver: true } });
+  recordExactPlacementRetailerClick(id, browser);
+  recordExactPlacementRetailerClick(campaignVariant, { ...browser, location: new URL(location.pathname, location.origin) });
+  recordExactPlacementRetailerClick(campaignVariant, { ...browser, navigator: { ...browser.navigator, webdriver: true } });
   assert.equal(calls.length, 1);
+});
+
+test('records a Threads venue retailer click only for the exact item and campaign', () => {
+  const variantId = '9da53083-b072-4387-929e-3872f18be538';
+  const location = new URL(`https://nobi.ai/shop/item/${variantId}`);
+  location.search = 'utm_source=threads&utm_medium=place_feed&utm_campaign=metlife_clear_bag_20261210';
+  const calls = [];
+  const browser = {
+    location,
+    document: { referrer: 'https://www.threads.com/' },
+    localStorage: { getItem() { return null; } },
+    navigator: { userAgent: 'Mozilla/5.0 Firefox/146.0', sendBeacon(_, body) {
+      calls.push(JSON.parse(body));
+      return true;
+    } },
+  };
+  recordExactPlacementRetailerClick(id, browser);
+  const otherCampaign = new URL(location);
+  otherCampaign.searchParams.set('utm_campaign', 'another_campaign');
+  recordExactPlacementRetailerClick(variantId, { ...browser, location: otherCampaign });
+  assert.equal(calls.length, 0);
+  recordExactPlacementRetailerClick(variantId, browser);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].name, 'Shop Nobi Threads MetLife Retailer Click');
+  assert.equal(calls[0].details.variantId, variantId);
+  assert.equal(calls[0].details.utm_medium, 'place_feed');
 });

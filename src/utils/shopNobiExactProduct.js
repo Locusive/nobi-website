@@ -40,12 +40,24 @@ export function readExactProductCard(payload, variantId) {
   return { ...product, paidLink: Boolean(product.paidLink) };
 }
 
-/** Measure the bikepacking placement independently from ordinary search clicks. */
-export function recordFriendicaBikepackingRetailerClick(variantId, browser = globalThis) {
-  if (variantId !== '766fed37-a1e0-41c8-8b01-eb20c18630e0') return;
+const exactPlacements = new Map([
+  ['766fed37-a1e0-41c8-8b01-eb20c18630e0', {
+    source: 'friendica', medium: 'native_topic', campaign: 'bikepacking_bar_bag_fit_20261210',
+    event: 'Shop Nobi Friendica Bikepacking Retailer Click',
+  }],
+  ['9da53083-b072-4387-929e-3872f18be538', {
+    source: 'threads', medium: 'place_feed', campaign: 'metlife_clear_bag_20261210',
+    event: 'Shop Nobi Threads MetLife Retailer Click',
+  }],
+]);
+
+/** Measure a matched placement's direct card click independently of search clicks. */
+export function recordExactPlacementRetailerClick(variantId, browser = globalThis) {
+  const placement = exactPlacements.get(variantId);
+  if (!placement) return;
   const tags = new URLSearchParams(browser.location.search);
-  if (tags.get('utm_source') !== 'friendica' || tags.get('utm_medium') !== 'native_topic'
-      || tags.get('utm_campaign') !== 'bikepacking_bar_bag_fit_20261210') return;
+  if (tags.get('utm_source') !== placement.source || tags.get('utm_medium') !== placement.medium
+      || tags.get('utm_campaign') !== placement.campaign) return;
   // The campaign-specific name can be read without scanning the raw details JSON.
-  sendShopNobiEvent('Shop Nobi Friendica Bikepacking Retailer Click', { variantId }, browser);
+  sendShopNobiEvent(placement.event, { variantId }, browser);
 }

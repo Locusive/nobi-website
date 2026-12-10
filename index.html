@@ -15,6 +15,16 @@
          A prebuilt search page (/shop/s/<slug>) passes its query to the bundle,
          read from the content scripts/prerender-shop.js puts in the head. -->
     <script>
+      // Remove shortcut hints before the assistant and analytics load. Only the editable words stay in memory.
+      if (window.location.pathname.replace(/\/$/, '') === '/tools/search-from-link' &&
+          window.location.hash.startsWith('#shop-nobi-product=')) {
+        const slug = window.location.hash.slice('#shop-nobi-product='.length);
+        if (slug.length <= 80 && /^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(slug)) {
+          window.shopNobiShortcutWords = slug.replace(/-/g, ' ');
+        }
+        window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+      }
+
       // Reserve a conversation ID for the live assistant when the shopper searches. Prebuilt product cards
       // (src/utils/shopNobiProductClick.js) use a separate visit reference and do not require a saved conversation.
       window.shopNobiPageConversationId = isShopNobiPage(window.location.pathname) ? createPageConversationId() : null;

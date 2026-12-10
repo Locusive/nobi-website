@@ -22,7 +22,7 @@ const LayoutVersions = new Map([
   [CoffeeUnitPricesSlug, 'coffee-unit-price-v1'],
   [GiftSplitSlug, 'gift-split-v1'],
   [MessengerBagFitSlug, 'messenger-bag-fit-v1'],
-  [HeadphoneFeedCategory, 'headphone-rss-v1'],
+  [HeadphoneFeedCategory, 'headphone-rss-condition-compare-v2'],
   [LandscapeEnergyEntrySlug, "landscape-energy-v1"],
   [GrinderFitCategory, 'grinder-fit-v1'],
 ]);

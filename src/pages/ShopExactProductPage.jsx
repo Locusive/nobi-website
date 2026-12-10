@@ -12,6 +12,7 @@ import { isPeerChoiceListing, isPeerChoiceVariant, PeerChoiceSeo, recordPeerChoi
 import { isDreoFilterArrival, recordDreoFilterAction } from '../utils/shopNobiDreoFilterMatch';
 import { sendShopNobiEvent } from '../utils/shopNobiOutboundClick';
 import { isRetailerCartArrival, recordRetailerCartEvent } from '../utils/shopNobiRetailerCart.js';
+import { grinderFitArrivalSource } from '../utils/shopNobiGrinderFit.js';
 import { isHeadphoneFeedArrival } from '../utils/shopNobiHeadphoneFeed.js';
 import { ShoppingRequestRecommendation } from '../components/shopNobi/ShopNobiShoppingRequest.jsx';
 import { readShoppingRequest, recordShoppingRequest, withinShoppingRequestBudget } from '../utils/shopNobiShoppingRequest.js';
@@ -101,6 +102,10 @@ export default function ShopExactProductPage() {
     if (event.button !== 0 && event.button !== 1) return;
     if (loadedCard) recordExactPlacementRetailerClick(exactVariant);
     if (loadedCard && isFeedArrival) sendShopNobiEvent('Shop Nobi Headphone Feed Store Clicked');
+    const grinderSource = grinderFitArrivalSource(exactVariant, tags);
+    if (loadedCard && grinderSource) sendShopNobiEvent('Shop Nobi Grinder Fit Retailer Click', {
+      variantId: exactVariant, fitSource: grinderSource,
+    });
     if (loadedCard?.store === 'Seattle Coffee Gear' && isRetailerCartArrival(tags)) {
       recordRetailerCartEvent('Shop Nobi Retailer Cart Store Clicked');
     }

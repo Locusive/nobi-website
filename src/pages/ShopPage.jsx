@@ -1,5 +1,6 @@
 // src/pages/ShopPage.jsx
 import { RememberedProductEntry } from "../components/shopNobi/ShopNobiRememberProduct.jsx";
+import { PackingListPath } from "../utils/shopNobiPackingList.js";
 import { HolidayReturnsPath } from "../utils/shopNobiHolidayReturns.js";
 import { LocalPickupPath } from "../utils/shopNobiLocalPickup.js";
 import { RetailerCartEntry } from "../utils/shopNobiRetailerCart.js";
@@ -99,6 +100,7 @@ export default function ShopPage({ prebuiltContent: builtContent = null }) {
       {isEmptyRoot && <RememberedProductEntry />}
       {isEmptyRoot && !liveResultsHaveDrawn && <p className="mx-auto max-w-6xl px-4 py-3 text-sm text-black dark:text-white">
         <a className="underline" href="/tools/search-from-link#package-barcode-check">Check a LEGO package barcode</a>
+        <a className="ml-5 inline-block underline" href={PackingListPath}>Shop from a travel packing list</a>
         <a className="ml-5 inline-block underline" href={HolidayReturnsPath}>Compare holiday return dates</a>
         <a className="ml-5 inline-block underline" href={LocalPickupPath}>SodaStream pickup near Philadelphia</a>
         <a className="ml-5 inline-block underline" href={RetailerCartEntry}>Look up items from a shared cart</a>

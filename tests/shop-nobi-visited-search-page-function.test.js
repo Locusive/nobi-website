@@ -91,6 +91,32 @@ test("a later visit is served from the cache without asking the API", async () =
   assert.deepEqual(asked, []);
 });
 
+test("shopping request categories bypass old edge copies and reuse the new layout for tagged visits", async () => {
+  const cache = memoryCache();
+  for (const slug of ["coffee-grinders", "laptop-stands"]) {
+    const path = `/shop/s/${slug}`;
+    const key = `https://nobi.ai${path}`;
+    await cache.put(key, new Response("old category without request controls"));
+    const context = visit(path);
+    const live = api({ [`/v1/shop/page/${slug}`]: {
+      status: 200, body: { ...Page, slug },
+    } });
+    const response = await onRequest(context, live.apiFetch, () => Morning, cache);
+    await context.settle();
+    assert.match(await response.text(), /Ask a friend to find an option/);
+    assert.deepEqual(live.asked, [`/v1/shop/page/${slug}`]);
+    assert.ok(cache.copies.has(`${key}?layout=shopping-request-v1`));
+    assert.ok(cache.copies.has(`${key}?last-good-copy`));
+
+    const tagged = visit(path);
+    tagged.request = new Request(`${key}?utm_source=shopping_request`);
+    const unused = api({});
+    const cached = await onRequest(tagged, unused.apiFetch, () => Morning, cache);
+    assert.match(await cached.text(), /Ask a friend to find an option/);
+    assert.deepEqual(unused.asked, []);
+  }
+});
+
 test("a preview uses its own page and fallback cache entries", async () => {
   const cache = memoryCache();
   const production = visit();

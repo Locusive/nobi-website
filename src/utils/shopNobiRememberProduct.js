@@ -19,7 +19,7 @@ export function readRememberedProduct(browser = window) {
     if (!saved || !isRememberProductVariant(saved.variantId) || !Number.isFinite(saved.savedAt)) return null;
     const age = Date.now() - saved.savedAt;
     if (age < 0 || age >= 7 * dayMs) return null;
-    return { variantId: saved.variantId, name: products[saved.variantId], delayed: age >= dayMs };
+    return { variantId: saved.variantId, name: products[saved.variantId], delayed: age >= dayMs, expiresAt: saved.savedAt + 7 * dayMs };
   } catch {
     return null;
   }

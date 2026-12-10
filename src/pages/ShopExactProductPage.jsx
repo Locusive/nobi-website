@@ -12,7 +12,7 @@ import { isPeerChoiceListing, isPeerChoiceVariant, PeerChoiceSeo, recordPeerChoi
 import { isDreoFilterArrival, recordDreoFilterAction } from '../utils/shopNobiDreoFilterMatch';
 import { sendShopNobiEvent } from '../utils/shopNobiOutboundClick';
 import { SaveExactProduct } from '../components/shopNobi/ShopNobiRememberProduct.jsx';
-import { isRememberedProductArrival, isRememberProductVariant, recordRememberProduct } from '../utils/shopNobiRememberProduct';
+import { isRememberedProductArrival, isRememberProductVariant, readRememberedProduct, recordRememberProduct } from '../utils/shopNobiRememberProduct';
 import '../components/home/homepage.css';
 
 const qrPilotVariant = 'c89cd133-b2e2-482e-9f2e-cbf36975b919';
@@ -76,7 +76,9 @@ export default function ShopExactProductPage() {
     if (isHomeScreenPilotItem) recordHomeScreenStoreClick(search);
     if (isBarcodeArrival) recordBarcodePilot('retailer-click', { variantId: exactVariant });
     if (isPeerChoiceArrival) recordPeerChoice('retailer-click', { variantId: exactVariant });
-    if (isSavedProductArrival) recordRememberProduct('retailer-click-after-reopen', exactVariant);
+    if (isSavedProductArrival && readRememberedProduct()?.variantId === exactVariant) {
+      recordRememberProduct('retailer-click-after-reopen', exactVariant);
+    }
     if (isFilterArrival) recordDreoFilterAction('retailer-click', { variantId: exactVariant });
   };
 

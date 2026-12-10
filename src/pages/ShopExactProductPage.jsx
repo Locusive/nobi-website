@@ -5,7 +5,7 @@ import ShopNobiFooter from '../components/shopNobi/ShopNobiFooter';
 import ShopNobiHomeScreenShortcut, { homeScreenPilotVariant, recordHomeScreenStoreClick } from '../components/shopNobi/ShopNobiHomeScreenShortcut';
 import { useAdoptedAssistantContainer } from '../hooks/useAdoptedAssistantContainer';
 import { useSEO } from '../hooks/useSEO';
-import { canonicalVariantId, exactProductApiUrl, exactProductPath, readExactProductCard } from '../utils/shopNobiExactProduct';
+import { canonicalVariantId, exactProductApiUrl, exactProductPath, readExactProductCard, recordFriendicaBikepackingRetailerClick } from '../utils/shopNobiExactProduct';
 import { readStoreLinkRel, ShopNobiImage } from '../utils/shopNobiPage';
 import { isBarcodePilotArrival, recordBarcodePilot } from '../utils/shopNobiBarcodePilot';
 import { isPeerChoiceListing, isPeerChoiceVariant, PeerChoiceSeo, recordPeerChoice } from '../utils/shopNobiPeerChoice';
@@ -85,8 +85,9 @@ export default function ShopExactProductPage() {
     recordPeerChoice('listing-opened', { variantId: exactVariant });
   }, [exactVariant, isPeerChoiceArrival, key]);
 
-  const trackPilotStoreClick = event => {
+  const trackStoreClick = event => {
     if (event.button !== 0 && event.button !== 1) return;
+    if (loadedCard) recordFriendicaBikepackingRetailerClick(exactVariant);
     if (isQrArrival) recordQrPilot('retailer-click');
     if (isHomeScreenPilotItem) recordHomeScreenStoreClick(search);
     if (isBarcodeArrival) recordBarcodePilot('retailer-click', { variantId: exactVariant });
@@ -130,7 +131,7 @@ export default function ShopExactProductPage() {
             <p className="mt-3">At {state.card.store}</p>
             <p className="mt-2 text-xl">{new Intl.NumberFormat('en-US', { style: 'currency', currency: state.card.currency || 'USD' }).format(state.card.price)}</p>
             <p className="mt-2 text-sm">Catalog price and availability can change. Confirm the selected item at the store.</p>
-            <a className="mt-5 inline-block rounded-lg bg-black px-5 py-3 font-semibold text-white dark:bg-white dark:text-black" href={state.card.url} rel={readStoreLinkRel(state.card.paidLink)} target="_blank" onClick={trackPilotStoreClick} onAuxClick={trackPilotStoreClick}>View at {state.card.store}</a>
+            <a className="mt-5 inline-block rounded-lg bg-black px-5 py-3 font-semibold text-white dark:bg-white dark:text-black" href={state.card.url} rel={readStoreLinkRel(state.card.paidLink)} target="_blank" onClick={trackStoreClick} onAuxClick={trackStoreClick}>View at {state.card.store}</a>
             {state.card.paidLink && <p className="mt-2 text-sm">We may earn a commission from this link.</p>}
             {requestSuggestion && loadedCard && <ShoppingRequestRecommendation key={key}
               request={requestSuggestion} variantId={exactVariant} eligible={suggestionFits} />}

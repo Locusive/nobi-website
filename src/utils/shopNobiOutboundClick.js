@@ -41,12 +41,13 @@ export function handleShopNobiOutboundClick(event, { link, slug, eventName, deta
  * @param {string} eventName The event's name, such as "Click On Search Result".
  * @param {object} details The event's own details.
  * @param {object} browser The window.
+ * @param {{includeReferrer?: boolean}} options Whether to include the referring URL.
  */
-export function sendShopNobiEvent(eventName, details, browser = globalThis) {
+export function sendShopNobiEvent(eventName, details, browser = globalThis, { includeReferrer = true } = {}) {
   if (!shouldCountVisit(browser)) {
     return;
   }
-  sendEvent(buildEvent(eventName, details, browser), browser);
+  sendEvent(buildEvent(eventName, details, browser, includeReferrer), browser);
 }
 
 /**
@@ -74,13 +75,13 @@ function shouldCountVisit(browser) {
 }
 
 /** Adds the page, acquisition and shopper fields to an event's own details. */
-function buildEvent(eventName, authoredDetails, browser) {
+function buildEvent(eventName, authoredDetails, browser, includeReferrer) {
   const details = {
     ...authoredDetails,
     pageUrl: browser.location.href,
     ...readTrafficTags(browser.location.href),
   };
-  if (browser.document.referrer) {
+  if (includeReferrer && browser.document.referrer) {
     details.referrer = browser.document.referrer;
   }
   const shopperId = readShopperId(browser);

@@ -11,6 +11,8 @@ import { isBarcodePilotArrival, recordBarcodePilot } from '../utils/shopNobiBarc
 import { isPeerChoiceListing, isPeerChoiceVariant, PeerChoiceSeo, recordPeerChoice } from '../utils/shopNobiPeerChoice';
 import { isDreoFilterArrival, recordDreoFilterAction } from '../utils/shopNobiDreoFilterMatch';
 import { sendShopNobiEvent } from '../utils/shopNobiOutboundClick';
+import { SaveExactProduct } from '../components/shopNobi/ShopNobiRememberProduct.jsx';
+import { isRememberedProductArrival, isRememberProductVariant, readRememberedProduct, recordRememberProduct } from '../utils/shopNobiRememberProduct';
 import '../components/home/homepage.css';
 
 const qrPilotVariant = 'c89cd133-b2e2-482e-9f2e-cbf36975b919';
@@ -39,6 +41,7 @@ export default function ShopExactProductPage() {
   const tags = new URLSearchParams(search);
   const isBarcodeArrival = isBarcodePilotArrival(exactVariant, tags);
   const isPeerChoiceArrival = isPeerChoiceListing(exactVariant, tags);
+  const isSavedProductArrival = isRememberedProductArrival(exactVariant, tags);
   const isFilterArrival = isDreoFilterArrival(exactVariant, tags);
   const isQrArrival = isQrPilotItem && tags.get('utm_source') === 'product_qr'
     && tags.get('utm_medium') === 'offline_referral' && tags.get('utm_campaign') === qrPilotCampaign;
@@ -73,6 +76,9 @@ export default function ShopExactProductPage() {
     if (isHomeScreenPilotItem) recordHomeScreenStoreClick(search);
     if (isBarcodeArrival) recordBarcodePilot('retailer-click', { variantId: exactVariant });
     if (isPeerChoiceArrival) recordPeerChoice('retailer-click', { variantId: exactVariant });
+    if (isSavedProductArrival && readRememberedProduct()?.variantId === exactVariant) {
+      recordRememberProduct('retailer-click-after-reopen', exactVariant);
+    }
     if (isFilterArrival) recordDreoFilterAction('retailer-click', { variantId: exactVariant });
   };
 
@@ -110,6 +116,7 @@ export default function ShopExactProductPage() {
             <p className="mt-2 text-sm">Catalog price and availability can change. Confirm the selected item at the store.</p>
             <a className="mt-5 inline-block rounded-lg bg-black px-5 py-3 font-semibold text-white dark:bg-white dark:text-black" href={state.card.url} rel={readStoreLinkRel(state.card.paidLink)} target="_blank" onClick={trackPilotStoreClick} onAuxClick={trackPilotStoreClick}>View at {state.card.store}</a>
             {state.card.paidLink && <p className="mt-2 text-sm">We may earn a commission from this link.</p>}
+            {isRememberProductVariant(exactVariant) && <SaveExactProduct variantId={exactVariant} />}
             {isPeerChoiceVariant(exactVariant) && !isPeerChoiceArrival && <p className="mt-5">
               <a className="underline" href={PeerChoiceSeo.path}>Ask a friend to choose between two JBL headphones</a>
             </p>}

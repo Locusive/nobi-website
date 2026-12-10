@@ -11,6 +11,8 @@ import { isBarcodePilotArrival, recordBarcodePilot } from '../utils/shopNobiBarc
 import { isPeerChoiceListing, isPeerChoiceVariant, PeerChoiceSeo, recordPeerChoice } from '../utils/shopNobiPeerChoice';
 import { isDreoFilterArrival, recordDreoFilterAction } from '../utils/shopNobiDreoFilterMatch';
 import { sendShopNobiEvent } from '../utils/shopNobiOutboundClick';
+import { ShoppingRequestRecommendation } from '../components/shopNobi/ShopNobiShoppingRequest.jsx';
+import { readShoppingRequest, recordShoppingRequest, withinShoppingRequestBudget } from '../utils/shopNobiShoppingRequest.js';
 import { SaveExactProduct } from '../components/shopNobi/ShopNobiRememberProduct.jsx';
 import { isRememberedProductArrival, isRememberProductVariant, readRememberedProduct, recordRememberProduct } from '../utils/shopNobiRememberProduct';
 import '../components/home/homepage.css';
@@ -32,6 +34,7 @@ export default function ShopExactProductPage() {
   const lastBarcodeArrival = useRef(null);
   const lastPeerChoiceArrival = useRef(null);
   const lastDreoFilterArrival = useRef(null);
+  const lastShoppingRequestArrival = useRef(null);
   useAdoptedAssistantContainer(searchSlot);
   const [state, setState] = useState({ loading: true, card: null });
   const path = exactProductPath(variantId);
@@ -39,6 +42,18 @@ export default function ShopExactProductPage() {
   const isQrPilotItem = exactVariant === qrPilotVariant;
   const isHomeScreenPilotItem = exactVariant === homeScreenPilotVariant;
   const tags = new URLSearchParams(search);
+  const requestSuggestion = readShoppingRequest(search, 'suggestion');
+  const requestReply = readShoppingRequest(search, 'recommendation');
+  const loadedCard = state.variantId === exactVariant ? state.card : null;
+  const suggestionFits = requestSuggestion && loadedCard
+    && withinShoppingRequestBudget(loadedCard, requestSuggestion.budget);
+
+  useEffect(() => {
+    if (!loadedCard || lastShoppingRequestArrival.current === key || (!suggestionFits && !requestReply)) return;
+    lastShoppingRequestArrival.current = key;
+    recordShoppingRequest(requestReply ? 'recommendation-opened' : 'suggestion-opened',
+      requestReply ?? requestSuggestion, exactVariant);
+  }, [exactVariant, key, loadedCard, requestReply, requestSuggestion, suggestionFits]);
   const isBarcodeArrival = isBarcodePilotArrival(exactVariant, tags);
   const isPeerChoiceArrival = isPeerChoiceListing(exactVariant, tags);
   const isSavedProductArrival = isRememberedProductArrival(exactVariant, tags);
@@ -80,6 +95,7 @@ export default function ShopExactProductPage() {
       recordRememberProduct('retailer-click-after-reopen', exactVariant);
     }
     if (isFilterArrival) recordDreoFilterAction('retailer-click', { variantId: exactVariant });
+    if (requestReply && loadedCard) recordShoppingRequest('retailer-click', requestReply, exactVariant);
   };
 
   useEffect(() => {
@@ -89,7 +105,7 @@ export default function ShopExactProductPage() {
     setState({ loading: true, card: null });
     fetch(apiUrl, { signal: abort.signal, cache: 'no-store' })
       .then(response => response.ok ? response.json() : null)
-      .then(payload => { if (!abort.signal.aborted) setState({ loading: false, card: readExactProductCard(payload, variantId) }); })
+      .then(payload => { if (!abort.signal.aborted) setState({ loading: false, card: readExactProductCard(payload, variantId), variantId: exactVariant }); })
       .catch(() => { if (!abort.signal.aborted) setState({ loading: false, card: null }); });
     return () => abort.abort();
   }, [variantId]);
@@ -116,6 +132,11 @@ export default function ShopExactProductPage() {
             <p className="mt-2 text-sm">Catalog price and availability can change. Confirm the selected item at the store.</p>
             <a className="mt-5 inline-block rounded-lg bg-black px-5 py-3 font-semibold text-white dark:bg-white dark:text-black" href={state.card.url} rel={readStoreLinkRel(state.card.paidLink)} target="_blank" onClick={trackPilotStoreClick} onAuxClick={trackPilotStoreClick}>View at {state.card.store}</a>
             {state.card.paidLink && <p className="mt-2 text-sm">We may earn a commission from this link.</p>}
+            {requestSuggestion && loadedCard && <ShoppingRequestRecommendation key={key}
+              request={requestSuggestion} variantId={exactVariant} eligible={suggestionFits} />}
+            {requestReply && loadedCard && <p className="mt-5 text-sm">
+              A friend sent this suggestion for your {requestReply.topic} request.
+            </p>}
             {isRememberProductVariant(exactVariant) && <SaveExactProduct variantId={exactVariant} />}
             {isPeerChoiceVariant(exactVariant) && !isPeerChoiceArrival && <p className="mt-5">
               <a className="underline" href={PeerChoiceSeo.path}>Ask a friend to choose between two JBL headphones</a>

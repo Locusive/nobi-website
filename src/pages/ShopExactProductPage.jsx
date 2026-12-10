@@ -15,6 +15,7 @@ import { ShoppingRequestRecommendation } from '../components/shopNobi/ShopNobiSh
 import { readShoppingRequest, recordShoppingRequest, withinShoppingRequestBudget } from '../utils/shopNobiShoppingRequest.js';
 import { SaveExactProduct } from '../components/shopNobi/ShopNobiRememberProduct.jsx';
 import { isRememberedProductArrival, isRememberProductVariant, readRememberedProduct, recordRememberProduct } from '../utils/shopNobiRememberProduct';
+import { downloadPriceRecheck, isPriceRecheckReturn, PriceRecheckVariantId, recordPriceRecheckRetailerClick } from '../utils/shopNobiCalendarReminder.js';
 import '../components/home/homepage.css';
 
 const qrPilotVariant = 'c89cd133-b2e2-482e-9f2e-cbf36975b919';
@@ -45,6 +46,7 @@ export default function ShopExactProductPage() {
   const requestSuggestion = readShoppingRequest(search, 'suggestion');
   const requestReply = readShoppingRequest(search, 'recommendation');
   const loadedCard = state.variantId === exactVariant ? state.card : null;
+  const isCalendarReturn = isPriceRecheckReturn(exactVariant, tags);
   const suggestionFits = requestSuggestion && loadedCard
     && withinShoppingRequestBudget(loadedCard, requestSuggestion.budget);
 
@@ -88,6 +90,7 @@ export default function ShopExactProductPage() {
   const trackStoreClick = event => {
     if (event.button !== 0 && event.button !== 1) return;
     if (loadedCard) recordFriendicaBikepackingRetailerClick(exactVariant);
+    if (loadedCard && isCalendarReturn) recordPriceRecheckRetailerClick();
     if (isQrArrival) recordQrPilot('retailer-click');
     if (isHomeScreenPilotItem) recordHomeScreenStoreClick(search);
     if (isBarcodeArrival) recordBarcodePilot('retailer-click', { variantId: exactVariant });
@@ -139,6 +142,11 @@ export default function ShopExactProductPage() {
               A friend sent this suggestion for your {requestReply.topic} request.
             </p>}
             {isRememberProductVariant(exactVariant) && <SaveExactProduct variantId={exactVariant} />}
+            {loadedCard && exactVariant === PriceRecheckVariantId && !isCalendarReturn
+              && canonicalVariantId(loadedCard.id) === PriceRecheckVariantId && <div className="mt-5">
+                <button type="button" className="underline" onClick={() => downloadPriceRecheck()}>Download a calendar reminder</button>
+                <p className="mt-1 text-sm">Add it to your calendar to check the current price tomorrow at 6 p.m.</p>
+              </div>}
             {isPeerChoiceVariant(exactVariant) && !isPeerChoiceArrival && <p className="mt-5">
               <a className="underline" href={PeerChoiceSeo.path}>Ask a friend to choose between two JBL headphones</a>
             </p>}

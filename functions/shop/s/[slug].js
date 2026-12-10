@@ -3,6 +3,7 @@ import { pageLinksPath } from '../../../scripts/shop-nobi-visited-page-links.js'
 import { shoppingRequestTopic } from '../../../src/utils/shopNobiShoppingRequest.js';
 import { GiftSplitSlug } from '../../../src/utils/shopNobiGiftSplit.js';
 import { CoffeeUnitPricesSlug } from '../../../src/utils/shopNobiCoffeeUnitPrices.js';
+import { MessengerBagFitSlug } from '../../../src/utils/shopNobiMessengerBagFit.js';
 
 const Origin = 'https://nobi.ai';
 const ApiOrigin = 'https://api.nobi.ai';
@@ -14,6 +15,11 @@ const RefreshHourUtc = 11;
 const StaleCopySeconds = 30 * 24 * 60 * 60;
 const PageShellPath = '/shop-nobi-page-shell.txt';
 const BrowserCacheControl = 'public, max-age=300';
+const LayoutVersions = new Map([
+  [CoffeeUnitPricesSlug, 'coffee-unit-price-v1'],
+  [GiftSplitSlug, 'gift-split-v1'],
+  [MessengerBagFitSlug, 'messenger-bag-fit-v1'],
+]);
 
 /**
  * Seconds until the next 11:00 UTC, when every cached page is built again on its next visit.
@@ -93,8 +99,7 @@ export async function onRequest(context, apiFetch = fetch, now = () => new Date(
   // Preview deployments must not read or populate the production host's cache.
   const canonicalKey = `${url.origin}/shop/s/${slug}`;
   // Existing edge copies can predate the new controls on these pages.
-  const layout = slug === CoffeeUnitPricesSlug ? 'coffee-unit-price-v1'
-    : slug === GiftSplitSlug ? 'gift-split-v1' : shoppingRequestTopic(slug) ? 'shopping-request-v1' : null;
+  const layout = LayoutVersions.get(slug) ?? (shoppingRequestTopic(slug) ? 'shopping-request-v1' : null);
   const freshKey = layout ? `${canonicalKey}?layout=${layout}` : canonicalKey;
   const staleKey = `${canonicalKey}?last-good-copy`;
   const fresh = await cache.match(freshKey);

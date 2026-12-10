@@ -117,6 +117,30 @@ test("shopping request categories bypass old edge copies and reuse the new layou
   }
 });
 
+test("the backpack handoff serves a current shell and shares one cache key across campaign URLs", async () => {
+  const cache = memoryCache();
+  const path = "/shop/s/laptop-backpacks";
+  const url = `https://nobi.ai${path}`;
+  await cache.put(url, new Response("old backpack shell"));
+  await cache.put("https://nobi.ai/shop/s/boots", new Response("other category shell"));
+  const context = visit(path);
+  const live = api({ "/v1/shop/page/laptop-backpacks": {
+    status: 200, body: { ...Page, slug: "laptop-backpacks", title: "Laptop Backpacks" },
+  } });
+  const response = await onRequest(context, live.apiFetch, () => Morning, cache);
+  await context.settle();
+  assert.match(await response.text(), /Laptop Backpacks/);
+  assert.deepEqual(live.asked, ["/v1/shop/page/laptop-backpacks"]);
+  assert.ok(cache.copies.has(`${url}?layout=messenger-bag-fit-v1`));
+
+  const tagged = visit(path);
+  tagged.request = new Request(`${url}?utm_source=facebook&utm_medium=messenger_handoff&utm_campaign=bag_fit_messenger_20261210`);
+  const unused = api({});
+  assert.match(await (await onRequest(tagged, unused.apiFetch, () => Morning, cache)).text(), /Laptop Backpacks/);
+  assert.equal(await (await onRequest(visit(), unused.apiFetch, () => Morning, cache)).text(), "other category shell");
+  assert.deepEqual(unused.asked, []);
+});
+
 test("a preview uses its own page and fallback cache entries", async () => {
   const cache = memoryCache();
   const production = visit();

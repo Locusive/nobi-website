@@ -28,6 +28,15 @@ export const PuzzleRentOrBuyEntry = PuzzleRentOrBuyPath + '?' + new URLSearchPar
   ...PuzzleRentOrBuyTags, utm_source: 'shop_nobi', utm_medium: 'puzzle_category',
 });
 export const PuzzleRentOrBuyReturn = '/shop/s/' + PuzzleRentOrBuyCategory + '?' + new URLSearchParams(PuzzleRentOrBuyTags);
+export const ArtifactPuzzleCommentTags = {
+  utm_source: 'artifact_puzzles',
+  utm_medium: 'blog_comment',
+  utm_campaign: 'artifact_rental_shipping_update_20261210',
+};
+export function isArtifactPuzzleCommentTraffic(tags) {
+  return Object.entries(ArtifactPuzzleCommentTags).every(([name, value]) => tags[name] === value);
+}
+export const ArtifactPuzzleCommentReturn = '/shop/s/' + PuzzleRentOrBuyCategory + '?' + new URLSearchParams(ArtifactPuzzleCommentTags);
 export const PuzzleRentalCatalog = 'https://www.woodenjigsawpuzzles.com/browse2';
 export const PuzzleRentalPricing = 'https://www.woodenjigsawpuzzles.com/';
 export const PuzzlePurchaseOffer = 'https://www.artifactpuzzles.com/products/ecru-puzzles-morgan-girvin-gingerbread-castle-market-wooden-jigsaw-puzzle?variant=53987696902451';

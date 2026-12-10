@@ -5,14 +5,16 @@
 // semantic matching, and Envive from envive.ai/product. Where a source doesn't say, the cell is "unknown"; never infer a
 // "no" from silence. Re-check prices when the posts are updated.
 //
-// A cell's `v` is yes, partial, no or unknown; `note` is the short text shown in the table.
+// A cell's `v` is yes, partial, no, unknown or info (plain text, no mark); `note` is the short text shown in the table.
+// Each tool's `stronger` rows are where the posts say it's the better fit: they're shown under "Where {tool} is
+// stronger", with Nobi's honest answer beside each.
 
 export const COMPARISON_ROWS = [
   { key: "semantic", label: "Understands plain-language searches" },
   { key: "answers", label: "Answers shopper questions" },
   { key: "assistant", label: "Shopping assistant chat" },
   { key: "merch", label: "Merchandising controls" },
-  { key: "pricing", label: "Published pricing" },
+  { key: "pricing", label: "Pricing" },
   { key: "trial", label: "Free trial" },
   { key: "setup", label: "Setup" },
 ];
@@ -22,12 +24,26 @@ export const NOBI_CELLS = {
   answers: { v: "yes", note: "From your products, pages and policies, with a citation on every answer" },
   assistant: { v: "yes", note: "On search, product pages and the cart" },
   merch: { v: "yes", note: "Hide, boost, bury and slot products" },
-  pricing: { v: "yes", note: "From $29 a month for 500 messages, with no revenue share" },
+  pricing: { v: "info", note: "From $29 a month for 500 messages, with no revenue share" },
   trial: { v: "yes", note: "30 days with 100,000 messages" },
   setup: { v: "yes", note: "A snippet in your theme; Shopify catalogs sync on their own" },
 };
 
 const UNKNOWN = { v: "unknown", note: "Not stated publicly" };
+
+// Nobi's side of the rows where another tool is stronger, in the words the posts use for Nobi's gaps.
+const NOBI_ON = {
+  recs: { v: "yes", note: "On product pages and in the cart (Enterprise)" },
+  personalization: { v: "partial", note: "Placeholder text and starter messages only; no behavioral reranking yet" },
+  categoryPages: { v: "no", note: "Curates the search results page only" },
+  api: { v: "no", note: "Not an API-first platform" },
+  integrations: { v: "partial", note: "A smaller integration marketplace" },
+  channels: { v: "no", note: "Your website only" },
+  liveAgent: { v: "no", note: "No live-agent drop-in" },
+  orderTasks: { v: "no", note: "Doesn't act on orders in chat" },
+  customModel: { v: "no", note: "Existing models, grounded in your content" },
+  enrichment: { v: "no", note: "No catalog feeds or SEO content" },
+};
 
 export const SWITCH_TOOLS = [
   {
@@ -39,123 +55,181 @@ export const SWITCH_TOOLS = [
       answers: { v: "unknown", note: "Not covered in Shopify's search docs" },
       assistant: { v: "unknown", note: "Not covered in Shopify's search docs" },
       merch: { v: "partial", note: "Boost up to 10 products per search term" },
-      pricing: { v: "yes", note: "Free with your Shopify plan" },
+      pricing: { v: "info", note: "Free with your Shopify plan" },
       trial: { v: "yes", note: "Included free" },
       setup: { v: "yes", note: "Built in" },
     },
-    betterFit: "It's free and built in, and the Search & Discovery app adds related and complementary products.",
+    stronger: [
+      { label: "Product recommendations", them: { v: "yes", note: "Related and complementary products, free" }, nobi: NOBI_ON.recs },
+    ],
+    move: { title: "Add Nobi to your Shopify store in minutes", text: "Shopify search stays on while you test. Your catalog syncs on its own." },
+    faqs: [
+      { q: "Why pay for Nobi when Shopify search is free?", a: "Shopify search returns results. Nobi also answers shoppers' questions from your products and policies, with a citation on every answer, and adds a shopping assistant. In an A/B test against Shopify search, Kilte saw 21.7% more conversions with Nobi." },
+    ],
     proof: { value: "+21.7%", text: "conversions for Kilte in an A/B test against Shopify search", to: "/customers/kilte" },
   },
   {
     id: "algolia",
     name: "Algolia",
     logo: { src: "/media/logos/switch/algolia.svg", height: 28 },
+    move: { title: "Algolia takes weeks to months. Nobi takes a snippet.", text: "Algolia is an engineering build. Nobi comes with its own search UI, so there's nothing to build." },
+    faqs: [
+      { q: "Do I need engineers to switch from Algolia?", a: "No. Nobi installs with a snippet and brings its own search UI, so there's no frontend to build and no ranking to tune. If you want full API control over ranking and a custom frontend, Algolia is the better fit." },
+    ],
     blog: "nobi-vs-algolia",
     cells: {
       semantic: { v: "partial", note: "Keyword by default; NeuralSearch on the Elevate plan only" },
       answers: { v: "no", note: "No native answer layer" },
       assistant: { v: "no", note: "Search infrastructure; chat is a separate build" },
       merch: { v: "yes", note: "Pins, boost and bury rules in Merchandising Studio" },
-      pricing: { v: "yes", note: "$0.50 per 1K searches plus $0.40 per 1K records" },
+      pricing: { v: "info", note: "$0.50 per 1K searches plus $0.40 per 1K records" },
       trial: { v: "yes", note: "Free Build plan, for development" },
       setup: { v: "no", note: "An engineering build, weeks to months" },
     },
-    betterFit: "You want full API control over ranking and a custom frontend, or its larger integration marketplace.",
+    stronger: [
+      { label: "API for a custom search UI", them: { v: "yes", note: "Full API control over ranking and frontend" }, nobi: NOBI_ON.api },
+      { label: "Integrations", them: { v: "yes", note: "A larger integration marketplace" }, nobi: NOBI_ON.integrations },
+      { label: "Per-shopper personalization", them: { v: "yes", note: "Advanced Personalization on Grow Plus and Elevate" }, nobi: NOBI_ON.personalization },
+    ],
   },
   {
     id: "klevu",
     name: "Klevu",
     logo: { src: "/media/logos/switch/klevu.png", height: 34 },
+    move: { title: "Klevu takes days to go live. Nobi takes a snippet.", text: "Add Nobi beside Klevu and compare them on the same traffic." },
+    faqs: [
+      { q: "What changed with Klevu?", a: "Klevu is now a division of Athos Commerce, alongside Searchspring. Its pricing is quote-only for most plans, and personalization is on the Expert tier." },
+    ],
     blog: "best-klevu-alternatives-for-shopify",
     cells: {
       semantic: { v: "yes", note: "AI matching for long, descriptive searches" },
       answers: { v: "no", note: "Returns a results page; Q&A needs a second tool" },
       assistant: { v: "no", note: "Needs a second tool" },
       merch: { v: "yes", note: "Pinning, boosting and zero-result redirects" },
-      pricing: { v: "no", note: "Quote-only for most plans" },
+      pricing: { v: "info", note: "Quote-only for most plans" },
       trial: UNKNOWN,
       setup: { v: "yes", note: "Shopify App Store install, live in days" },
     },
-    betterFit: "You need its personalization (Expert tier) or merchandising on category pages.",
+    stronger: [
+      { label: "Per-shopper personalization", them: { v: "yes", note: "On the Expert tier" }, nobi: NOBI_ON.personalization },
+      { label: "Category and collection pages", them: { v: "yes", note: "Smart Category Merchandising" }, nobi: NOBI_ON.categoryPages },
+    ],
   },
   {
     id: "searchspring",
     name: "Searchspring",
     logo: { src: "/media/logos/switch/searchspring.svg", height: 34 },
+    move: { title: "Searchspring takes days to go live. Nobi takes a snippet.", text: "Add Nobi beside Searchspring and compare them on the same traffic." },
+    faqs: [
+      { q: "What happens to my Searchspring rules?", a: "Keep the few that matter: Nobi lets you hide, boost, bury and slot products. Semantic search covers most of the rest, so you don't keep a rule for every wording. Category and collection page rules stay with your current tool, since Nobi curates search results only." },
+    ],
     blog: "searchspring-alternatives-ecommerce",
     cells: {
       semantic: { v: "partial", note: "Mostly rule-based matching" },
       answers: { v: "no", note: "No pre-purchase Q&A layer" },
       assistant: { v: "no", note: "Needs a separate assistant" },
       merch: { v: "yes", note: "Pins, boosts, redirects and category rules" },
-      pricing: { v: "no", note: "Quote-only" },
+      pricing: { v: "info", note: "Quote-only" },
       trial: UNKNOWN,
       setup: { v: "yes", note: "Days on a standard Shopify store" },
     },
-    betterFit: "You merchandise category and collection pages with rules you can audit one by one.",
+    stronger: [
+      { label: "Category and collection pages", them: { v: "yes", note: "Rules for category and collection pages" }, nobi: NOBI_ON.categoryPages },
+      { label: "Rule-by-rule control", them: { v: "yes", note: "Every result traces to a rule you can audit" }, nobi: { v: "partial", note: "Semantic ranking, with hide, boost, bury and slot on top" } },
+    ],
   },
   {
     id: "constructor",
     name: "Constructor",
     logo: { src: "/media/logos/switch/constructor.svg", height: 24 },
+    move: { title: "Constructor takes weeks to months. Nobi takes a snippet.", text: "No data team and no enterprise rollout. Add Nobi and test it on your traffic." },
+    faqs: [
+      { q: "How does Nobi's pricing compare with Constructor's?", a: "Constructor charges a revenue share tied to your GMV, so its cost grows with your sales. Nobi charges for messages: from $29 a month for 500, with no revenue share." },
+    ],
     blog: "constructor-alternatives-ecommerce",
     cells: {
       semantic: { v: "yes", note: "Semantic search plus in-session signals" },
       answers: { v: "no", note: "Returns results pages; answers need another integration" },
       assistant: UNKNOWN,
       merch: { v: "yes", note: "Collections, category order and product-page recommendations" },
-      pricing: { v: "no", note: "Revenue share tied to your GMV" },
+      pricing: { v: "info", note: "Revenue share tied to your GMV" },
       trial: UNKNOWN,
       setup: { v: "no", note: "Weeks to months, with a data team" },
     },
-    betterFit: "You want results reranked for each shopper across search, browse and category pages.",
+    stronger: [
+      { label: "Per-shopper personalization", them: { v: "yes", note: "Reranks results for each shopper in real time" }, nobi: NOBI_ON.personalization },
+      { label: "Category and collection pages", them: { v: "yes", note: "Search, browse, category and collection pages" }, nobi: NOBI_ON.categoryPages },
+    ],
   },
   {
     id: "boost",
     name: "Boost Commerce",
     logo: { src: "/media/logos/switch/boost.svg", height: 40 },
+    move: { title: "Move from Boost to Nobi in minutes", text: "Add the snippet, keep Boost running, and compare them on the same traffic." },
+    faqs: [
+      { q: "Will Nobi find what Boost misses?", a: "Boost matches the words in your titles, tags and metafields, so a search for \u201cbeach bag\u201d misses a listing called \u201ccanvas tote\u201d. Nobi's semantic search matches on meaning, and it answers questions like fit and care that a results page can't." },
+    ],
     blog: "boost-commerce-alternatives-ecommerce",
     cells: {
       semantic: { v: "no", note: "Keyword matching on titles, tags and metafields" },
       answers: { v: "no", note: "No answers to pre-purchase questions" },
       assistant: { v: "no", note: "No conversational layer" },
       merch: UNKNOWN,
-      pricing: { v: "partial", note: "Plans on the Shopify App Store" },
+      pricing: { v: "info", note: "Plans on the Shopify App Store" },
       trial: UNKNOWN,
       setup: { v: "yes", note: "Shopify App Store install" },
     },
-    betterFit: "Keyword search and filters are all you need, and you want recommendation widgets in the same app.",
+    stronger: [
+      { label: "Product recommendations", them: { v: "yes", note: "Recommendation widgets included" }, nobi: NOBI_ON.recs },
+    ],
   },
   {
     id: "rep",
     name: "Rep AI",
     logo: { src: "/media/logos/switch/rep.svg", height: 26 },
+    move: { title: "Add Nobi next to Rep AI in minutes", text: "Nobi adds storefront search and catalog-grounded answers. Keep Rep AI for the channels Nobi doesn't cover." },
+    faqs: [
+      { q: "Can Nobi replace Rep AI's email and social replies?", a: "No. Nobi runs on your website only. If you rely on email, Instagram, Messenger or WhatsApp, or on live agents joining the chat, keep Rep AI for those and add Nobi for search and product questions." },
+    ],
+    noSynonyms: true,
     blog: "rep-ai-alternatives-ecommerce",
     cells: {
       semantic: { v: "no", note: "No standalone site search" },
       answers: { v: "yes", note: "AI support replies" },
       assistant: { v: "yes", note: "Proactive sales chat and scripted flows" },
       merch: { v: "no", note: "Not a search or merchandising tool" },
-      pricing: { v: "yes", note: "From $19 a month, priced by sessions" },
+      pricing: { v: "info", note: "From $19 a month, priced by sessions" },
       trial: { v: "yes", note: "14 days" },
       setup: { v: "partial", note: "Same-day install; flows take more work" },
     },
-    betterFit: "You need email, Instagram, Messenger or WhatsApp, live-agent drop-in, or post-order tasks in chat.",
+    stronger: [
+      { label: "Email, SMS and social", them: { v: "yes", note: "Email, Instagram, Messenger and WhatsApp" }, nobi: NOBI_ON.channels },
+      { label: "Live agents in chat", them: { v: "yes", note: "Live-agent drop-in" }, nobi: NOBI_ON.liveAgent },
+      { label: "Order tasks in chat", them: { v: "yes", note: "Handles post-order tasks" }, nobi: NOBI_ON.orderTasks },
+    ],
   },
   {
     id: "envive",
     name: "Envive",
+    move: { title: "Move from Envive in minutes", text: "Envive doesn't publish a setup timeline. Nobi goes in with a snippet, and your catalog syncs on its own on Shopify." },
+    faqs: [
+      { q: "How does Nobi's pricing compare with Envive's?", a: "Envive doesn't publish its pricing. Nobi's is public: monthly bundles from $29 for 500 messages, with a free 30-day trial." },
+    ],
+    noSynonyms: true,
     logo: { src: "/media/logos/switch/envive.svg", height: 24 },
     cells: {
       semantic: { v: "yes", note: "Search Agent understands natural language" },
       answers: { v: "yes", note: "Answers fit, material and delivery questions" },
       assistant: { v: "yes", note: "On-site Sales Agent" },
       merch: { v: "unknown", note: "Not listed on envive.ai" },
-      pricing: { v: "no", note: "Not published; book a demo" },
+      pricing: { v: "info", note: "Not published; book a demo" },
       trial: { v: "unknown", note: "Not listed on envive.ai" },
       setup: { v: "unknown", note: "No timeline published" },
     },
-    betterFit: "You want a model trained for your brand, or its catalog enrichment and SEO content.",
+    stronger: [
+      { label: "A model trained for your brand", them: { v: "yes", note: "Custom-trained for each brand" }, nobi: NOBI_ON.customModel },
+      { label: "Catalog enrichment and SEO content", them: { v: "yes", note: "Enriches product data and writes SEO content" }, nobi: NOBI_ON.enrichment },
+    ],
   },
   {
     id: "other",
@@ -163,38 +237,47 @@ export const SWITCH_TOOLS = [
   },
 ];
 
-// The questions a brand asks before switching. Answers follow the site FAQ (src/constants/faqs.js) and the posts.
-export const SWITCH_FAQS = [
-  {
-    q: "How long does switching take?",
-    a: "Adding Nobi's code to your site takes a couple of minutes, and turning on the parts you want takes a few more. On Shopify, your catalog syncs automatically for stores with fewer than 25,000 products. Most of the rest is testing Nobi against what you have.",
-  },
-  {
-    q: "Can I test Nobi before I turn off my current tool?",
-    a: "Yes. Nobi plugs into your A/B testing tool, and we also run A/B tests as a service. During the test, Nobi can be your search bar for part of your traffic, or sit beside your current search as suggestion pills or a button.",
-  },
-  {
-    q: "Do I have to rebuild my synonyms and rules?",
-    a: "Mostly not. Nobi's semantic search understands different wordings without synonym lists. For the products you want to control, you can hide, boost, bury or slot them.",
-  },
-  {
-    q: "Does Nobi work with my platform?",
-    a: "Nobi works on any site, including headless storefronts: add the snippet and import your catalog. On Shopify, Nobi picks up your catalog automatically. On any other platform, point Nobi to your product feed.",
-  },
-  {
-    q: "How is Nobi priced?",
-    a: "Monthly bundles of messages, from $29 for 500 messages. Every search and every chat question counts as one message, and there's no revenue share. Above 100,000 messages a month, talk to us for custom pricing.",
-  },
-  {
-    q: "Will Nobi make things up?",
-    a: "Nobi answers only from your products and content, and every answer cites its source. If a shopper asks something your content doesn't cover, Nobi says it doesn't have enough information.",
-  },
-  {
-    q: "Can it match my brand?",
-    a: "Yes. You can set Nobi's colors, fonts and messaging to match your site.",
-  },
-  {
-    q: "What doesn't Nobi do?",
-    a: "Nobi curates the search results page, not category or collection pages. It doesn't yet rerank results based on each shopper's behavior: personalization today covers placeholder text and starter messages. And it runs on your website, not in email, SMS or social channels.",
-  },
+// Where Nobi falls short, shown under the table. Keep these in the words the posts use for Nobi's gaps.
+export const NOBI_GAPS = [
+  { title: "Category and collection pages", text: "Nobi curates the search results page, not category or collection pages." },
+  { title: "Per-shopper personalization", text: "Results don't rerank on each shopper's clicks and purchases yet. Personalization today covers placeholder text and starter messages." },
+  { title: "Channels beyond your website", text: "Nobi runs on your website. It doesn't reply over email, SMS or social." },
+  { title: "A developer API platform", text: "Nobi isn't an API-first platform for building your own search UI, and its integration marketplace is smaller than Algolia's." },
 ];
+
+// The questions a brand asks before switching from the picked tool: its own questions first, then the shared ones.
+// Answers follow the site FAQ (src/constants/faqs.js) and the posts.
+export function switchFaqs(tool) {
+  const current = tool.cells ? tool.name : "your current tool";
+  return [
+    ...(tool.faqs ?? []),
+    {
+      q: "How long does switching take?",
+      a: "Adding Nobi's code to your site takes a couple of minutes, and turning on the parts you want takes a few more. On Shopify, your catalog syncs automatically for stores with fewer than 25,000 products. Most of the rest is testing Nobi against what you have.",
+    },
+    {
+      q: `Can I test Nobi before I turn off ${current}?`,
+      a: `Yes. Nobi plugs into your A/B testing tool, and we also run A/B tests as a service. During the test, Nobi can be your search bar for part of your traffic, or sit beside ${current} as suggestion pills or a button.`,
+    },
+    ...(tool.noSynonyms ? [] : [{
+      q: "Do I have to rebuild my synonyms and rules?",
+      a: "Mostly not. Nobi's semantic search understands different wordings without synonym lists. For the products you want to control, you can hide, boost, bury or slot them.",
+    }]),
+    {
+      q: "Does Nobi work with my platform?",
+      a: "Nobi works on any site, including headless storefronts: add the snippet and import your catalog. On Shopify, Nobi picks up your catalog automatically. On any other platform, point Nobi to your product feed.",
+    },
+    {
+      q: "How is Nobi priced?",
+      a: "Monthly bundles of messages, from $29 for 500 messages. Every search and every chat question counts as one message, and there's no revenue share. Above 100,000 messages a month, talk to us for custom pricing.",
+    },
+    {
+      q: "Will Nobi make things up?",
+      a: "Nobi answers only from your products and content, and every answer cites its source. If a shopper asks something your content doesn't cover, Nobi says it doesn't have enough information.",
+    },
+    {
+      q: "Can it match my brand?",
+      a: "Yes. You can set Nobi's colors, fonts and messaging to match your site.",
+    },
+  ];
+}

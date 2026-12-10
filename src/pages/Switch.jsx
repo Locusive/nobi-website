@@ -5,7 +5,7 @@ import ScrollLink from "../components/home/ScrollLink";
 import StoreDemo from "../components/home/StoreDemo";
 import nobiLogo from "../assets/nobi-logo@2x.webp";
 import { SwitchSeo } from "../content/switch";
-import { COMPARISON_ROWS, NOBI_CELLS, SWITCH_FAQS, SWITCH_TOOLS } from "../content/switchTools";
+import { COMPARISON_ROWS, NOBI_CELLS, NOBI_GAPS, SWITCH_TOOLS, switchFaqs } from "../content/switchTools";
 import { useSEO } from "../hooks/useSEO";
 import { useDemoForm } from "../context/DemoFormContext";
 import { trackDemoFormOpened } from "../utils/usageSignals";
@@ -65,23 +65,33 @@ const MARKS = {
   unknown: { bg: "#f1f0f4", color: "#a49dba", Icon: Minus, label: "Not stated" },
 };
 
-/** One table cell: a yes / partly / no mark and a short note. */
+/** One table cell: a yes / partly / no mark and a short note. Pricing cells are plain text, with no mark. */
 function Cell({ cell }) {
   const mark = MARKS[cell.v];
-  const { Icon } = mark;
   return (
     <div style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
-      <span role="img" aria-label={mark.label} style={{ flex: "none", width: 24, height: 24, borderRadius: 999, background: mark.bg, color: mark.color, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
-        <Icon size={15} strokeWidth={3} aria-hidden="true" />
-      </span>
+      {mark ? (
+        <span role="img" aria-label={mark.label} style={{ flex: "none", width: 24, height: 24, borderRadius: 999, background: mark.bg, color: mark.color, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+          <mark.Icon size={15} strokeWidth={3} aria-hidden="true" />
+        </span>
+      ) : (
+        <span aria-hidden="true" style={{ flex: "none", width: 24 }} />
+      )}
       <span style={{ fontSize: 15, lineHeight: 1.45, color: cell.v === "unknown" ? "#8a8598" : INK, paddingTop: 2 }}>{cell.note}</span>
     </div>
   );
 }
 
-/** Nobi and the picked tool, feature by feature. On phones each feature's name sits above its two cells. */
+/**
+ * Nobi and the picked tool, feature by feature, then the rows where the tool is stronger. On phones each feature's
+ * name sits above its two cells.
+ */
 function ComparisonTable({ tool }) {
   const hasOther = Boolean(tool.cells);
+  const rows = [
+    ...COMPARISON_ROWS.map((row) => ({ label: row.label, them: tool.cells?.[row.key], nobi: NOBI_CELLS[row.key] })),
+    ...(tool.stronger?.length ? [{ group: `Where ${tool.name} is stronger` }, ...tool.stronger] : []),
+  ];
   const head = (content, nobi) => (
     <div style={{ padding: "18px 20px", display: "flex", alignItems: "center", minHeight: 72, height: "100%", boxSizing: "border-box", background: nobi ? NOBI_TINT : "transparent", borderRadius: nobi ? "16px 16px 0 0" : 0 }}>
       {content}
@@ -94,14 +104,23 @@ function ComparisonTable({ tool }) {
         {hasOther && <div role="columnheader">{head(<ToolMark tool={tool} scale={0.9} />)}</div>}
         <div role="columnheader">{head(<img src={nobiLogo} alt="Nobi" style={{ height: 46, width: "auto" }} />, true)}</div>
       </div>
-      {COMPARISON_ROWS.map((row, i) => {
+      {rows.map((row, i) => {
         const line = { borderTop: "1px solid #ebe8f2", padding: "16px 20px" };
-        const last = i === COMPARISON_ROWS.length - 1;
+        const nobiCell = { ...line, background: NOBI_TINT, borderRadius: i === rows.length - 1 ? "0 0 16px 16px" : 0 };
+        if (row.group) {
+          return (
+            <div role="row" key="group" className="nb-switch-group" style={{ display: "contents" }}>
+              <div role="rowheader" className="nb-switch-label" style={{ ...line, borderTop: "2px solid #e2ddee", paddingTop: 22, fontSize: 12.5, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: MUTED }}>{row.group}</div>
+              {hasOther && <div role="cell" style={{ ...line, borderTop: "2px solid #e2ddee" }} />}
+              <div role="cell" style={{ ...nobiCell, borderTop: "2px solid #e2ddee" }} />
+            </div>
+          );
+        }
         return (
-          <div role="row" key={row.key} style={{ display: "contents" }}>
+          <div role="row" key={row.label} style={{ display: "contents" }}>
             <div role="rowheader" className="nb-switch-label" style={{ ...line, fontSize: 15, fontWeight: 700, color: INK }}>{row.label}</div>
-            {hasOther && <div role="cell" style={line}><Cell cell={tool.cells[row.key]} /></div>}
-            <div role="cell" style={{ ...line, background: NOBI_TINT, borderRadius: last ? "0 0 16px 16px" : 0 }}><Cell cell={NOBI_CELLS[row.key]} /></div>
+            {hasOther && <div role="cell" style={line}><Cell cell={row.them} /></div>}
+            <div role="cell" style={nobiCell}><Cell cell={row.nobi} /></div>
           </div>
         );
       })}
@@ -109,8 +128,31 @@ function ComparisonTable({ tool }) {
   );
 }
 
-/** The three steps of a switch, each with a small picture. */
-function SwitchSteps() {
+/** Where Nobi falls short, whatever tool the visitor picked. */
+function NobiGaps() {
+  return (
+    <div style={{ marginTop: 40, borderRadius: 18, background: "#faf9fc", border: "1px solid #ebe8f2", padding: "24px clamp(20px,3vw,32px)" }}>
+      <h3 style={{ margin: 0, fontSize: 20, fontWeight: 800, letterSpacing: "-0.01em", color: INK }}>Where Nobi falls short</h3>
+      <div className="nb-grid2" style={{ marginTop: 16, display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: "16px 40px" }}>
+        {NOBI_GAPS.map((gap) => (
+          <div key={gap.title} style={{ display: "flex", gap: 10 }}>
+            <span aria-hidden="true" style={{ flex: "none", width: 24, height: 24, borderRadius: 999, background: "#fdecec", color: "#c2410c", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+              <X size={15} strokeWidth={3} />
+            </span>
+            <div>
+              <div style={{ fontSize: 15.5, fontWeight: 700, color: INK }}>{gap.title}</div>
+              <p style={{ margin: "4px 0 0", fontSize: 15, lineHeight: 1.5, color: MUTED }}>{gap.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** The three steps of a switch from the picked tool, each with a small picture. */
+function SwitchSteps({ tool }) {
+  const current = tool.cells ? tool.name : "Your current tool";
   const card = { flex: "1 1 280px", minWidth: 0, background: "#fff", borderRadius: 18, border: "1px solid #ebe8f2", padding: 24, display: "flex", flexDirection: "column" };
   const num = (n) => <span style={{ width: 34, height: 34, borderRadius: 999, background: PURPLE, color: "#fff", fontWeight: 800, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>{n}</span>;
   const title = { margin: "16px 0 6px", fontSize: 19, fontWeight: 800, color: INK, letterSpacing: "-0.01em" };
@@ -119,7 +161,8 @@ function SwitchSteps() {
   return (
     <section style={{ background: "#f8f7fb", padding: "clamp(64px,7vw,96px) 24px" }}>
       <div style={{ maxWidth: 1040, margin: "0 auto" }}>
-        <h2 style={{ ...H2, textAlign: "center" }}>How switching works</h2>
+        <h2 style={{ ...H2, textAlign: "center", textWrap: "balance" }}>{tool.move?.title ?? "How switching works"}</h2>
+        {tool.move?.text && <p style={{ margin: "12px auto 0", maxWidth: "56ch", textAlign: "center", fontSize: 17, lineHeight: 1.5, color: MUTED }}>{tool.move.text}</p>}
         <div className="nb-feat-row" style={{ marginTop: 40, display: "flex", gap: 20, alignItems: "stretch" }}>
           <div className="nb-feat-col" style={card}>
             {num(1)}
@@ -143,7 +186,7 @@ function SwitchSteps() {
             <h3 style={title}>Test, then switch</h3>
             <p style={text}>Nobi plugs into your A/B testing tool, or we run the test for you.</p>
             <div style={{ ...pic, display: "flex", flexDirection: "column", gap: 10 }}>
-              {[["Your current tool", "#cfcadb"], ["Nobi", PURPLE]].map(([label, color]) => (
+              {[[current, "#cfcadb"], ["Nobi", PURPLE]].map(([label, color]) => (
                 <div key={label} style={{ display: "flex", alignItems: "center", gap: 10 }}>
                   <span style={{ width: 120, fontSize: 13.5, color: MUTED }}>{label}</span>
                   <span style={{ flex: 1, height: 10, borderRadius: 999, background: "#f1eff5", overflow: "hidden" }}>
@@ -160,14 +203,14 @@ function SwitchSteps() {
   );
 }
 
-/** The questions a brand asks before switching. */
-function SwitchFaqs() {
+/** The questions a brand asks before switching from the picked tool. */
+function SwitchFaqs({ tool }) {
   return (
     <section style={{ background: "#fff", padding: "clamp(64px,7vw,96px) 24px" }}>
       <div style={{ maxWidth: 820, margin: "0 auto" }}>
-        <h2 style={{ ...H2, textAlign: "center" }}>Questions about switching</h2>
+        <h2 style={{ ...H2, textAlign: "center", textWrap: "balance" }}>{tool.cells ? `Questions about switching from ${tool.name}` : "Questions about switching"}</h2>
         <div style={{ marginTop: 32, display: "flex", flexDirection: "column", gap: 10 }}>
-          {SWITCH_FAQS.map((faq) => (
+          {switchFaqs(tool).map((faq) => (
             <details key={faq.q} className="nb-switch-faq" style={{ background: "#fff", borderRadius: 14, border: "1px solid #ebe8f2" }}>
               <summary style={{ cursor: "pointer", listStyle: "none", display: "flex", alignItems: "center", gap: 12, padding: "18px 20px", fontSize: 17, fontWeight: 700, color: INK }}>
                 <span style={{ flex: 1 }}>{faq.q}</span>
@@ -244,16 +287,14 @@ export default function Switch() {
               <span style={{ fontSize: 15.5, color: MUTED }}>{tool.proof.text} &rarr;</span>
             </ScrollLink>
           )}
-          {(tool.betterFit || tool.blog) && (
-            <div style={{ marginTop: 28, paddingTop: 22, borderTop: "1px solid #ebe8f2", display: "flex", flexWrap: "wrap", gap: "12px 32px", justifyContent: "space-between", alignItems: "center", fontSize: 15, lineHeight: 1.5, color: MUTED }}>
-              {tool.betterFit && <p style={{ margin: 0, flex: "1 1 420px" }}><strong style={{ color: INK }}>Stay on {tool.name} if:</strong> {tool.betterFit}</p>}
-              {tool.blog && (
-                <ScrollLink to={`/blog/${tool.blog}`} style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "#5a32c4", fontWeight: 600, textDecoration: "none" }}>
-                  Read the full comparison <ArrowRight size={16} />
-                </ScrollLink>
-              )}
+          {tool.blog && (
+            <div style={{ marginTop: 20, textAlign: "right" }}>
+              <ScrollLink to={`/blog/${tool.blog}`} style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "#5a32c4", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>
+                Read the full Nobi vs. {tool.name} comparison <ArrowRight size={16} />
+              </ScrollLink>
             </div>
           )}
+          <NobiGaps />
         </div>
       </section>
 
@@ -265,8 +306,8 @@ export default function Switch() {
         />
       </div>
 
-      <SwitchSteps />
-      <SwitchFaqs />
+      <SwitchSteps tool={tool} />
+      <SwitchFaqs tool={tool} />
 
       {/* Proof */}
       <section style={{ background: "#f8f7fb", padding: "clamp(56px,6vw,80px) 24px", textAlign: "center" }}>

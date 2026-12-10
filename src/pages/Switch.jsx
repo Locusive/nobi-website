@@ -2,7 +2,6 @@ import React from "react";
 import { ArrowRight } from "lucide-react";
 import PageLayout from "../components/PageLayout";
 import ScrollLink from "../components/home/ScrollLink";
-import FooterCTA from "../components/home/FooterCTA";
 import { FEATURE_SAMPLES } from "../components/features/featureSamples";
 import { SwitchSeo } from "../content/switch";
 import { ALL_FEATURES_PATH, buildFeaturePath } from "../content/features";
@@ -16,43 +15,62 @@ const INK = "#1b1626";
 const MUTED = "#615b70";
 const PURPLE = "#6d3bff";
 
-// Results from the published customer stories. Each one was measured against the brand's previous search.
+// Results from the published customer stories. Each brand ran an A/B test of Nobi against the search it had before.
 const RESULTS = [
-  { logo: "/media/logos/lucchese.svg", alt: "Lucchese", height: 26, value: "+21%", label: "conversions in an A/B test", to: "/customers/lucchese" },
-  { logo: "/media/logos/untuckit.svg", alt: "UNTUCKit", height: 18, value: "+17.1%", label: "conversion rate in a two-month pilot", to: "/customers/untuckit" },
-  { logo: "/media/logos/kilte.webp", alt: "Kilte", height: 24, value: "+21.7%", label: "conversions, head to head", to: "/customers/kilte" },
+  { logo: "/media/logos/lucchese.svg", alt: "Lucchese", height: 26, value: "+21%", label: "conversions vs. their previous search", to: "/customers/lucchese" },
+  { logo: "/media/logos/untuckit.svg", alt: "UNTUCKit", height: 18, value: "+17.1%", label: "conversion rate in a two-month A/B test", to: "/customers/untuckit" },
+  { logo: "/media/logos/kilte.webp", alt: "Kilte", height: 24, value: "+21.7%", label: "conversions vs. Shopify search", to: "/customers/kilte" },
 ];
 
-// What a brand's current assistant does, shown as the Nobi screens that do it.
+// What Nobi does once it's live, shown as the screens that do it.
 const CAPABILITIES = [
   { slug: "ai-search", headline: "Finds the right product", line: "Search that understands what shoppers mean." },
-  { slug: "automated-support", headline: "Answers every question", line: "Fit, materials, shipping, from your own content." },
-  { slug: "cart-assistant", headline: "Grows every order", line: "Recommendations on the product page and in the cart." },
+  { slug: "automated-support", headline: "Answers product questions", line: "Fit, materials, shipping, from your own content." },
+  { slug: "cart-assistant", headline: "Suggests what to add", line: "Recommendations on product pages and in the cart." },
 ];
 
 const STEPS = [
-  { title: "Install in minutes", line: "One snippet. Your catalog syncs on its own." },
-  { title: "Test it against your current tool", line: "Split your traffic, or let us run the test with you." },
-  { title: "Keep the winner", line: "Move your traffic when the numbers say so." },
+  { title: "Install in minutes", line: "Add one snippet. Shopify catalogs sync on their own; other stores use a product feed." },
+  { title: "Split your traffic", line: "Nobi on one half, your current tool on the other. We help you set it up." },
+  { title: "Keep the winner", line: "Compare conversions and revenue, then decide." },
 ];
 
 const SAMPLE_WIDTH = 480;
 const SAMPLE_SCALE = 0.62;
 const SAMPLE_SHADOW = "0 24px 50px -30px rgba(20,16,40,0.35)";
 
+/** The page's two actions: set up the test with us, or start the trial and set it up yourself. */
+function TestButtons() {
+  const { onOpen } = useDemoForm();
+  const openDemo = () => {
+    trackDemoFormOpened();
+    onOpen();
+  };
+  return (
+    <>
+      <span role="button" tabIndex={0} onClick={openDemo} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && openDemo()} style={{ cursor: "pointer", display: "inline-block", background: "#fff", color: "#5a32c4", borderRadius: 12, padding: "14px 25px", fontSize: 15.5, fontWeight: 700, boxShadow: "0 14px 30px -14px rgba(40,16,90,0.5)" }}>
+        Set up my A/B test
+      </span>
+      <a href={getSignupUrl()} style={{ display: "inline-block", background: "rgba(255,255,255,0.1)", color: "#fff7ee", border: "1px solid rgba(255,255,255,0.45)", borderRadius: 12, padding: "14px 25px", fontSize: 15.5, fontWeight: 600, textDecoration: "none" }}>
+        Start free trial
+      </a>
+    </>
+  );
+}
+
 /** The hero's picture: Lucchese's A/B test, Nobi against the search it replaced. */
 function AbTestPicture() {
   const rows = [
-    { name: "Shopify search", width: "68%", color: "rgba(27,22,38,0.18)", note: "Before" },
+    { name: "Their previous search", width: "68%", color: "rgba(27,22,38,0.18)", note: "Before" },
     { name: "Nobi", width: "82%", color: PURPLE, note: "+21%" },
   ];
   return (
-    <div role="img" aria-label="Lucchese's A/B test: Nobi converted 21% more shoppers than Shopify search" style={{ width: "100%", maxWidth: 460, background: "#fff", borderRadius: 22, padding: "26px 28px 24px", boxShadow: "0 40px 80px -40px rgba(30,12,80,0.6)" }}>
+    <div role="img" aria-label="Lucchese's A/B test: Nobi converted 21% more shoppers than their previous search" style={{ width: "100%", maxWidth: 460, background: "#fff", borderRadius: 22, padding: "26px 28px 24px", boxShadow: "0 40px 80px -40px rgba(30,12,80,0.6)" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <img src="/media/logos/lucchese.svg" alt="" style={{ height: 22, width: "auto" }} />
         <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: MUTED }}>A/B test</span>
       </div>
-      <div style={{ marginTop: 22, fontSize: 13, color: MUTED }}>Conversion rate</div>
+      <div style={{ marginTop: 22, fontSize: 13, color: MUTED }}>Conversion rate, Nobi vs. their previous search</div>
       <div style={{ marginTop: 14, display: "flex", flexDirection: "column", gap: 16 }}>
         {rows.map((row) => (
           <div key={row.name}>
@@ -72,13 +90,7 @@ function AbTestPicture() {
 
 /** The page for brands that run an AI shopping assistant today and are switching, or looking for something new. */
 export default function Switch() {
-  const { onOpen } = useDemoForm();
   useSEO(SwitchSeo);
-
-  const openDemo = () => {
-    trackDemoFormOpened();
-    onOpen();
-  };
 
   return (
     <PageLayout contentTop={0}>
@@ -94,16 +106,12 @@ export default function Switch() {
               Test Nobi against your current assistant
             </h1>
             <p style={{ margin: "20px 0 0", maxWidth: "40ch", color: "rgba(255,247,238,0.86)", fontSize: "clamp(17px,1.4vw,20px)", lineHeight: 1.5 }}>
-              Run both side by side in an A/B test, and keep whichever sells more.
+              Run an A/B test on your store during a free 30-day trial, and keep whichever sells more.
             </p>
             <div style={{ marginTop: 32, display: "flex", gap: 13, flexWrap: "wrap" }}>
-              <span onClick={openDemo} style={{ cursor: "pointer", display: "inline-block", background: "#fff", color: "#5a32c4", borderRadius: 12, padding: "14px 25px", fontSize: 15.5, fontWeight: 700, boxShadow: "0 14px 30px -14px rgba(40,16,90,0.5)" }}>
-                Book A Demo
-              </span>
-              <a href={getSignupUrl()} style={{ display: "inline-block", background: "rgba(255,255,255,0.1)", color: "#fff7ee", border: "1px solid rgba(255,255,255,0.45)", borderRadius: 12, padding: "14px 25px", fontSize: 15.5, fontWeight: 600, textDecoration: "none" }}>
-                Start Free
-              </a>
+              <TestButtons />
             </div>
+            <div style={{ marginTop: 16, fontSize: 14, color: "rgba(255,247,238,0.75)" }}>Free 30-day trial with 100,000 messages</div>
           </div>
           <div className="nb-feat-col" style={{ flex: "1 1 360px", minWidth: 280, display: "flex", justifyContent: "center", alignItems: "center" }}>
             <AbTestPicture />
@@ -115,7 +123,7 @@ export default function Switch() {
       <section style={{ background: "#fff", padding: "clamp(64px,7vw,96px) 24px" }}>
         <div style={{ maxWidth: 1040, margin: "0 auto" }}>
           <h2 style={{ margin: 0, textAlign: "center", fontSize: "clamp(28px,3.2vw,40px)", fontWeight: 700, letterSpacing: "-0.03em", color: INK }}>
-            Brands that tested Nobi kept it
+            Three brands ran the test. All three kept Nobi.
           </h2>
           <div className="nb-grid3" style={{ marginTop: "clamp(32px,4vw,48px)", display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 20 }}>
             {RESULTS.map((result) => (
@@ -125,6 +133,7 @@ export default function Switch() {
                   <div style={{ fontSize: 46, fontWeight: 800, lineHeight: 1, letterSpacing: "-0.03em", color: PURPLE }}>{result.value}</div>
                   <div style={{ marginTop: 8, fontSize: 15, color: MUTED }}>{result.label}</div>
                 </div>
+                <span style={{ marginTop: "auto", fontSize: 14, fontWeight: 600, color: "#5a32c4" }}>Read how they tested &rarr;</span>
               </ScrollLink>
             ))}
           </div>
@@ -135,7 +144,7 @@ export default function Switch() {
       <section style={{ background: "#f8f7fb", padding: "clamp(64px,7vw,96px) 24px" }}>
         <div style={{ maxWidth: 1120, margin: "0 auto" }}>
           <h2 style={{ margin: 0, textAlign: "center", fontSize: "clamp(28px,3.2vw,40px)", fontWeight: 700, letterSpacing: "-0.03em", color: INK }}>
-            Everything your assistant does today
+            Search, answers and upsells in one install
           </h2>
           <div className="nb-grid3" style={{ marginTop: "clamp(32px,4vw,48px)", display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 20 }}>
             {CAPABILITIES.map(({ slug, headline, line }) => {
@@ -167,7 +176,7 @@ export default function Switch() {
       <section style={{ background: "#fff", padding: "clamp(64px,7vw,96px) 24px" }}>
         <div style={{ maxWidth: 1040, margin: "0 auto" }}>
           <h2 style={{ margin: 0, textAlign: "center", fontSize: "clamp(28px,3.2vw,40px)", fontWeight: 700, letterSpacing: "-0.03em", color: INK }}>
-            How switching works
+            How the test works
           </h2>
           <ol className="nb-grid3" style={{ listStyle: "none", margin: "clamp(32px,4vw,48px) 0 0", padding: 0, display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 32 }}>
             {STEPS.map((step, i) => (
@@ -181,7 +190,17 @@ export default function Switch() {
         </div>
       </section>
 
-      <FooterCTA heading="Put Nobi up against your current assistant." body="Book a demo and we'll set up the A/B test with you." />
+      <section style={{ background: "#6656ce", padding: "clamp(72px,8vw,110px) 24px", textAlign: "center" }}>
+        <h2 style={{ margin: 0, color: "#fff7ee", fontSize: "clamp(30px,3.8vw,48px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.05 }}>
+          Run the test on your store
+        </h2>
+        <p style={{ margin: "16px auto 0", maxWidth: "40ch", color: "rgba(255,247,238,0.86)", fontSize: "clamp(16px,1.3vw,19px)", lineHeight: 1.5 }}>
+          Tell us what you run today, and we'll help you set up the A/B test.
+        </p>
+        <div style={{ marginTop: 30, display: "flex", gap: 13, flexWrap: "wrap", justifyContent: "center" }}>
+          <TestButtons />
+        </div>
+      </section>
     </PageLayout>
   );
 }

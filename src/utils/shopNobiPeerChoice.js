@@ -43,9 +43,12 @@ export function peerChoiceListingPath(choice, isPeerArrival) {
   return isPeerArrival ? `${path}?${traffic}` : path;
 }
 
+export function isPeerChoiceVariant(variantId) {
+  return headphoneChoices.some(choice => choice.variantId === variantId);
+}
+
 export function isPeerChoiceListing(variantId, params) {
-  return headphoneChoices.some(choice => choice.variantId === variantId)
-    && [...traffic].every(([key, value]) => params.get(key) === value);
+  return isPeerChoiceVariant(variantId) && [...traffic].every(([key, value]) => params.get(key) === value);
 }
 
 export function recordPeerChoice(action, details = {}) {

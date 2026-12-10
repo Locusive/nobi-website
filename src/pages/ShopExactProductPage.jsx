@@ -8,7 +8,7 @@ import { useSEO } from '../hooks/useSEO';
 import { canonicalVariantId, exactProductApiUrl, exactProductPath, readExactProductCard } from '../utils/shopNobiExactProduct';
 import { readStoreLinkRel, ShopNobiImage } from '../utils/shopNobiPage';
 import { isBarcodePilotArrival, recordBarcodePilot } from '../utils/shopNobiBarcodePilot';
-import { isPeerChoiceListing, recordPeerChoice } from '../utils/shopNobiPeerChoice';
+import { isPeerChoiceListing, isPeerChoiceVariant, PeerChoiceSeo, recordPeerChoice } from '../utils/shopNobiPeerChoice';
 import { isDreoFilterArrival, recordDreoFilterAction } from '../utils/shopNobiDreoFilterMatch';
 import { sendShopNobiEvent } from '../utils/shopNobiOutboundClick';
 import '../components/home/homepage.css';
@@ -110,6 +110,9 @@ export default function ShopExactProductPage() {
             <p className="mt-2 text-sm">Catalog price and availability can change. Confirm the selected item at the store.</p>
             <a className="mt-5 inline-block rounded-lg bg-black px-5 py-3 font-semibold text-white dark:bg-white dark:text-black" href={state.card.url} rel={readStoreLinkRel(state.card.paidLink)} target="_blank" onClick={trackPilotStoreClick} onAuxClick={trackPilotStoreClick}>View at {state.card.store}</a>
             {state.card.paidLink && <p className="mt-2 text-sm">We may earn a commission from this link.</p>}
+            {isPeerChoiceVariant(exactVariant) && !isPeerChoiceArrival && <p className="mt-5">
+              <a className="underline" href={PeerChoiceSeo.path}>Ask a friend to choose between two JBL headphones</a>
+            </p>}
             {isQrPilotItem && !isQrArrival && <details className="mt-5">
               <summary className="cursor-pointer font-semibold">Share this item with a QR code</summary>
               <p className="mt-2 text-sm">Someone nearby can scan this to open the same listing on Shop Nobi.</p>

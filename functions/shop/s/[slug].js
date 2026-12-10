@@ -10,7 +10,6 @@ const RefreshHourUtc = 11;
 const StaleCopySeconds = 30 * 24 * 60 * 60;
 const PageLinksPath = '/shop-nobi-page-links.json';
 const PageShellPath = '/shop-nobi-page-shell.txt';
-const LivePagesCacheKey = `${Origin}/__shop-nobi-page-slugs`;
 const BrowserCacheControl = 'public, max-age=300';
 
 /**
@@ -42,15 +41,16 @@ async function readApi(path, apiFetch) {
 }
 
 /** Every live page's slug, title and search, cached until the next refresh; null when the API cannot answer. */
-async function readLivePages(apiFetch, cache, now, waitUntil) {
-  const cached = await cache.match(LivePagesCacheKey);
+async function readLivePages(apiFetch, cache, cacheOrigin, now, waitUntil) {
+  const cacheKey = `${cacheOrigin}/__shop-nobi-page-slugs`;
+  const cached = await cache.match(cacheKey);
   if (cached) return (await cached.json()).pages;
   const answer = await readApi('/v1/shop/page-slugs', apiFetch);
   if (answer.status !== 200 || !Array.isArray(answer.body?.pages)) return null;
   const copy = Response.json({ pages: answer.body.pages }, {
     headers: { 'Cache-Control': `public, max-age=${secondsUntilNextRefresh(now)}` },
   });
-  waitUntil(cache.put(LivePagesCacheKey, copy));
+  waitUntil(cache.put(cacheKey, copy));
   return answer.body.pages;
 }
 
@@ -96,7 +96,8 @@ export async function onRequest(context, apiFetch = fetch, now = () => new Date(
     return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
   }
 
-  const freshKey = `${Origin}/shop/s/${slug}`;
+  // Preview deployments must not read or populate the production host's cache.
+  const freshKey = `${url.origin}/shop/s/${slug}`;
   const staleKey = `${freshKey}?last-good-copy`;
   const fresh = await cache.match(freshKey);
   if (fresh) return serveCopy(fresh, request.method);
@@ -110,7 +111,7 @@ export async function onRequest(context, apiFetch = fetch, now = () => new Date(
 
   const currentTime = now();
   const waitUntil = (promise) => context.waitUntil?.(promise);
-  const livePages = await readLivePages(apiFetch, cache, currentTime, waitUntil);
+  const livePages = await readLivePages(apiFetch, cache, url.origin, currentTime, waitUntil);
   const [pageLinks, shellResponse] = await Promise.all([
     readPageLinks(context.env.ASSETS, request.url),
     context.env.ASSETS.fetch(new Request(new URL(PageShellPath, request.url))),

@@ -5,7 +5,7 @@ import ScrollLink from "../components/home/ScrollLink";
 import StoreDemo from "../components/home/StoreDemo";
 import nobiLogo from "../assets/nobi-logo@2x.webp";
 import { SwitchSeo } from "../content/switch";
-import { COMPARISON_ROWS, NOBI_CELLS, NOBI_GAPS, SWITCH_TOOLS, switchFaqs } from "../content/switchTools";
+import { COMPARISON_ROWS, NOBI_CELLS, SWITCH_TOOLS, switchFaqs } from "../content/switchTools";
 import { useSEO } from "../hooks/useSEO";
 import { useDemoForm } from "../context/DemoFormContext";
 import { trackDemoFormOpened } from "../utils/usageSignals";
@@ -124,28 +124,6 @@ function ComparisonTable({ tool }) {
           </div>
         );
       })}
-    </div>
-  );
-}
-
-/** Where Nobi falls short, whatever tool the visitor picked. */
-function NobiGaps() {
-  return (
-    <div style={{ marginTop: 40, borderRadius: 18, background: "#faf9fc", border: "1px solid #ebe8f2", padding: "24px clamp(20px,3vw,32px)" }}>
-      <h3 style={{ margin: 0, fontSize: 20, fontWeight: 800, letterSpacing: "-0.01em", color: INK }}>Where Nobi falls short</h3>
-      <div className="nb-grid2" style={{ marginTop: 16, display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: "16px 40px" }}>
-        {NOBI_GAPS.map((gap) => (
-          <div key={gap.title} style={{ display: "flex", gap: 10 }}>
-            <span aria-hidden="true" style={{ flex: "none", width: 24, height: 24, borderRadius: 999, background: "#fdecec", color: "#c2410c", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
-              <X size={15} strokeWidth={3} />
-            </span>
-            <div>
-              <div style={{ fontSize: 15.5, fontWeight: 700, color: INK }}>{gap.title}</div>
-              <p style={{ margin: "4px 0 0", fontSize: 15, lineHeight: 1.5, color: MUTED }}>{gap.text}</p>
-            </div>
-          </div>
-        ))}
-      </div>
     </div>
   );
 }
@@ -294,7 +272,6 @@ export default function Switch() {
               </ScrollLink>
             </div>
           )}
-          <NobiGaps />
         </div>
       </section>
 

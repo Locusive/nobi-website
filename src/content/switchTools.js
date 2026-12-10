@@ -237,14 +237,6 @@ export const SWITCH_TOOLS = [
   },
 ];
 
-// Where Nobi falls short, shown under the table. Keep these in the words the posts use for Nobi's gaps.
-export const NOBI_GAPS = [
-  { title: "Category and collection pages", text: "Nobi curates the search results page, not category or collection pages." },
-  { title: "Per-shopper personalization", text: "Results don't rerank on each shopper's clicks and purchases yet. Personalization today covers placeholder text and starter messages." },
-  { title: "Channels beyond your website", text: "Nobi runs on your website. It doesn't reply over email, SMS or social." },
-  { title: "A developer API platform", text: "Nobi isn't an API-first platform for building your own search UI, and its integration marketplace is smaller than Algolia's." },
-];
-
 // The questions a brand asks before switching from the picked tool: its own questions first, then the shared ones.
 // Answers follow the site FAQ (src/constants/faqs.js) and the posts.
 export function switchFaqs(tool) {

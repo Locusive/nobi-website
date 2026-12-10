@@ -25,10 +25,13 @@ export default function MobileProductMenu({ linkStyle, onChoose }) {
       {isOpen && (
         <div id={listId} style={{ padding: "2px 0 10px" }}>
           {FEATURE_GROUPS.map((group) => (
-            <div key={group.id} style={{ padding: "8px 0" }}>
-              <div style={{ padding: "0 8px 4px", fontSize: 11.5, fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: "#8a8498" }}>{group.name}</div>
+            <div key={group.id} style={{ padding: "12px 0 6px", borderTop: "1px solid rgba(20,16,40,0.08)" }}>
+              <div style={{ padding: "0 8px 4px", fontSize: 15.5, fontWeight: 700, color: "#1b1626" }}>{group.name}</div>
               {listFeaturesInGroup(group.id).map((feature) => (
-                <ScrollLink key={feature.slug} to={buildFeaturePath(feature.slug)} onClick={onChoose} className="nb-menu-link" style={{ display: "block", padding: "8px 8px", borderRadius: 10, fontSize: 15, color: "#1b1626", textDecoration: "none" }}>
+                <ScrollLink key={feature.slug} to={buildFeaturePath(feature.slug)} onClick={onChoose} className="nb-menu-link" style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 8px", borderRadius: 10, fontSize: 15, color: "#3a3646", textDecoration: "none" }}>
+                  <span style={{ flex: "none", width: 28, height: 28, borderRadius: 8, background: "#f1ecff", color: "#6d3bff", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <feature.icon size={15} strokeWidth={2.1} />
+                  </span>
                   {feature.name}
                 </ScrollLink>
               ))}

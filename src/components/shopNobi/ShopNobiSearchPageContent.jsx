@@ -6,6 +6,8 @@ import { FirstProductPosition, sendSearchPageShownProducts } from "../../utils/s
 import { formatPrice, readCrumbPath, readRelatedSearchPath } from "../../utils/shopNobiSearchPage";
 import { CommissionNotice, readStoreLinkRel } from "../../utils/shopNobiPage";
 import { ShoppingRequestStarter } from "./ShopNobiShoppingRequest.jsx";
+import ShopNobiGiftSplit from "./ShopNobiGiftSplit.jsx";
+import { GiftSplitSlug, giftSplitItems, readGiftSplit, recordGiftSplit } from "../../utils/shopNobiGiftSplit.js";
 import { readShoppingRequest, recordShoppingRequest, shoppingRequestSuggestion, shoppingRequestTopic } from "../../utils/shopNobiShoppingRequest.js";
 import { landingVariant, participatesInLandingExperiment, ProductsFirstVariant, recordLandingSearchSubmit } from "../../utils/shopNobiLandingExperiment";
 
@@ -21,6 +23,9 @@ export default function ShopNobiSearchPageContent({ page }) {
   const hasRequestPilot = Boolean(shoppingRequestTopic(page.slug));
   const invitation = readShoppingRequest(search, "invitation");
   const request = invitation?.slug === page.slug ? invitation : null;
+  const giftItems = page.slug === GiftSplitSlug ? giftSplitItems(page.products) : [];
+  const giftArrival = page.slug === GiftSplitSlug ? readGiftSplit(search, giftItems) : null;
+  const giftListingIndex = giftArrival?.item ? page.products.indexOf(giftArrival.item) : -1;
   const lastRequestArrival = useRef(null);
   useEffect(() => {
     if (!request || lastRequestArrival.current === key) return;
@@ -41,6 +46,7 @@ export default function ShopNobiSearchPageContent({ page }) {
       {page.editorialUpdatedDate && <p className="mt-1 text-sm text-black/50 dark:text-white/50">Content revised {page.editorialUpdatedDate}</p>}
       {page.description && <p className="mt-2 max-w-3xl text-black/70 dark:text-white/70">{page.description}</p>}
       {hasRequestPilot && <ShoppingRequestStarter slug={page.slug} request={request} />}
+      {page.slug === GiftSplitSlug && <ShopNobiGiftSplit key={key} items={giftItems} arrival={giftArrival} locationKey={key} />}
       <form action="/shop" method="get" onSubmit={() => recordLandingSearchSubmit(page.slug)}
         className="mt-5 max-w-3xl rounded-xl border border-black/10 bg-black/[0.025] p-4 dark:border-white/20 dark:bg-white/[0.04]">
         <label htmlFor="shop-landing-query" className="block text-sm font-semibold">Looking for something else?</label>
@@ -58,7 +64,8 @@ export default function ShopNobiSearchPageContent({ page }) {
       {!productsFirst && <BuyingGuide page={page} />}
       <ul className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
         {page.products.map((product, index) => (
-          <ProductCard key={index} product={product} position={index + FirstProductPosition} query={page.query} slug={page.slug} landingExperiment={inExperiment} suggestionPath={shoppingRequestSuggestion(request, product)} />
+          <ProductCard key={index} product={product} position={index + FirstProductPosition} query={page.query} slug={page.slug} landingExperiment={inExperiment}
+            suggestionPath={shoppingRequestSuggestion(request, product)} giftSplitPeople={index === giftListingIndex ? giftArrival.people : null} />
         ))}
       </ul>
       {productsFirst && <section className="mt-10" aria-label="Buying guidance"><BuyingGuide page={page} /></section>}
@@ -160,13 +167,16 @@ function Breadcrumbs({ page }) {
  * One product: its picture, name, store and price, linking to the store's page in a new tab. A click sets the link to
  * open and is counted. A link that earns a commission has a small notice under it.
  */
-function ProductCard({ product, position, query, slug, landingExperiment, suggestionPath }) {
+function ProductCard({ product, position, query, slug, landingExperiment, suggestionPath, giftSplitPeople }) {
   const price = formatPrice(product.price, product.currency);
   const commissionNotice = product.commissionNotice || (product.paidLink ? CommissionNotice : null);
-  const handleClick = (event) => handleProductLinkClick(event, { product, position, query, slug, landingExperiment });
+  const handleClick = (event) => {
+    if (giftSplitPeople && (event.button === 0 || event.button === 1)) recordGiftSplit('retailer-click', giftSplitPeople);
+    handleProductLinkClick(event, { product, position, query, slug, landingExperiment });
+  };
 
   return (
-    <li>
+    <li id={giftSplitPeople ? "gift-split-listing" : undefined}>
       <a
         href={product.url}
         rel={readStoreLinkRel(product.paidLink)}

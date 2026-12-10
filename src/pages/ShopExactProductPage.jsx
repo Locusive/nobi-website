@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 import Nav from '../components/home/Nav';
 import ShopNobiFooter from '../components/shopNobi/ShopNobiFooter';
+import ShopNobiHomeScreenShortcut, { homeScreenPilotVariant, recordHomeScreenStoreClick } from '../components/shopNobi/ShopNobiHomeScreenShortcut';
 import { useAdoptedAssistantContainer } from '../hooks/useAdoptedAssistantContainer';
 import { useSEO } from '../hooks/useSEO';
 import { canonicalVariantId, exactProductApiUrl, exactProductPath, readExactProductCard } from '../utils/shopNobiExactProduct';
@@ -27,6 +28,7 @@ export default function ShopExactProductPage() {
   const [state, setState] = useState({ loading: true, card: null });
   const path = exactProductPath(variantId);
   const isQrPilotItem = canonicalVariantId(variantId) === qrPilotVariant;
+  const isHomeScreenPilotItem = canonicalVariantId(variantId) === homeScreenPilotVariant;
   const tags = new URLSearchParams(search);
   const isQrArrival = isQrPilotItem && tags.get('utm_source') === 'product_qr'
     && tags.get('utm_medium') === 'offline_referral' && tags.get('utm_campaign') === qrPilotCampaign;
@@ -37,8 +39,10 @@ export default function ShopExactProductPage() {
     recordQrPilot('tagged-arrival');
   }, [isQrArrival, key]);
 
-  const trackQrStoreClick = event => {
-    if (isQrArrival && (event.button === 0 || event.button === 1)) recordQrPilot('retailer-click');
+  const trackPilotStoreClick = event => {
+    if (event.button !== 0 && event.button !== 1) return;
+    if (isQrArrival) recordQrPilot('retailer-click');
+    if (isHomeScreenPilotItem) recordHomeScreenStoreClick(search);
   };
 
   useEffect(() => {
@@ -73,7 +77,7 @@ export default function ShopExactProductPage() {
             <p className="mt-3">At {state.card.store}</p>
             <p className="mt-2 text-xl">{new Intl.NumberFormat('en-US', { style: 'currency', currency: state.card.currency || 'USD' }).format(state.card.price)}</p>
             <p className="mt-2 text-sm">Catalog price and availability can change. Confirm the selected item at the store.</p>
-            <a className="mt-5 inline-block rounded-lg bg-black px-5 py-3 font-semibold text-white dark:bg-white dark:text-black" href={state.card.url} rel={readStoreLinkRel(state.card.paidLink)} target="_blank" onClick={trackQrStoreClick} onAuxClick={trackQrStoreClick}>View at {state.card.store}</a>
+            <a className="mt-5 inline-block rounded-lg bg-black px-5 py-3 font-semibold text-white dark:bg-white dark:text-black" href={state.card.url} rel={readStoreLinkRel(state.card.paidLink)} target="_blank" onClick={trackPilotStoreClick} onAuxClick={trackPilotStoreClick}>View at {state.card.store}</a>
             {state.card.paidLink && <p className="mt-2 text-sm">We may earn a commission from this link.</p>}
             {isQrPilotItem && !isQrArrival && <details className="mt-5">
               <summary className="cursor-pointer font-semibold">Share this item with a QR code</summary>
@@ -86,6 +90,7 @@ export default function ShopExactProductPage() {
           <h1 className="text-2xl font-semibold">This listing is unavailable right now</h1>
           <p className="mt-3">It may be out of stock or no longer in the Shop Nobi catalog. Try a fresh search below.</p>
         </section>}
+      {isHomeScreenPilotItem && <ShopNobiHomeScreenShortcut canSave={!state.loading && Boolean(state.card)} />}
       <section className="mt-12" aria-label="Search more products"><div ref={searchSlot} /></section>
     </main>
     <ShopNobiFooter />

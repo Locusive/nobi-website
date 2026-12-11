@@ -93,7 +93,7 @@ test("a later visit is served from the cache without asking the API", async () =
 
 test("shopping request categories bypass old edge copies and reuse the new layout for tagged visits", async () => {
   const cache = memoryCache();
-  for (const slug of ["coffee-grinders", "laptop-stands"]) {
+  for (const [slug, layout] of [["coffee-grinders", "grinder-fit-v1"], ["laptop-stands", "shopping-request-v1"]]) {
     const path = `/shop/s/${slug}`;
     const key = `https://nobi.ai${path}`;
     await cache.put(key, new Response("old category without request controls"));
@@ -105,7 +105,7 @@ test("shopping request categories bypass old edge copies and reuse the new layou
     await context.settle();
     assert.match(await response.text(), /Ask a friend to find an option/);
     assert.deepEqual(live.asked, [`/v1/shop/page/${slug}`]);
-    assert.ok(cache.copies.has(`${key}?layout=shopping-request-v1`));
+    assert.ok(cache.copies.has(`${key}?layout=${layout}`));
     assert.ok(cache.copies.has(`${key}?last-good-copy`));
 
     const tagged = visit(path);
@@ -138,6 +138,30 @@ test("the backpack handoff serves a current shell and shares one cache key acros
   const unused = api({});
   assert.match(await (await onRequest(tagged, unused.apiFetch, () => Morning, cache)).text(), /Laptop Backpacks/);
   assert.equal(await (await onRequest(visit(), unused.apiFetch, () => Morning, cache)).text(), "other category shell");
+  assert.deepEqual(unused.asked, []);
+});
+
+test("the left-handed shears section replaces an old unversioned edge copy", async () => {
+  const cache = memoryCache();
+  const slug = "craft-office-scissors";
+  const path = `/shop/s/${slug}`;
+  const url = `https://nobi.ai${path}`;
+  await cache.put(url, new Response("old scissors page"));
+  const live = api({ [`/v1/shop/page/${slug}`]: {
+    status: 200, body: { ...Page, slug, title: "Craft & Office Scissors" },
+  } });
+  const first = visit(path);
+  const response = await onRequest(first, live.apiFetch, () => Morning, cache);
+  await first.settle();
+  assert.match(await response.text(), /id="verified-left-hand-blades"/);
+  assert.deepEqual(live.asked, [`/v1/shop/page/${slug}`]);
+  assert.ok(cache.copies.has(`${url}?layout=left-hand-shears-v1`));
+
+  const tagged = visit(path);
+  tagged.request = new Request(`${url}?utm_source=shop_nobi&utm_medium=hobbies_category&utm_campaign=verified_left_hand_blades_20261211`);
+  const unused = api({});
+  const cached = await onRequest(tagged, unused.apiFetch, () => Morning, cache);
+  assert.match(await cached.text(), /id="verified-left-hand-blades"/);
   assert.deepEqual(unused.asked, []);
 });
 

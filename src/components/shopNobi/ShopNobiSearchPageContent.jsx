@@ -19,6 +19,8 @@ import ShopNobiCoffeeUnitPrices from "./ShopNobiCoffeeUnitPrices.jsx";
 import ShopNobiMessengerBagFit from "./ShopNobiMessengerBagFit.jsx";
 import { MessengerBagFitSlug } from "../../utils/shopNobiMessengerBagFit.js";
 import { CoffeeUnitPricesSlug } from "../../utils/shopNobiCoffeeUnitPrices.js";
+import ShopNobiLeftHandShears from "./ShopNobiLeftHandShears.jsx";
+import { LeftHandShearsSlug, recordLeftHandShears } from "../../utils/shopNobiLeftHandShears.js";
 import { HeadphoneFeedCategory, HeadphoneFeedPath } from "../../utils/shopNobiHeadphoneFeed.js";
 import { readShoppingRequest, recordShoppingRequest, shoppingRequestSuggestion, shoppingRequestTopic } from "../../utils/shopNobiShoppingRequest.js";
 import { landingVariant, participatesInLandingExperiment, ProductsFirstVariant, recordLandingSearchSubmit } from "../../utils/shopNobiLandingExperiment";
@@ -53,6 +55,7 @@ export default function ShopNobiSearchPageContent({ page }) {
   function recordSearchSubmit(event) {
     recordLandingSearchSubmit(page.slug);
     if (!new FormData(event.currentTarget).get("q")?.trim()) return;
+    if (page.slug === LeftHandShearsSlug) recordLeftHandShears("Search Submitted");
     if (page.slug === DormFridgeCategory
         && Object.entries(DormFridgeTags).every(([name, value]) => incomingTrafficTags[name] === value)) {
       sendShopNobiEvent("Shop Nobi Dorm Fridge Search Submitted", {});
@@ -95,6 +98,7 @@ export default function ShopNobiSearchPageContent({ page }) {
       {page.slug === LandscapeEnergyEntrySlug && <p className="mt-4 text-sm">
         <a className="underline underline-offset-2" href={LandscapeEnergyPath}>Estimate yearly landscape lighting costs</a>
       </p>}
+      {page.slug === LeftHandShearsSlug && <ShopNobiLeftHandShears search={search} locationKey={key} />}
       {page.slug === GrinderFitCategory && <ShopNobiGrinderFit products={page.products} search={search} locationKey={key} />}
       {page.slug === MessengerBagFitSlug && page.products.length > 0 && <ShopNobiMessengerBagFit search={search} />}
       {page.slug === GiftSplitSlug && <ShopNobiGiftSplit key={key} items={giftItems} arrival={giftArrival} locationKey={key} />}

@@ -37,7 +37,7 @@ export const meta = {
  },
  {
  question: "How should a head of ecommerce pick between these semantic search platforms?",
- answer: "Start with what you actually need bundled. If you want semantic search and a shopping assistant on one contract with published per-search and per-message pricing and an hours-to-ship install, Nobi fits. Pick Klevu if a Shopify-app install with semantic defaults is enough and you're fine quoting by store size, Algolia if you want a keyword-first engine with custom rule logic and are willing to pay for NeuralSearch on top, and Constructor if you have the team to run a multi-month personalization rollout on a GMV revenue-share contract."
+ answer: "Start with what you actually need bundled. If you want semantic search and a shopping assistant on one contract with published per-search and per-message pricing and a minutes-to-ship install, Nobi fits. Pick Klevu if a Shopify-app install with semantic defaults is enough and you're fine quoting by store size, Algolia if you want a keyword-first engine with custom rule logic and are willing to pay for NeuralSearch on top, and Constructor if you have the team to run a multi-month personalization rollout on a GMV revenue-share contract."
  }
  ],
 };
@@ -99,14 +99,14 @@ export const meta = {
 
 Keyword search fails when shoppers [describe what they want](/blog/what-is-natural-language-search) rather than type the exact product name. "Breathable running top for hot weather" returns nothing on a keyword engine even when the catalog has a dozen exact matches. Semantic search closes that gap by matching intent rather than words - but the four platforms that ecommerce teams actually evaluate (Nobi, Algolia, Klevu, and Constructor) do it differently depending on your catalog size, platform, and how much engineering you want to own:
 
-- **Nobi** - semantic site search plus a conversational shopping assistant in one platform, from $29/mo for 500 messages (a search or a chat question each count as one message). Pick when natural-language queries are missing your catalog and you want relevance live in hours, not months.
+- **Nobi** - semantic site search plus a conversational shopping assistant in one platform, from $29/mo for 500 messages (a search or a chat question each count as one message). Pick when natural-language queries are missing your catalog and you want relevance live in minutes, not months.
 - **Algolia** - developer-first search API with NeuralSearch on higher tiers, usage-based on search requests and records indexed (usage-based; scales with query volume). Pick when you have a search engineering team and want full API control over ranking.
 - **Klevu** - AI search built for Shopify, tiered by store size. Pick when long, conversational queries are your main miss reason on a Shopify store.
 - **Constructor** - semantic search plus session-signal personalization across category, browse, and search, revenue-share contracts that scale with GMV. Pick when discovery has to move across the full site, not just the search bar.
 
 | Product | Primary job | Best for | Pricing (starting) | Standout strength | Key weakness |
 | --- | --- | --- | --- | --- | --- |
-| Nobi | Semantic search + conversational shopping assistant | Ecommerce teams whose natural-language queries miss the catalog and who want relevance live in hours | From $29/mo for 500 messages (a search or a chat question each count as one message) | Semantic relevance plus a grounded shopping assistant with citation pills, no manual rule tuning | No API-first developer platform - teams writing custom ranking logic in code will need a different tool |
+| Nobi | Semantic search + conversational shopping assistant | Ecommerce teams whose natural-language queries miss the catalog and who want relevance live in minutes | From $29/mo for 500 messages (a search or a chat question each count as one message) | Semantic relevance plus a grounded shopping assistant with citation pills, no manual rule tuning | No API-first developer platform - teams writing custom ranking logic in code will need a different tool |
 | [Algolia](https://algolia.com) | Developer-first search API with optional NeuralSearch | Engineering teams that want full API control over ranking and indexing | Usage-based on search requests and records indexed; usage-based; scales with query volume; enterprise tier is opaque | Sub-50ms response times and granular API control | Usage-based pricing produces surprise bills during traffic spikes; relevance scales with engineering hours |
 | [Klevu](https://klevu.com) | AI search and merchandising for Shopify | Shopify brands whose empty pages come from conversational queries a basic engine can't handle | Tiered by store size; pricing quoted privately, not published | AI matching catches long, conversational queries before they go zero-result | Personalization is upsold as a separate module; now a division of Athos Commerce, where feature parity varies across the portfolio |
 | [Constructor](https://constructor.io) | Semantic search plus session-signal personalization across category, browse, and search | Retailers with $50M+ GMV and an internal data team who need discovery across the full site | Revenue-share, no published list price; costs scale with GMV | Real-time product reordering on in-session behavior across the full site, not just the search bar | Revenue-share pricing can scale unpredictably with GMV; weeks-to-months implementation |
@@ -131,7 +131,7 @@ Klevu and Nobi treat natural-language matching as the default - shoppers can des
 
 Pricing transparency mattered more than we expected. Nobi publishes per-search and per-message rates anyone can model in a spreadsheet. Klevu quotes by store size and doesn't list numbers publicly. Algolia publishes a starting tier but NeuralSearch is a separate quote on top of it. Constructor runs revenue-share contracts that scale with GMV - fine if your finance team is comfortable with that, a problem if it isn't.
 
-Implementation time splits the field into hours-to-days versus weeks-to-months. Nobi is a small theme drop-in you can ship in hours. Klevu installs as a Shopify app in similar time. Algolia takes longer because the rule logic is yours to build. Constructor is a multi-month enterprise rollout with a data team on both sides.
+Implementation time splits the field into hours-to-days versus weeks-to-months. Nobi is a small theme drop-in you can ship in minutes. Klevu installs as a Shopify app in days. Algolia takes longer because the rule logic is yours to build. Constructor is a multi-month enterprise rollout with a data team on both sides.
 
 Nobi includes site search and a shopping assistant on one contract. Klevu sells merchandising and recommendations as separate paid modules. Algolia is search-first with everything else built in code. Constructor covers personalization broadly but assumes you have the team to run it.
 
@@ -139,7 +139,7 @@ Nobi includes site search and a shopping assistant on one contract. Klevu sells 
 
 Nobi pairs semantic site search with a conversational shopping assistant on one platform, and both pull answers from the same retrieval layer. A shopper who types "merino base layer for skiing" into the search bar and a shopper who asks "is the heritage merino crew warm enough for skiing" in chat get answered against the same product and policy data - no parallel content set to maintain, no second contract to negotiate. [Lucchese](/customers/lucchese) runs Nobi for search plus a cart assistant and a PDP assistant on Shopify Plus, and has attributed $3.46M in cumulative revenue to the stack with a 33x ROI in year one.
 
-**Best for:** Ecommerce stores whose natural-language queries miss the catalog and want semantic relevance plus a grounded shopping assistant live in hours, not months.
+**Best for:** Ecommerce stores whose natural-language queries miss the catalog and want semantic relevance plus a grounded shopping assistant live in minutes, not months.
 
 **Pricing:** Nobi starts at $29 a month for 500 messages, where a search or a chat question each count as one message. Bigger bundles cost less per message, up to 100,000 messages for $3,749 a month.
 
@@ -188,7 +188,7 @@ Nobi pairs semantic site search with a conversational shopping assistant on one 
 
 ## 3. Klevu
 
-[Klevu](https://klevu.com) brings AI-driven semantic matching to Shopify with a packaged install that goes live in hours. The engine reads your catalog and figures out what shoppers actually mean, so long, conversational queries that would otherwise miss often find real products. A "did you mean" feature handles the typos shoppers reliably produce on product names, colors, and brands. Klevu is now a division of Athos Commerce alongside Searchspring and Intelligent Reach - the three products are still sold separately, with their own contracts and pricing.
+[Klevu](https://klevu.com) brings AI-driven semantic matching to Shopify with a packaged install that goes live in days. The engine reads your catalog and figures out what shoppers actually mean, so long, conversational queries that would otherwise miss often find real products. A "did you mean" feature handles the typos shoppers reliably produce on product names, colors, and brands. Klevu is now a division of Athos Commerce alongside Searchspring and Intelligent Reach - the three products are still sold separately, with their own contracts and pricing.
 
 **Best for:** Shopify brands whose miss reason is conversational queries the default search can't handle, and who want a packaged App Store install rather than a custom build.
 
@@ -232,7 +232,7 @@ Nobi pairs semantic site search with a conversational shopping assistant on one 
 
 Match the tool to the actual job, not the marketing label. Pricing model, install time, and what comes in the box besides search will sort the four faster than any feature checklist.
 
-Pick Nobi when the bottleneck is natural-language queries falling through the catalog and you also want a grounded shopping assistant answering catalog questions on the page. Semantic relevance and chat run on the same retrieval layer, the install is a small theme drop-in that goes live in hours, and the bundle prices are published so finance can model the bill before signing. [Kilte](/customers/kilte) ran an A/B test against Shopify's default search and saw a +21.7% CVR lift on Nobi - the kind of result that argues for trying the relevance layer before rebuilding the rule engine.
+Pick Nobi when the bottleneck is natural-language queries falling through the catalog and you also want a grounded shopping assistant answering catalog questions on the page. Semantic relevance and chat run on the same retrieval layer, the install is a small theme drop-in that goes live in minutes, and the bundle prices are published so finance can model the bill before signing. [Kilte](/customers/kilte) ran an A/B test against Shopify's default search and saw a +21.7% CVR lift on Nobi - the kind of result that argues for trying the relevance layer before rebuilding the rule engine.
 
 Pick Algolia when you have a search engineering team and want to own ranking code end to end. Every rule, synonym, and ranking tweak is yours to write, NeuralSearch adds semantic matching on higher tiers, and the API control is what you're buying. The trade-off is that relevance work scales with engineering hours, not contract size.
 

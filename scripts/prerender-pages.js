@@ -26,6 +26,7 @@ import { UsbCPowerSeo } from "../src/utils/usbCPower.js";
 import { PhoneCaseSeo } from "../src/utils/phoneCaseChecklist.js";
 import { GiftBudgetSeo } from "../src/utils/giftBudget.js";
 import { SearchFromLinkSeo } from "../src/utils/searchFromLink.js";
+import { FaaPowerBankSeo } from "../src/utils/shopNobiFaaPowerBank.js";
 import { ChromebookUpdatesSeo } from "../src/utils/shopNobiChromebookUpdates.js";
 import { SamsungStorefrontSeo } from "../src/utils/shopNobiSamsungStorefront.js";
 import { PuzzleRentOrBuySeo } from "../src/utils/shopNobiPuzzleRentOrBuy.js";
@@ -70,6 +71,7 @@ const PAGES = [
   PhoneCaseSeo,
   GiftBudgetSeo,
   SearchFromLinkSeo,
+  FaaPowerBankSeo,
   ChromebookUpdatesSeo,
   SamsungStorefrontSeo,
   PuzzleRentOrBuySeo,

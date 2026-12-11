@@ -1,6 +1,7 @@
 import React from "react";
 import ShopNobiSearchLinks from "./ShopNobiSearchLinks";
 import { categoryPagePath, describeCategoryPage } from "../../utils/shopNobiCategoryPage";
+import { FaaPowerBankCategory, FaaPowerBankEntry } from "../../utils/shopNobiFaaPowerBank.js";
 import { ChromebookUpdatesCategory, ChromebookUpdatesEntry } from "../../utils/shopNobiChromebookUpdates.js";
 import { searchPagePath } from "../../utils/shopNobiSearchPage";
 
@@ -21,6 +22,9 @@ export default function ShopNobiCategoryPageContent({ category }) {
       </nav>
       <h1 className="mt-4 text-3xl font-semibold">{category.name}</h1>
       <p className="mt-2 max-w-3xl text-black/70 dark:text-white/70">{describeCategoryPage(category.name)}</p>
+      {category.slug === FaaPowerBankCategory && <p className="mt-4 text-sm">
+        <a className="underline underline-offset-2" href={FaaPowerBankEntry}>Check a power bank’s carry-on rating</a>
+      </p>}
       {category.slug === ChromebookUpdatesCategory && <p className="mt-4 text-sm">
         <a className="underline underline-offset-2" href={ChromebookUpdatesEntry}>Check how long a Chromebook gets updates</a>
       </p>}

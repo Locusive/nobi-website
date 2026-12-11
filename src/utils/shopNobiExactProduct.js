@@ -64,6 +64,10 @@ const exactPlacements = new Map([
     source: 'threads', medium: 'place_feed', campaign: 'metlife_clear_bag_20261210',
     event: 'Shop Nobi Threads MetLife Retailer Click',
   }],
+  ['deaacae1-b01d-45be-b77b-9394a6405310', {
+    source: 'facebook', medium: 'public_group_file', campaign: 'desk_grommet_facebook_resource_20261211',
+    event: 'Shop Nobi Facebook Woodworking Files Retailer Click',
+  }],
 ]);
 
 /** Measure a matched placement's direct card click independently of search clicks. */
@@ -71,7 +75,7 @@ export function recordExactPlacementRetailerClick(variantId, browser = globalThi
   const placement = exactPlacements.get(variantId);
   if (!placement) return;
   const tags = new URLSearchParams(browser.location.search);
-  if (tags.get('utm_source') !== placement.source || tags.get('utm_medium') !== placement.medium
+  if (tags.has('nobi_operator_check') || tags.get('utm_source') !== placement.source || tags.get('utm_medium') !== placement.medium
       || tags.get('utm_campaign') !== placement.campaign) return;
   // The campaign-specific name can be read without scanning the raw details JSON.
   sendShopNobiEvent(placement.event, { variantId }, browser);

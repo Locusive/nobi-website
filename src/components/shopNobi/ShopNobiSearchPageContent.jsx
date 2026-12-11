@@ -21,6 +21,8 @@ import { MessengerBagFitSlug } from "../../utils/shopNobiMessengerBagFit.js";
 import { CoffeeUnitPricesSlug } from "../../utils/shopNobiCoffeeUnitPrices.js";
 import ShopNobiLeftHandShears from "./ShopNobiLeftHandShears.jsx";
 import { LeftHandShearsSlug, recordLeftHandShears } from "../../utils/shopNobiLeftHandShears.js";
+import ShopNobiDehumidifierRecall from "./ShopNobiDehumidifierRecall.jsx";
+import { DehumidifierRecallSlug, recordDehumidifierRecall } from "../../utils/shopNobiDehumidifierRecall.js";
 import { HeadphoneFeedCategory, HeadphoneFeedPath } from "../../utils/shopNobiHeadphoneFeed.js";
 import { readShoppingRequest, recordShoppingRequest, shoppingRequestSuggestion, shoppingRequestTopic } from "../../utils/shopNobiShoppingRequest.js";
 import { landingVariant, participatesInLandingExperiment, ProductsFirstVariant, recordLandingSearchSubmit } from "../../utils/shopNobiLandingExperiment";
@@ -56,6 +58,7 @@ export default function ShopNobiSearchPageContent({ page }) {
     recordLandingSearchSubmit(page.slug);
     if (!new FormData(event.currentTarget).get("q")?.trim()) return;
     if (page.slug === LeftHandShearsSlug) recordLeftHandShears("Search Submitted");
+    if (page.slug === DehumidifierRecallSlug) recordDehumidifierRecall("Search Submitted");
     if (page.slug === DormFridgeCategory
         && Object.entries(DormFridgeTags).every(([name, value]) => incomingTrafficTags[name] === value)) {
       sendShopNobiEvent("Shop Nobi Dorm Fridge Search Submitted", {});
@@ -99,6 +102,7 @@ export default function ShopNobiSearchPageContent({ page }) {
         <a className="underline underline-offset-2" href={LandscapeEnergyPath}>Estimate yearly landscape lighting costs</a>
       </p>}
       {page.slug === LeftHandShearsSlug && <ShopNobiLeftHandShears search={search} locationKey={key} />}
+      {page.slug === DehumidifierRecallSlug && <ShopNobiDehumidifierRecall search={search} locationKey={key} />}
       {page.slug === GrinderFitCategory && <ShopNobiGrinderFit products={page.products} search={search} locationKey={key} />}
       {page.slug === MessengerBagFitSlug && page.products.length > 0 && <ShopNobiMessengerBagFit search={search} />}
       {page.slug === GiftSplitSlug && <ShopNobiGiftSplit key={key} items={giftItems} arrival={giftArrival} locationKey={key} />}
@@ -231,6 +235,9 @@ function ProductCard({ product, position, query, slug, landingExperiment, sugges
   const commissionNotice = product.commissionNotice || (product.paidLink ? CommissionNotice : null);
   const handleClick = (event) => {
     if (giftSplitPeople && (event.button === 0 || event.button === 1)) recordGiftSplit('retailer-click', giftSplitPeople);
+    if (slug === DehumidifierRecallSlug && (event.button === 0 || event.button === 1)) {
+      recordDehumidifierRecall("Retailer Selected");
+    }
     handleProductLinkClick(event, { product, position, query, slug, landingExperiment });
   };
 

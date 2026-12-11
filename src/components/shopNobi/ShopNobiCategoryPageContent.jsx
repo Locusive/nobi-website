@@ -4,6 +4,7 @@ import { categoryPagePath, describeCategoryPage } from "../../utils/shopNobiCate
 import { FaaPowerBankCategory, FaaPowerBankEntry } from "../../utils/shopNobiFaaPowerBank.js";
 import { ChromebookUpdatesCategory, ChromebookUpdatesEntry } from "../../utils/shopNobiChromebookUpdates.js";
 import { LeftHandShearsCategory, LeftHandShearsEntry } from "../../utils/shopNobiLeftHandShears.js";
+import { DehumidifierRecallCategory, DehumidifierRecallEntry } from "../../utils/shopNobiDehumidifierRecall.js";
 import { searchPagePath } from "../../utils/shopNobiSearchPage";
 
 /**
@@ -31,6 +32,9 @@ export default function ShopNobiCategoryPageContent({ category }) {
       </p>}
       {category.slug === LeftHandShearsCategory && <p className="mt-4 text-sm">
         <a className="underline underline-offset-2" href={LeftHandShearsEntry}>Find fabric shears with verified left-handed blades</a>
+      </p>}
+      {category.slug === DehumidifierRecallCategory && <p className="mt-4 text-sm">
+        <a className="underline underline-offset-2" href={DehumidifierRecallEntry}>Check a model against the 2023 Gree dehumidifier recall</a>
       </p>}
       <JewelryComparison rows={category.jewelryComparisons ?? []} />
       <Subcategories subcategories={category.subcategories ?? []} />

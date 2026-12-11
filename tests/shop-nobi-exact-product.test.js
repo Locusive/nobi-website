@@ -85,3 +85,32 @@ test('records a Threads venue retailer click only for the exact item and campaig
   assert.equal(calls[0].details.variantId, variantId);
   assert.equal(calls[0].details.utm_medium, 'place_feed');
 });
+
+test('attributes a woodworking file retailer click only to its exact campaign and variant', () => {
+  const variantId = 'deaacae1-b01d-45be-b77b-9394a6405310';
+  const location = new URL(`https://nobi.ai/shop/item/${variantId}`);
+  location.search = 'utm_source=facebook&utm_medium=public_group_file&utm_campaign=desk_grommet_facebook_resource_20261211';
+  const eventList = [];
+  const browser = {
+    location,
+    document: { referrer: 'https://www.facebook.com/' },
+    localStorage: { getItem() { return null; } },
+    navigator: { userAgent: 'Mozilla/5.0 Firefox/146.0', sendBeacon(url, body) {
+      eventList.push(JSON.parse(body));
+      return true;
+    } },
+  };
+  const operatorLocation = new URL(location);
+  operatorLocation.searchParams.set('nobi_operator_check', '1');
+  const otherCampaignLocation = new URL(location);
+  otherCampaignLocation.searchParams.set('utm_campaign', 'hometalk_desk_grommet_gauge_20261211');
+  recordExactPlacementRetailerClick(id, browser);
+  recordExactPlacementRetailerClick(variantId, { ...browser, location: operatorLocation });
+  recordExactPlacementRetailerClick(variantId, { ...browser, location: otherCampaignLocation });
+  assert.equal(eventList.length, 0);
+  recordExactPlacementRetailerClick(variantId, browser);
+  assert.equal(eventList.length, 1);
+  assert.equal(eventList[0].name, 'Shop Nobi Facebook Woodworking Files Retailer Click');
+  assert.equal(eventList[0].details.variantId, variantId);
+  assert.equal(eventList[0].details.utm_medium, 'public_group_file');
+});

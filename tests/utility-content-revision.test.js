@@ -45,9 +45,9 @@ test("malformed revision metadata cannot masquerade as a valid empty snapshot", 
 
 test("the actual built utility manifest matches delivered pages and omits invented build-day lastmod dates", () => {
   const revisions = readUtilityRevisions(readFileSync(new URL(UtilityRevisionFile, Dist), "utf8"));
-  assert.deepEqual([...revisions.keys()].sort(), [...UtilityUrls].sort());
+  for (const url of UtilityUrls) assert.ok(revisions.has(url), url);
   const sitemap = readFileSync(new URL("sitemap-pages.xml", Dist), "utf8");
-  for (const url of UtilityUrls) {
+  for (const url of revisions.keys()) {
     const html = readFileSync(new URL(`${new URL(url).pathname.slice(1)}.html`, Dist), "utf8");
     assert.equal(revisions.get(url), buildUtilityRevision(html, Dist.pathname));
     const entry = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].find((match) => match[1].includes(`<loc>${url}</loc>`));

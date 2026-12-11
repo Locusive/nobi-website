@@ -22,6 +22,8 @@ const RefreshHourUtc = 11;
 /** How long the last good copy is kept for when the API cannot answer. */
 const StaleCopySeconds = 30 * 24 * 60 * 60;
 const PageShellPath = '/shop-nobi-page-shell.txt';
+const CableManagementSlug = 'cable-management';
+const BuildModuleSource = /<script\b[^>]*\bsrc=["'](\/assets\/[^"'<>]+\.js)["']/i;
 const BrowserCacheControl = 'public, max-age=300';
 const LayoutVersions = new Map([
   [CoffeeUnitPricesSlug, 'coffee-unit-price-v1'],
@@ -76,6 +78,11 @@ function readLinkedPages(page) {
   return Array.isArray(page.linkedPages) ? [page, ...page.linkedPages] : null;
 }
 
+async function readPageShell(assets, request) {
+  const response = await assets.fetch(request);
+  return response.ok ? response.text() : null;
+}
+
 /** A cached copy, with the browser's caching rule, and no body for a HEAD request. */
 function serveCopy(copy, method) {
   const headers = new Headers(copy.headers);
@@ -116,32 +123,40 @@ export async function onRequest(context, apiFetch = fetch, now = () => new Date(
   const canonicalKey = `${url.origin}/shop/s/${slug}`;
   // Existing edge copies can predate the new controls on these pages.
   const layout = LayoutVersions.get(slug) ?? (shoppingRequestTopic(slug) ? 'shopping-request-v1' : null);
-  const freshKey = layout ? `${canonicalKey}?layout=${layout}` : canonicalKey;
-  const staleKey = `${canonicalKey}?last-good-copy`;
-  const fresh = await cache.match(freshKey);
+  // The cable-management grid needs the deployed JavaScript chunks. A cached HTML copy from
+  // another build can reference removed chunks, leaving only the assistant greeting.
+  const needsCurrentShell = slug === CableManagementSlug;
+  const shellRequest = new Request(new URL(PageShellPath, request.url));
+  const currentShell = needsCurrentShell ? await readPageShell(context.env.ASSETS, shellRequest) : null;
+  const buildModule = currentShell?.match(BuildModuleSource)?.[1];
+  const canCache = !needsCurrentShell || Boolean(buildModule);
+  const buildKey = buildModule ? `build=${encodeURIComponent(buildModule)}` : '';
+  const revision = [layout && `layout=${layout}`, buildKey].filter(Boolean).join('&');
+  const freshKey = revision ? `${canonicalKey}?${revision}` : canonicalKey;
+  const staleKey = `${canonicalKey}?last-good-copy${buildKey ? `&${buildKey}` : ''}`;
+  const fresh = canCache ? await cache.match(freshKey) : null;
   if (fresh) return serveCopy(fresh, request.method);
 
   const answer = await readApi(`/v1/shop/page/${slug}`, apiFetch);
   if (answer.status === 410) return Response.redirect(new URL(retiredPageTarget(answer), Origin).href, 301);
   if (answer.status === 404) return context.next();
-  const stale = answer.status === 200 ? null : await cache.match(staleKey);
+  const stale = answer.status === 200 || !canCache ? null : await cache.match(staleKey);
   if (stale) return serveCopy(stale, request.method);
   if (answer.status !== 200) return context.next();
 
   const currentTime = now();
   const waitUntil = (promise) => context.waitUntil?.(promise);
   const livePages = readLinkedPages(answer.body);
-  const [pageLinks, shellResponse] = await Promise.all([
+  const [pageLinks, shell] = await Promise.all([
     readPageLinks(context.env.ASSETS, request.url, slug),
-    context.env.ASSETS.fetch(new Request(new URL(PageShellPath, request.url))),
+    needsCurrentShell ? currentShell : readPageShell(context.env.ASSETS, shellRequest),
   ]);
-  const shell = shellResponse.ok ? await shellResponse.text() : null;
   const html = shell ? drawPage(answer.body, livePages ?? [answer.body], pageLinks, shell) : null;
   if (!html) return context.next();
 
   const headers = { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff' };
   // A page built without its linked pages has fewer links, so it is served but not kept.
-  if (livePages) {
+  if (livePages && canCache) {
     waitUntil(cache.put(freshKey, new Response(html, {
       headers: { ...headers, 'Cache-Control': `public, max-age=${secondsUntilNextRefresh(currentTime)}` },
     })));

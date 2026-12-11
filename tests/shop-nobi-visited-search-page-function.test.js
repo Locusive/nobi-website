@@ -117,6 +117,48 @@ test("shopping request categories bypass old edge copies and reuse the new layou
   }
 });
 
+test("cable management refreshes its campaign landing when the deployment changes", async () => {
+  const cache = memoryCache();
+  const slug = "cable-management";
+  const path = `/shop/s/${slug}`;
+  const canonicalUrl = `https://nobi.ai${path}`;
+  const apiPath = `/v1/shop/page/${slug}`;
+  await cache.put(canonicalUrl, new Response("old unversioned HTML"));
+  await cache.put(`${canonicalUrl}?last-good-copy`, new Response("old unversioned fallback"));
+
+  function campaignVisit(module) {
+    const context = visit(path);
+    context.request = new Request(`${canonicalUrl}?utm_source=hometalk&utm_medium=workshop_project`);
+    context.env.ASSETS.fetch = async (request) => new URL(request.url).pathname === "/shop-nobi-page-shell.txt"
+      ? new Response(Shell.replace("</head>", `<script type="module" src="/assets/${module}"></script></head>`))
+      : Response.json({});
+    return context;
+  }
+
+  const live = api({ [apiPath]: {
+    status: 200, body: { ...Page, slug, title: "Cable Management" },
+  } });
+  const previousBuild = campaignVisit("index-first.js");
+  await onRequest(previousBuild, live.apiFetch, () => Morning, cache);
+  await previousBuild.settle();
+
+  const unavailable = api({});
+  const earlyCurrentBuild = campaignVisit("index-second.js");
+  assert.equal(await (await onRequest(earlyCurrentBuild, unavailable.apiFetch, () => Morning, cache)).text(), "build file");
+
+  const currentBuild = campaignVisit("index-second.js");
+  assert.match(await (await onRequest(currentBuild, live.apiFetch, () => Morning, cache)).text(), /index-second\.js/);
+  await currentBuild.settle();
+
+  const cached = await onRequest(campaignVisit("index-second.js"), unavailable.apiFetch, () => Morning, cache);
+  const html = await cached.text();
+  assert.match(html, /index-second\.js/);
+  assert.match(html, /Cable Management/);
+  assert.doesNotMatch(html, /index-first\.js/);
+  assert.deepEqual(live.asked, [apiPath, apiPath]);
+  assert.deepEqual(unavailable.asked, [apiPath]);
+});
+
 test("the backpack handoff serves a current shell and shares one cache key across campaign URLs", async () => {
   const cache = memoryCache();
   const path = "/shop/s/laptop-backpacks";

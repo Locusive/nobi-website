@@ -7,6 +7,7 @@ import { MessengerBagFitSlug } from '../../../src/utils/shopNobiMessengerBagFit.
 import { LandscapeEnergyEntrySlug } from "../../../src/utils/shopNobiLandscapeEnergy.js";
 import { GrinderFitCategory } from '../../../src/utils/shopNobiGrinderFit.js';
 import { SamsungStorefrontCategory } from "../../../src/utils/shopNobiSamsungStorefront.js";
+import { DehumidifierRecallSlug } from '../../../src/utils/shopNobiDehumidifierRecall.js';
 import { PuzzleRentOrBuyCategory } from "../../../src/utils/shopNobiPuzzleRentOrBuy.js";
 import { DormFridgeCategory } from "../../../src/utils/shopNobiDormFridgePolicy.js";
 import { HeadphoneFeedCategory } from '../../../src/utils/shopNobiHeadphoneFeed.js';
@@ -31,6 +32,7 @@ const LayoutVersions = new Map([
   [LandscapeEnergyEntrySlug, "landscape-energy-v1"],
   [GrinderFitCategory, 'grinder-fit-v1'],
   [DormFridgeCategory, 'dorm-fridge-policy-v1'],
+  [DehumidifierRecallSlug, 'cpsc-dehumidifier-recall-v1'],
   [SamsungStorefrontCategory, 'samsung-storefront-v1'],
   [PuzzleRentOrBuyCategory, 'puzzle-rent-or-buy-v1'],
 ]);

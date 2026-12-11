@@ -16,8 +16,7 @@ import { grinderFitArrivalSource } from '../utils/shopNobiGrinderFit.js';
 import { isHeadphoneFeedArrival } from '../utils/shopNobiHeadphoneFeed.js';
 import { ShoppingRequestRecommendation } from '../components/shopNobi/ShopNobiShoppingRequest.jsx';
 import { readShoppingRequest, recordShoppingRequest, withinShoppingRequestBudget } from '../utils/shopNobiShoppingRequest.js';
-import { SaveExactProduct } from '../components/shopNobi/ShopNobiRememberProduct.jsx';
-import { isRememberedProductArrival, isRememberProductVariant, readRememberedProduct, recordRememberProduct } from '../utils/shopNobiRememberProduct';
+import { isRememberedProductArrival, readRememberedProduct, recordRememberProduct } from '../utils/shopNobiRememberProduct';
 import { downloadPriceRecheck, isPriceRecheckReturn, PriceRecheckVariantId, recordPriceRecheckRetailerClick } from '../utils/shopNobiCalendarReminder.js';
 import '../components/home/homepage.css';
 
@@ -160,7 +159,6 @@ export default function ShopExactProductPage() {
             {requestReply && loadedCard && <p className="mt-5 text-sm">
               A friend sent this suggestion for your {requestReply.topic} request.
             </p>}
-            {isRememberProductVariant(exactVariant) && <SaveExactProduct variantId={exactVariant} />}
             {loadedCard && exactVariant === PriceRecheckVariantId && !isCalendarReturn
               && canonicalVariantId(loadedCard.id) === PriceRecheckVariantId && <div className="mt-5">
                 <button type="button" className="underline" onClick={() => downloadPriceRecheck()}>Download a calendar reminder</button>

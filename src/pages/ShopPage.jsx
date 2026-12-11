@@ -1,17 +1,9 @@
 // src/pages/ShopPage.jsx
-import { RememberedProductEntry } from "../components/shopNobi/ShopNobiRememberProduct.jsx";
-import { PackingListPath } from "../utils/shopNobiPackingList.js";
-import { HolidayReturnsPath } from "../utils/shopNobiHolidayReturns.js";
-import { LocalPickupPath } from "../utils/shopNobiLocalPickup.js";
-import { RetailerCartEntry } from "../utils/shopNobiRetailerCart.js";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { LiveSearchAnchor, watchLandingOutcomes } from "../utils/shopNobiLandingExperiment";
 import { watchSearchFromLinkOutcomes } from "../utils/searchFromLink.js";
-import { SpanishCatalogSeo } from "../utils/shopNobiSpanishCatalog.js";
-import { shippingCountryEntryPath } from "../utils/shopNobiShippingCountry.js";
 import { peerChoiceCategorySlug, PeerChoiceSeo } from "../utils/shopNobiPeerChoice.js";
 import { DreoFilterMatchSeo } from "../utils/shopNobiDreoFilterMatch.js";
-import { focusRootSearch, rootSearchVariant, watchRootSearch } from "../utils/shopNobiRootSearchCta";
 import { isRecordedDemoLanding, startRecordedDemo, watchRecordedDemoOutcomes } from "../utils/shopNobiRecordedDemo.js";
 import { useLocation } from "react-router-dom";
 import ShopNobiProductPageContent from "../components/shopNobi/ShopNobiProductPageContent";
@@ -52,8 +44,6 @@ export default function ShopPage({ prebuiltContent: builtContent = null }) {
   const liveResultsHaveDrawn = useLiveResultsHaveDrawn();
   const { pathname, search } = useLocation();
   const isRecordedDemo = isRecordedDemoLanding(pathname, search);
-  const isEmptyRoot = pathname.replace(/\/$/, "") === "/shop" && !new URLSearchParams(search).has("q") && !isRecordedDemo;
-  const [rootVariant, setRootVariant] = useState(null);
   const embeddedContent = useMemo(() => readEmbeddedPrebuiltContent(pathname), [pathname]);
   const originalContent = builtContent || embeddedContent;
   const [offerClock, setOfferClock] = useState(Date.now);
@@ -73,12 +63,6 @@ export default function ShopPage({ prebuiltContent: builtContent = null }) {
     if (isRecordedDemo) startRecordedDemo();
     return watchRecordedDemoOutcomes();
   }, [isRecordedDemo, search]);
-  useEffect(() => {
-    if (!isEmptyRoot) return undefined;
-    const variant = rootSearchVariant();
-    setRootVariant(variant);
-    return watchRootSearch(variant);
-  }, [isEmptyRoot]);
   const place = choosePrebuiltContentPlace(prebuiltContent?.kind, { assistantHasMounted, liveResultsHaveDrawn });
 
   useSEO(prebuiltContent ? buildPrebuiltContentSeo(prebuiltContent) : ShopNobiPageSeo);
@@ -90,24 +74,7 @@ export default function ShopPage({ prebuiltContent: builtContent = null }) {
       </header>
       {place === PrebuiltContentPlace.AboveSearch && <PrebuiltContent content={prebuiltContent} />}
       {isRecordedDemo && <RecordedSearchDemo />}
-      {isEmptyRoot && rootVariant === "nudge" && !liveResultsHaveDrawn && (
-        <div className="shop-nobi-root-search-nudge">
-          <p>Have a budget or a must-have? Describe it in your search.</p>
-          <a href={`#${LiveSearchAnchor}`} onClick={event => focusRootSearch(event, rootVariant)}>Start a specific search ↓</a>
-        </div>
-      )}
       <div id={LiveSearchAnchor} ref={slotRef} className={prebuiltContent?.kind === PrebuiltContentKind.CategoryPage && place === PrebuiltContentPlace.BelowSearch ? CategorySearchClass : undefined} />
-      {isEmptyRoot && <RememberedProductEntry />}
-      {isEmptyRoot && !liveResultsHaveDrawn && <p className="mx-auto max-w-6xl px-4 py-3 text-sm text-black dark:text-white">
-        <a className="underline" href="/tools/search-from-link#package-barcode-check">Check a LEGO package barcode</a>
-        <a className="ml-5 inline-block underline" href={PackingListPath}>Shop from a travel packing list</a>
-        <a className="ml-5 inline-block underline" href={HolidayReturnsPath}>Compare holiday return dates</a>
-        <a className="ml-5 inline-block underline" href={LocalPickupPath}>SodaStream pickup near Philadelphia</a>
-        <a className="ml-5 inline-block underline" href={RetailerCartEntry}>Look up items from a shared cart</a>
-        <a className="ml-5 inline-block underline" href={shippingCountryEntryPath}>Canada and U.S. store links</a>
-        <a className="ml-5 inline-block underline" href="/shop-category-jump">Add a Firefox category shortcut</a>
-        <a className="ml-5 underline" lang="es" href={SpanishCatalogSeo.path}>Explorar en español</a>
-      </p>}
       {prebuiltContent?.kind === PrebuiltContentKind.SearchPage && prebuiltContent.data.slug === "audio-components" && <div className="mx-auto max-w-6xl px-4 pb-8 text-black dark:text-white"><AudioBuyingGuide /></div>}
       {prebuiltContent?.kind === PrebuiltContentKind.SearchPage && prebuiltContent.data.slug === "duvet-covers" && <p className="mx-auto max-w-6xl px-4 pb-8 text-black dark:text-white"><a className="underline" href="/tools/duvet-cover-size">Compare cover and insert dimensions</a> before choosing an exact size.</p>}
       {prebuiltContent?.kind === PrebuiltContentKind.SearchPage && prebuiltContent.data.slug === peerChoiceCategorySlug && <p className="mx-auto max-w-6xl px-4 pb-8 text-black dark:text-white"><a className="underline" href={PeerChoiceSeo.path}>Ask a friend to choose between two JBL headphones</a></p>}

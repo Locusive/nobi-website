@@ -3,6 +3,7 @@ import ShopNobiSearchLinks from "./ShopNobiSearchLinks";
 import { categoryPagePath, describeCategoryPage } from "../../utils/shopNobiCategoryPage";
 import { FaaPowerBankCategory, FaaPowerBankEntry } from "../../utils/shopNobiFaaPowerBank.js";
 import { ChromebookUpdatesCategory, ChromebookUpdatesEntry } from "../../utils/shopNobiChromebookUpdates.js";
+import { LeftHandShearsCategory, LeftHandShearsEntry } from "../../utils/shopNobiLeftHandShears.js";
 import { searchPagePath } from "../../utils/shopNobiSearchPage";
 
 /**
@@ -27,6 +28,9 @@ export default function ShopNobiCategoryPageContent({ category }) {
       </p>}
       {category.slug === ChromebookUpdatesCategory && <p className="mt-4 text-sm">
         <a className="underline underline-offset-2" href={ChromebookUpdatesEntry}>Check how long a Chromebook gets updates</a>
+      </p>}
+      {category.slug === LeftHandShearsCategory && <p className="mt-4 text-sm">
+        <a className="underline underline-offset-2" href={LeftHandShearsEntry}>Find fabric shears with verified left-handed blades</a>
       </p>}
       <JewelryComparison rows={category.jewelryComparisons ?? []} />
       <Subcategories subcategories={category.subcategories ?? []} />

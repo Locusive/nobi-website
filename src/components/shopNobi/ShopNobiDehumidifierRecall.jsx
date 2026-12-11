@@ -50,7 +50,7 @@ export default function ShopNobiDehumidifierRecall({ locationKey, search }) {
         {result && <p>This model appears in the notice. {result.dateCode
           ? 'For this model, the notice specifies date code ' + result.dateCode + '.'
           : 'The notice covers units manufactured from January 2011 through February 2014.'}
-          {' '}Follow the CPSC’s instructions for recalled units.</p>}
+          {' '}Confirm your unit against the official notice. If it is recalled, the CPSC says to stop using it, unplug it and contact Gree for a refund.</p>}
         {result === null && <p>No match in this notice. The CPSC’s full dehumidifier list covers other notices and models.</p>}
       </div>
       <p className="mt-3 text-sm">

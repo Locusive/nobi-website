@@ -10,6 +10,7 @@ import { SamsungStorefrontCategory } from "../../../src/utils/shopNobiSamsungSto
 import { PuzzleRentOrBuyCategory } from "../../../src/utils/shopNobiPuzzleRentOrBuy.js";
 import { DormFridgeCategory } from "../../../src/utils/shopNobiDormFridgePolicy.js";
 import { HeadphoneFeedCategory } from '../../../src/utils/shopNobiHeadphoneFeed.js';
+import { LeftHandShearsSlug } from '../../../src/utils/shopNobiLeftHandShears.js';
 
 const Origin = 'https://nobi.ai';
 const ApiOrigin = 'https://api.nobi.ai';
@@ -23,6 +24,7 @@ const PageShellPath = '/shop-nobi-page-shell.txt';
 const BrowserCacheControl = 'public, max-age=300';
 const LayoutVersions = new Map([
   [CoffeeUnitPricesSlug, 'coffee-unit-price-v1'],
+  [LeftHandShearsSlug, 'left-hand-shears-v1'],
   [GiftSplitSlug, 'gift-split-v1'],
   [MessengerBagFitSlug, 'messenger-bag-fit-v1'],
   [HeadphoneFeedCategory, 'headphone-rss-condition-compare-v2'],

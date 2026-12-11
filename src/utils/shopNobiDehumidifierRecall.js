@@ -21,9 +21,9 @@ const modelsByBrand = {
     'ADEW70LRL1',
   ],
   SoleusAir: [
-    'GL-DEH-45F-2 Q3', 'GL-DEH-70EIP-6 L3', 'GL-DEH-70F-2 L3', 'GM-DEH-30M-1 Q3',
-    'GM-DEH-45-1 Q3', 'GM-DEH-70-1 L3', 'SG-DEH-25-4', 'SG-DEH-30E-1 Q3',
-    'SG-DEH-45E-1 Q3', 'SG-DEH-70E-1 L3', 'SG-DEH-70E-2 L3',
+    'GL-DEH-45F-2Q3', 'GL-DEH-70EIP-6L3', 'GL-DEH-70F-2L3', 'GM-DEH-30M-1Q3',
+    'GM-DEH-45-1Q3', 'GM-DEH-70-1L3', 'SG-DEH-25-4', 'SG-DEH-30E-1Q3',
+    'SG-DEH-45E-1Q3', 'SG-DEH-70E-1L3', 'SG-DEH-70E-2L3',
   ],
   Seabreeze: [
     'DH470SB',
@@ -43,8 +43,10 @@ export const DehumidifierRecallEntry = '/shop/s/' + DehumidifierRecallSlug + '?'
 export function matchDehumidifierRecallModel(brand, model) {
   if (!Object.hasOwn(modelsByBrand, brand) || typeof model !== 'string') return null;
   const label = model.trim().toUpperCase().replace(/\s+/g, ' ');
-  if (!modelsByBrand[brand].includes(label)) return null;
-  const dateCode = brand === 'GE' && label === 'ADER50LSL1' ? '01/14' : null;
+  // CPSC shows SoleusAir suffixes both with and without a separating space.
+  const modelNumber = brand === 'SoleusAir' ? label.replace(/ ([LQ]3)$/, '$1') : label;
+  if (!modelsByBrand[brand].includes(modelNumber)) return null;
+  const dateCode = brand === 'GE' && modelNumber === 'ADER50LSL1' ? '01/14' : null;
   return { dateCode };
 }
 

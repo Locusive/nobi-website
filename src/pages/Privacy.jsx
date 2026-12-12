@@ -14,7 +14,7 @@ const Privacy = () => {
     {/* Page Heading and Intro */}
     <h1 className="text-3xl font-bold mb-4">Privacy Policy</h1>
     <p className="text-sm text-gray-500 mb-8">
-      Effective November&nbsp;10,&nbsp;2026. This Privacy Policy explains how Nobi
+      Effective December&nbsp;12,&nbsp;2026. This Privacy Policy explains how Nobi
       collects, uses, and shares information.  If you have questions, email{" "}
       <a href="mailto:privacy@nobi.ai" className="text-blue-600 underline">
         privacy@nobi.ai
@@ -55,7 +55,10 @@ const Privacy = () => {
         <li>
           <strong>Commerce & Usage Data</strong> — queries, clicks, viewed
           items, conversation logs, device/browser info, IP address, timestamps,
-          and interactions with our widgets or APIs. This includes intent signals
+          and interactions with our widgets or APIs. This includes the searches
+          and messages that shoppers and other visitors send to a Nobi assistant
+          on a merchant’s site, and the answers and products the assistant shows
+          them. It also includes intent signals
           you voluntarily express through interactive components on our site
           (for example, clicking a button on a blog post to indicate where you
           are in your buying journey). These signals are stored on your visitor
@@ -68,16 +71,18 @@ const Privacy = () => {
           reliable and secure.
         </li>
         <li>
-          <strong>Customer Content</strong> — catalogue data or end‑user inputs
-          that our brand customers send to Nobi to power the Service.
+          <strong>Customer Content</strong> — catalogue data, site content and
+          other data that our brand customers send to Nobi to power the
+          Service. Messages that visitors send to a Nobi assistant are Commerce
+          & Usage Data, not Customer Content.
         </li>
         <li>
           <strong>Onboarding Data</strong> — when you create a self-service
           account, we automatically detect your website platform, scan publicly
           available pages (such as FAQ, shipping, and returns pages) to
           populate your knowledge base, and import your product catalogue. This
-          data is used solely to provide the Service and is subject to the same
-          protections as other Customer Content.
+          data is Customer Content and we use it as described for Customer
+          Content.
         </li>
         <li>
           <strong>Merchant-Supplied Visitor Context</strong> — merchants may
@@ -85,8 +90,9 @@ const Privacy = () => {
           to supply free-form context strings describing a site visitor's
           situation or intent (for example, "visitor indicated they are actively
           evaluating tools"). This data is treated as Customer Content, stored
-          on the visitor's profile, and used solely to personalize that
-          visitor's assistant experience. Merchants are responsible for ensuring
+          on the visitor's profile, and used to personalize that visitor's
+          assistant experience and as described for Customer Content. Merchants
+          are responsible for ensuring
           they have appropriate consent from their visitors before supplying
           this context.
         </li>
@@ -98,6 +104,16 @@ const Privacy = () => {
       <h2 className="text-2xl font-semibold mb-2">How We Use Information</h2>
       <ul className="list-disc list-inside space-y-2">
         <li>Provide, operate and improve the Service;</li>
+        <li>
+          Develop, train, fine-tune, evaluate and benchmark our own machine
+          learning and artificial intelligence models, using Customer Content
+          and Commerce & Usage Data from merchant assistants, Shop Nobi and our
+          AI connectors;
+        </li>
+        <li>
+          Create aggregated or de-identified information that does not identify
+          you, which we may use for any purpose;
+        </li>
         <li>
           Personalize results and measure performance (e.g., click‑through rate,
           average order value, conversion);
@@ -119,8 +135,8 @@ const Privacy = () => {
           <strong>Performance of a contract</strong> with you;
         </li>
         <li>
-          <strong>Legitimate interests</strong> (e.g. improving the Service and
-          ensuring security);
+          <strong>Legitimate interests</strong> (e.g. improving the Service,
+          training and evaluating our models, and ensuring security);
         </li>
         <li>
           <strong>Consent</strong> (where required);
@@ -129,6 +145,26 @@ const Privacy = () => {
           <strong>Compliance with legal obligations</strong>.
         </li>
       </ul>
+    </section>
+
+    {/* Retention */}
+    <section className="mb-10">
+      <h2 className="text-2xl font-semibold mb-2">How Long We Keep Information</h2>
+      <p className="mb-4">
+        We keep information for as long as we have a business use for it,
+        including to train and evaluate our own models, or for as long as the
+        law requires. Ending a subscription, not paying, or closing or deleting
+        a merchant account does not by itself delete Customer Content or
+        Commerce & Usage Data, and we may keep and use them as our{" "}
+        <a href="/terms" className="text-blue-600 underline">Terms of Service</a>{" "}
+        describe.
+      </p>
+      <p className="mb-4">
+        When you use a legal right to have your personal information deleted,
+        we delete it or de-identify it so that it no longer identifies you, and
+        we may keep and use the de-identified version. A merchant that signs a
+        separate agreement with Nobi can agree to different terms for its data.
+      </p>
     </section>
 
     {/* How We Share Information */}
@@ -221,8 +257,8 @@ const Privacy = () => {
       <p className="mb-4">
         We use connector information to find products, answer questions,
         continue conversations, deliver requested support, measure usage and
-        product clicks, evaluate and improve search and answer quality, and
-        detect abuse and troubleshoot errors. Nobi personnel and service
+        product clicks, evaluate and improve search and answer quality, train
+        and evaluate our own models, and detect abuse and troubleshoot errors. Nobi personnel and service
         providers supporting hosting, databases, analytics, AI processing and
         email delivery process information for these purposes. AI providers
         process the search or question content needed to produce results and
@@ -406,6 +442,17 @@ const Privacy = () => {
           privacy@nobi.ai
         </a>{" "}
         and we will delete it.
+      </p>
+    </section>
+
+    {/* Changes */}
+    <section className="mb-10">
+      <h2 className="text-2xl font-semibold mb-2">Changes to This Policy</h2>
+      <p className="mb-4">
+        We may update this Privacy Policy from time to time. We will post the
+        updated policy on this page and change the effective date at the top.
+        If a change is material, we will also give reasonable notice, for
+        example by email to merchant account holders or a notice on our site.
       </p>
     </section>
 

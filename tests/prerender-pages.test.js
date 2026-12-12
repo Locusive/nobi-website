@@ -246,6 +246,32 @@ test("the terms let agents search through our connector and forbid keeping the r
   }
 });
 
+test("the terms and privacy policy let us keep data and train models on it after a customer leaves, unless a signed Order says otherwise", () => {
+  const terms = bodyText(readPage("terms.html"));
+  const privacy = bodyText(readPage("privacy.html"));
+  for (const clause of [
+    "perpetual and irrevocable license",
+    "train, fine-tune, evaluate and benchmark our own machine learning",
+    "after you stop paying",
+    "after your account is closed or deleted",
+    "Usage Data includes the searches and messages that shoppers and other visitors send to a Nobi assistant on your site",
+    "Customer Content and its license in Section 5",
+    "If an Order conflicts with these Terms, the Order controls",
+  ]) {
+    assert.ok(terms.includes(clause), `The terms say: ${clause}`);
+  }
+  for (const clause of [
+    "Messages that visitors send to a Nobi assistant are Commerce &amp; Usage Data, not Customer Content",
+    "Develop, train, fine-tune, evaluate and benchmark our own machine learning",
+    "does not by itself delete Customer Content or Commerce &amp; Usage Data",
+    "we may keep and use the de-identified version",
+    "Changes to This Policy",
+  ]) {
+    assert.ok(privacy.includes(clause), `The privacy policy says: ${clause}`);
+  }
+  assert.ok(!privacy.includes("end‑user inputs"), "shopper messages are no longer called Customer Content");
+});
+
 test("the terms allow an agent only for a person looking for a product, and let us block anyone for any reason", () => {
   const terms = bodyText(readPage("terms.html"));
   for (const rule of [

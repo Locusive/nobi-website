@@ -5,7 +5,7 @@ import PageLayout from "../components/PageLayout";
 
 const LEGAL_NAME = "Locusive, Inc. d/b/a Nobi";
 const SHORT_NAME = "Nobi";
-const EFFECTIVE = "December 1, 2026";
+const EFFECTIVE = "December 12, 2026";
 const CONTACT = "legal@nobi.ai";
 
 export default function Terms() {
@@ -155,9 +155,18 @@ export default function Terms() {
           <h2 id="customer-data">5) Customer Content & Data</h2>
           <p>
             You retain all rights to content and data you submit to the Service (“<strong>Customer
-            Content</strong>”). You grant {SHORT_NAME} a worldwide, non-exclusive, royalty-free license to host,
-            process, transmit, and display Customer Content solely to provide and improve the Service
-            and as otherwise permitted by our Privacy Policy or by you in writing.
+            Content</strong>”). You grant {SHORT_NAME} a worldwide, non-exclusive, royalty-free,
+            perpetual and irrevocable license to host, copy, process, transmit, display, analyze and
+            create derivative works of Customer Content to provide and improve the Service, and to
+            develop, train, fine-tune, evaluate and benchmark our own machine learning and artificial
+            intelligence models, systems and datasets. We may also use Customer Content as our Privacy
+            Policy describes or as you permit in writing.
+          </p>
+          <p>
+            This license continues after your subscription ends, after you stop paying, after either
+            party terminates these Terms and after your account is closed or deleted. We may keep
+            Customer Content after any of these events and keep using it as this section allows. If an
+            Order limits how we keep or use your Customer Content, the Order controls (see Section 24).
           </p>
           <p>
             You represent and warrant that you have all necessary rights in Customer Content and that
@@ -174,7 +183,9 @@ export default function Terms() {
           <p>
             We record how the Service is used: the searches and messages sent to it, the products and
             pages shown and clicked, the requests agents make, device and connection details, and
-            events describing what happened (“<strong>Usage Data</strong>”). Our Privacy Policy explains
+            events describing what happened (“<strong>Usage Data</strong>”). Usage Data includes the
+            searches and messages that shoppers and other visitors send to a Nobi assistant on your
+            site, and the answers and products the assistant shows them. Our Privacy Policy explains
             what we collect and how we handle personal data.
           </p>
           <p>
@@ -187,10 +198,12 @@ export default function Terms() {
             shown and the links they follow.
           </p>
           <p>
-            Customer Content is different: Section 5 governs it, and we use it to provide and improve
-            the Service as that section describes. We may also use information about use of the Service
-            that is aggregated or de-identified, and that does not identify you, a shopper or a store,
-            for any purpose.
+            We may keep Usage Data after your subscription ends, after you stop paying, after either
+            party terminates these Terms and after your account is closed or deleted, and keep using
+            it as this section allows. Section 5 governs Customer Content, including the visitor
+            context you send through <code>addVisitorContext()</code>. We may also use information
+            about use of the Service that is aggregated or de-identified, and that does not identify
+            you, a shopper or a store, for any purpose.
           </p>
 
           <h2 id="fees">7) Fees, Renewals, Trials & Taxes</h2>
@@ -266,7 +279,16 @@ export default function Terms() {
             These Terms remain in effect while you use the Service. Either party may terminate for
             material breach if the breach is not cured within 30 days of written notice. Upon
             termination, your right to access the Service ends. Sections that by their nature should
-            survive (e.g., confidentiality, IP, usage data, disclaimers, limitations) will survive.
+            survive (e.g., Customer Content and its license in Section 5, Usage Data and model training
+            in Section 6, confidentiality, IP, disclaimers, limitations) will survive.
+          </p>
+          <p>
+            Ending a subscription, not paying, terminating these Terms or closing or deleting an
+            account does not end our rights under Sections 5 and 6. We may keep Customer Content and
+            Usage Data after any of these events and keep using them, including to train and evaluate
+            our own models. When a law gives a person the right to have their personal data deleted
+            and they use that right, we will delete that personal data or de-identify it so that it no
+            longer identifies them, and we may keep and use the de-identified version.
           </p>
           <p>
             We may limit, slow, suspend or block your access to the Service, in whole or in part and
@@ -388,6 +410,12 @@ export default function Terms() {
             is unenforceable, it will be modified to enforceable scope; the remainder stays in effect.
             These Terms (and any Order) are the entire agreement between the parties regarding the
             Service and supersede any prior or contemporaneous agreements.
+          </p>
+          <p>
+            An “<strong>Order</strong>” is an order form, statement of work, data processing agreement
+            or other written agreement about the Service that you and {SHORT_NAME} both sign. If an
+            Order conflicts with these Terms, the Order controls for that conflict. This includes an
+            Order that limits how we keep your data or use it to train models.
           </p>
 
           <h2 id="shop-nobi">25) Shop Nobi</h2>

@@ -1,0 +1,133 @@
+export const meta = {
+  title: "How to Switch from Klevu to Nobi: A Step-by-Step Guide",
+  slug: "switch-from-klevu-to-nobi",
+  date: "2026-12-12",
+  publishedAt: "2026-12-12",
+  description: "A practical guide to moving from Klevu to Nobi: what you gain, where Klevu is still stronger, and how to test Nobi beside Klevu before you turn it off.",
+  excerpt: "Klevu handles long searches well. Here's what Nobi adds on top, where Klevu is still the better fit, and how to test the two on the same traffic before you switch.",
+  tags: ["switching", "comparison", "site search"],
+  author: "Shanif Dhanani",
+  featured: false,
+  draft: false,
+  faqItems: [
+    {
+      question: "What changed with Klevu?",
+      answer: "Klevu is now a division of Athos Commerce, alongside Searchspring. Its pricing is quote-only for most plans, and personalization is on the Expert tier.",
+    },
+    {
+      question: "What does Nobi add that Klevu doesn't?",
+      answer: "Answers to shopper questions in the same search bar, with a citation on every answer, and a shopping assistant on search, product pages and the cart. On Klevu, both need a second tool. Nobi's pricing is also published, from $29 a month for 500 messages.",
+    },
+    {
+      question: "Do I have to rebuild my Klevu synonyms and merchandising rules?",
+      answer: "Mostly not. Nobi's semantic search understands different wordings without synonym lists. For the products you want to control, you can hide, boost, bury or slot them in Nobi.",
+    },
+    {
+      question: "What about my Klevu category and collection page merchandising?",
+      answer: "Nobi curates the search results page only. If you rely on Klevu's Smart Category Merchandising for category and collection pages, you'll need to keep a tool for those pages.",
+    },
+    {
+      question: "Can I test Nobi before turning off Klevu?",
+      answer: "Yes. Nobi plugs into your A/B testing tool, and we also run A/B tests as a service. During the test, Nobi can be your search bar for part of your traffic, or sit beside Klevu as suggestion pills or a button.",
+    },
+  ],
+};
+
+This guide is for stores running Klevu for site search who want to know what moving to Nobi involves. It covers what you get, where Klevu is still the better choice, and how to test Nobi beside Klevu before you turn anything off. For a wider look at the options, read [the best Klevu alternatives for Shopify](/blog/best-klevu-alternatives-for-shopify).
+
+## Who this is for
+
+Klevu is AI site search with a no-code merchandising dashboard. Its matching on long, descriptive searches is good, so that's rarely the reason stores leave. The reasons that come up are:
+
+- **Shopper questions need a second tool.** Klevu returns a results page. A question like "Do these run narrow?" needs a separate Q&A tool or assistant.
+- **Pricing is quote-only for most plans,** so budgeting starts with a sales call, and the quote can change with store size at renewal.
+- **Personalization is on the Expert tier.**
+- **The parent company changed.** Klevu is now a division of Athos Commerce, alongside Searchspring.
+
+## What you get with Nobi vs Klevu
+
+| | Nobi | Klevu |
+| --- | --- | --- |
+| Understands plain-language searches | Yes: Semantic and keyword search together, plus filters set from plain language | Yes: AI matching for long, descriptive searches |
+| Answers shopper questions | Yes: From your products, pages and policies, with a citation on every answer | No: Returns a results page; Q&A needs a second tool |
+| Shopping assistant chat | Yes: On search, product pages and the cart | No: Needs a second tool |
+| Merchandising controls | Yes: Hide, boost, bury and slot products | Yes: Pinning, boosting and zero-result redirects |
+| Pricing | From $29 a month for 500 messages, with no revenue share | Quote-only for most plans |
+| Free trial | Yes: 30 days with 100,000 messages | Unknown: Not stated publicly |
+| Setup | Yes: A snippet in your theme; Shopify catalogs sync on their own | Yes: Shopify App Store install, live in days |
+| Per-shopper personalization | Partly: Placeholder text and starter messages only; no behavioral reranking yet | Yes: On the Expert tier |
+| Category and collection pages | No: Curates the search results page only | Yes: Smart Category Merchandising |
+
+## What changes day to day
+
+**Search works about as well, and questions now get answers.** Both tools handle a search like "wide-leg cropped trouser" when the product is titled "cropped wide pant." The difference is the next thing the shopper types. "Is this fabric machine-washable?" gets a results page on Klevu. On Nobi, it gets an answer from the product page, with a link to the source.
+
+**One tool instead of two.** If you run Klevu plus a separate chat or Q&A app today, Nobi covers search, answers and the shopping assistant in one place, with one dashboard and one bill.
+
+**Fewer zero-result fixes.** Klevu lets you set zero-result redirects. Nobi's semantic search returns results even when nothing matches exactly, so most of those redirects aren't needed.
+
+**Filters from a sentence.** A shopper types "show me the waterproof ones under $150" and Nobi applies the filters. Nobi builds the filter dropdowns from your catalog's variants, metafields and tags.
+
+**A price you can see before a call.** Nobi's bundles are public: from $29 for 500 messages up to $3,749 for 100,000, where every search and every chat question counts as one message. A store with about 9,000 searches and questions a month would pick the 10,000-message bundle at $469 a month.
+
+## Where Klevu is stronger
+
+- **Per-shopper personalization.** Klevu offers per-shopper personalization on its Expert tier. Nobi personalizes placeholder text and starter messages only, with no behavioral reranking yet.
+- **Category and collection pages.** Klevu's Smart Category Merchandising covers those pages. Nobi curates the search results page only. If your team hand-tunes collection grids, you'll need to keep a tool for that.
+- **A Shopify App Store install.** If your team prefers installing from the App Store, Klevu is there. Nobi isn't; it installs with a couple of lines of JavaScript in your theme.
+
+## How the switch works
+
+### 1. Add Nobi's snippet
+
+Add the base Nobi code and the event tracking code to your theme. That takes a couple of minutes, and adding the Nobi element you want takes a few more. Klevu stays on while you set up.
+
+### 2. Connect your catalog
+
+On Shopify, Nobi picks up your catalog automatically for stores with fewer than 25,000 products; larger stores take about 2 minutes with custom Shopify permissions. On other platforms, point Nobi to your product feed.
+
+### 3. Connect the content Nobi answers from
+
+Add your shipping and returns pages, size guides and FAQ. If you used a separate Q&A tool next to Klevu, connect the same sources. If a question isn't covered, Nobi says it doesn't have enough information.
+
+### 4. Bring over only the rules you need
+
+You don't need to copy your Klevu synonyms: Nobi's semantic search understands different wordings without them. Look at your pins and boosts and keep the ones with a business reason, such as a new arrival or a seasonal push. In Nobi, you can hide, boost, bury or slot products, with conditions on product attributes, search queries, visitor location and date ranges.
+
+### 5. Test Nobi beside Klevu
+
+Nobi plugs into your A/B testing tool, and we also run A/B tests as a service. Nobi can be your search bar for part of your traffic, or sit beside Klevu as suggestion pills or a button. Compare conversion rate and revenue per searcher on the same traffic.
+
+For reference, [UNTUCKit](/customers/untuckit) ran a two-month A/B test of Nobi against its prior search tool and saw conversion rate rise from 15.0% to 17.6% (+17.1%) and revenue per searcher from $32.30 to $39.17. Your result will depend on your catalog and traffic.
+
+### 6. Turn Klevu off
+
+When the numbers hold up, move all search traffic to Nobi and uninstall Klevu's search. If you use Klevu for category and collection pages, decide whether to keep it for those pages or move them to another tool.
+
+## What to check before you turn Klevu off
+
+- The A/B test ran long enough to compare conversion rate and revenue per searcher with confidence.
+- Your top searches and your long, descriptive searches return the right products.
+- The pins and boosts you rely on have matching rules in Nobi.
+- You have a plan for category and collection pages, if Klevu manages them today.
+- Answers to shipping, returns and sizing questions match your policy pages.
+- You know your Klevu contract's renewal and notice dates.
+- You've picked a message bundle that covers your monthly searches and chat questions.
+
+## Frequently asked questions
+
+**What changed with Klevu?** Klevu is now a division of Athos Commerce, alongside Searchspring. Its pricing is quote-only for most plans, and personalization is on the Expert tier.
+
+**What does Nobi add that Klevu doesn't?** Answers to shopper questions in the same search bar, with citations, and a shopping assistant. On Klevu, both need a second tool.
+
+**Do I have to rebuild my Klevu synonyms and merchandising rules?** Mostly not. Nobi understands different wordings without synonym lists, and you can hide, boost, bury or slot the products you want to control.
+
+**What about my Klevu category and collection page merchandising?** Nobi curates the search results page only, so keep a tool for those pages if you rely on them.
+
+**Can I test Nobi before turning off Klevu?** Yes, through your A/B testing tool or ours, or with Nobi beside Klevu as suggestion pills or a button.
+
+## Start the switch
+
+[Start a free trial](https://dashboard.nobi.ai/signup) to see Nobi on your own catalog. Every account gets 100 free messages a month in the dashboard, with no credit card. When you're ready to go live, the 30-day trial includes 100,000 free messages and requires a payment method.
+
+Want help planning the test? [Talk to us](https://nobi.ai/switch?contact-us=1), or see the side-by-side at [nobi.ai/switch](https://nobi.ai/switch).

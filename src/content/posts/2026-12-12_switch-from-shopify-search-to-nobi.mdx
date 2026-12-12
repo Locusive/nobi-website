@@ -1,0 +1,148 @@
+export const meta = {
+  title: "How to Switch from Shopify Search to Nobi: A Step-by-Step Guide",
+  slug: "switch-from-shopify-search-to-nobi",
+  date: "2026-12-12",
+  publishedAt: "2026-12-12",
+  description: "A practical guide to moving from Shopify's built-in search to Nobi: what changes, where Shopify search is still stronger, and how to test before you switch.",
+  excerpt: "Shopify search is free and built in. Here's what Nobi adds, where Shopify search is still the better fit, and how to test the two on your own traffic before you switch.",
+  tags: ["switching", "comparison", "site search"],
+  author: "Shanif Dhanani",
+  featured: false,
+  draft: false,
+  faqItems: [
+    {
+      question: "Why pay for Nobi when Shopify search is free?",
+      answer: "Shopify search returns results. Nobi also answers shoppers' questions from your products, pages and policies, with a citation on every answer, adds a shopping assistant on search, product pages and the cart, and gives you hide, boost, bury and slot controls. In an A/B test against Shopify search, Kilte saw 21.7% more conversions with Nobi. If plain results and free recommendations are all you need, Shopify search may be enough.",
+    },
+    {
+      question: "Do I need to install an app from the Shopify App Store?",
+      answer: "No. Nobi isn't on the Shopify App Store. You add a couple of lines of JavaScript to your theme, which takes a couple of minutes, and then a few more minutes to turn on the Nobi elements you want.",
+    },
+    {
+      question: "How does Nobi get my Shopify catalog?",
+      answer: "For stores with fewer than 25,000 products, Nobi syncs your catalog automatically. Larger stores take about 2 minutes to set up with custom Shopify permissions.",
+    },
+    {
+      question: "Can I test Nobi before replacing Shopify search?",
+      answer: "Yes. Nobi plugs into your A/B testing tool, and we also run A/B tests as a service. During the test, Nobi can be your search bar for part of your traffic, or sit beside Shopify search as suggestion pills or a button.",
+    },
+    {
+      question: "What happens to Shopify's product recommendations?",
+      answer: "Nothing, unless you change them. Shopify's related and complementary product recommendations are free and separate from search. Nobi's recommendations on product pages and in the cart are on the Enterprise plan, so many stores keep Shopify's recommendations after switching search.",
+    },
+  ],
+};
+
+This guide is for Shopify stores that use Shopify's built-in search today and want to know what moving to Nobi involves. It covers what you get, where Shopify search is still the better choice, and the exact steps to test Nobi on your own traffic before you change anything for every shopper.
+
+## Who this is for
+
+You run a Shopify store and your search bar is Shopify's own. It's free, it's built in, and Shopify's help pages say it now includes semantic matching, so it handles more than exact keywords.
+
+Stores usually start looking past it for one of three reasons:
+
+- **Shoppers ask questions, not just search terms.** "Does this run small?" or "Can I return a sale item?" needs an answer, not a results page.
+- **They want a shopping assistant** that can help on search, product pages and the cart.
+- **They want more merchandising control** than boosting up to 10 products per search term.
+
+If none of those apply to you, Shopify search may be all you need. That's a fair outcome of reading this guide.
+
+## What you get with Nobi vs Shopify search
+
+| | Nobi | Shopify search |
+| --- | --- | --- |
+| Understands plain-language searches | Yes: Semantic and keyword search together, plus filters set from plain language | Yes: Semantic matching is built in |
+| Answers shopper questions | Yes: From your products, pages and policies, with a citation on every answer | Unknown: Not covered in Shopify's search docs |
+| Shopping assistant chat | Yes: On search, product pages and the cart | Unknown: Not covered in Shopify's search docs |
+| Merchandising controls | Yes: Hide, boost, bury and slot products | Partly: Boost up to 10 products per search term |
+| Pricing | From $29 a month for 500 messages, with no revenue share | Free with your Shopify plan |
+| Free trial | Yes: 30 days with 100,000 messages | Yes: Included free |
+| Setup | Yes: A snippet in your theme; Shopify catalogs sync on their own | Yes: Built in |
+| Product recommendations | Yes: On product pages and in the cart (Enterprise) | Yes: Related and complementary products, free |
+
+## What changes day to day
+
+The table is the summary. Here is what the difference looks like on a real store.
+
+**Searches in the shopper's words, not yours.** Kilte names its colors Cappuccino, Ivory and Midnight. Shoppers search for "brown boots," not "cappuccino boots." Lucchese had the same problem with product types: before Nobi, a search for "card holder" on its Shopify store returned only tote bags that happened to have card slots, and missed its whole wallet and card case collection. With Nobi, the same search returned wallets, card cases and bifolds, and that shopper bought a wallet in Ostrich Cognac.
+
+**Questions get answers.** A shopper on a boot page types "Do these run narrow?" or "Can I return a sale item?" Nobi answers from your product details and returns policy, and links the source it used, so the shopper can check it. If your content doesn't cover the question, Nobi says so.
+
+**Filters from a sentence.** A shopper types "show me the waterproof ones under $150" and Nobi applies the filters. There's no filter schema to set up: Nobi builds the filter dropdowns from your catalog's variants, metafields and tags.
+
+**What you stop doing.** No synonym lists for each way shoppers describe a product, and no checking which 10 products to boost for each search term. You add merchandising only where you have a business reason, such as a new collection or a seasonal push.
+
+**What it costs.** Every search and every chat question counts as one message. A store with about 9,000 searches and questions a month would pick the 10,000-message bundle, which is $469 a month. Showing more results for the same search is free.
+
+## Where Shopify search is stronger
+
+Two things are worth weighing before you switch.
+
+**It's free.** Shopify search comes with your plan. Nobi is priced by usage: monthly bundles from $29 for 500 messages up to $3,749 for 100,000 messages, where every search and every chat question counts as one message. For a store with a lot of search traffic, that's a real line item, and it should pay for itself in a test before you commit.
+
+**Recommendations are free too.** Shopify includes related and complementary product recommendations at no cost. Nobi's recommendations on product pages and in the cart are on the Enterprise plan. If recommendations are what you care about most, keep Shopify's.
+
+## How the switch works
+
+### 1. Add Nobi's snippet to your theme
+
+Nobi isn't a Shopify app. You add a couple of lines of JavaScript to your theme: the base Nobi code and the event tracking code. That takes a couple of minutes. Adding the Nobi element you want, such as the search bar or the assistant, takes a few more.
+
+Nothing changes for shoppers until you turn an element on, so you can set it up on a live store.
+
+### 2. Let your catalog sync
+
+On Shopify, there's nothing to export. For stores with fewer than 25,000 products, Nobi picks up your catalog automatically. Larger stores take about 2 minutes to set up with custom Shopify permissions.
+
+Nobi builds its filter dropdowns from your catalog's variants, metafields and tags, so there's no filter schema to maintain. Shoppers can also type "the waterproof ones under $150" and Nobi applies the filters for them.
+
+### 3. Connect the content Nobi answers from
+
+For shopper questions, Nobi answers from your products, pages and policies, and every answer cites its source. Connect your shipping and returns pages, size guides and FAQ. If a shopper asks something your content doesn't cover, Nobi says it doesn't have enough information instead of guessing.
+
+### 4. Set the merchandising you need
+
+Shopify lets you boost up to 10 products per search term. In Nobi, you can hide, boost, bury or slot products, with conditions on product attributes, search queries, visitor location and date ranges. Start with the boosts you already have in Shopify, then add only what you need. You don't need synonym lists: Nobi's semantic search understands different wordings on its own.
+
+### 5. Test Nobi against Shopify search
+
+Don't switch everyone at once. Nobi plugs into your A/B testing tool, and we also run A/B tests as a service. During the test, Nobi can be your search bar for part of your traffic, or sit beside Shopify search as suggestion pills or a button.
+
+Compare conversion rate and revenue per searcher on the same traffic. That's how two Shopify brands made the call:
+
+- [Kilte](/customers/kilte) ran Nobi against Shopify's default search and saw **21.7% more conversions**.
+- [Lucchese](/customers/lucchese) saw a **21% conversion lift** over Shopify's default search in an A/B test, and generated $1M+ in incremental revenue with a 33x ROI on its Nobi subscription in year one.
+
+Your numbers will depend on your catalog and traffic, which is why the test matters.
+
+### 6. Make Nobi your search bar for everyone
+
+When the test is done and the numbers hold up, move all search traffic to Nobi. Shopify search stays part of your Shopify plan, so there's nothing to cancel.
+
+## What to check before you switch everyone over
+
+- Your A/B test ran long enough to compare conversion rate and revenue per searcher with confidence.
+- Your top 20 searches return the products you'd expect, including your own product names.
+- Answers to shipping, returns and sizing questions match your current policy pages.
+- The Shopify boosts you rely on are set up as boosts or slots in Nobi.
+- You've decided whether to keep Shopify's free recommendations.
+- Nobi's colors, fonts and messaging match your site.
+- You've picked a message bundle that covers your monthly searches and chat questions.
+
+## Frequently asked questions
+
+**Why pay for Nobi when Shopify search is free?** Shopify search returns results. Nobi also answers shoppers' questions with a citation on every answer, adds a shopping assistant, and gives you hide, boost, bury and slot controls. In an A/B test against Shopify search, Kilte saw 21.7% more conversions with Nobi.
+
+**Do I need to install an app from the Shopify App Store?** No. Nobi isn't on the Shopify App Store. You add a couple of lines of JavaScript to your theme.
+
+**How does Nobi get my Shopify catalog?** Automatically for stores with fewer than 25,000 products. Larger stores take about 2 minutes to set up with custom Shopify permissions.
+
+**Can I test Nobi before replacing Shopify search?** Yes. Use your A/B testing tool, or have us run the test. Nobi can take part of your traffic or sit beside Shopify search as suggestion pills or a button.
+
+**What happens to Shopify's product recommendations?** Nothing, unless you change them. Many stores keep them, since Nobi's recommendations are on the Enterprise plan.
+
+## Start the switch
+
+[Start a free trial](https://dashboard.nobi.ai/signup) to see Nobi on your own catalog. Every account gets 100 free messages a month in the dashboard, with no credit card. When you're ready to go live, the 30-day trial includes 100,000 free messages and requires a payment method.
+
+Want help setting up the test? [Talk to us](https://nobi.ai/switch?contact-us=1), or see the full side-by-side at [nobi.ai/switch](https://nobi.ai/switch).

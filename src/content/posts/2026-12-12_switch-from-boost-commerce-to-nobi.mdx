@@ -1,0 +1,131 @@
+export const meta = {
+  title: "How to Switch from Boost Commerce to Nobi: A Step-by-Step Guide",
+  slug: "switch-from-boost-commerce-to-nobi",
+  date: "2026-12-12",
+  publishedAt: "2026-12-12",
+  description: "A practical guide to moving Shopify search from Boost Commerce to Nobi: what changes, where Boost is still stronger, and how to test before you switch.",
+  excerpt: "Boost matches the words in your product data. Here's what changes when search matches on meaning, where Boost is still the better fit, and how to test the two first.",
+  tags: ["switching", "comparison", "site search"],
+  author: "Shanif Dhanani",
+  featured: false,
+  draft: false,
+  faqItems: [
+    {
+      question: "Will Nobi find what Boost misses?",
+      answer: "Boost matches the words in your titles, tags and metafields, so a search for “beach bag” misses a listing called “canvas tote”. Nobi's semantic search matches on meaning, and it answers questions like fit and care that a results page can't.",
+    },
+    {
+      question: "Do I have to rebuild my synonyms and tags?",
+      answer: "Mostly not. Nobi's semantic search understands different wordings without synonym lists. For the products you want to control, you can hide, boost, bury or slot them.",
+    },
+    {
+      question: "What happens to Boost's recommendation widgets?",
+      answer: "Boost includes recommendation widgets in its app. Nobi's recommendations on product pages and in the cart are on the Enterprise plan. If you rely on Boost's widgets, plan for them before you uninstall Boost.",
+    },
+    {
+      question: "Is Nobi on the Shopify App Store like Boost?",
+      answer: "No. Nobi installs with a couple of lines of JavaScript in your theme, and your Shopify catalog syncs on its own for stores with fewer than 25,000 products.",
+    },
+    {
+      question: "Can I test Nobi before turning off Boost?",
+      answer: "Yes. Nobi plugs into your A/B testing tool, and we also run A/B tests as a service. During the test, Nobi can be your search bar for part of your traffic, or sit beside Boost as suggestion pills or a button.",
+    },
+  ],
+};
+
+This guide is for Shopify stores running Boost Commerce for search who want to know what moving to Nobi involves. It covers what you get, where Boost is still the better choice, and how to test Nobi beside Boost before you uninstall anything. For a wider look at the options, read [the best Boost Commerce alternatives](/blog/boost-commerce-alternatives-ecommerce).
+
+## Who this is for
+
+Boost Commerce is a Shopify App Store app for search and filters. It works well when shoppers type the words in your catalog. Stores start looking elsewhere when they see these signs:
+
+- **A rising zero-result rate.** Boost matches query text against product titles, tags and metafields, so a search with different words can come back empty.
+- **Search conversion lagging** behind email and paid channels.
+- **Shoppers contacting support** for answers the product page should give, like fit and care.
+
+## What you get with Nobi vs Boost Commerce
+
+| | Nobi | Boost Commerce |
+| --- | --- | --- |
+| Understands plain-language searches | Yes: Semantic and keyword search together, plus filters set from plain language | No: Keyword matching on titles, tags and metafields |
+| Answers shopper questions | Yes: From your products, pages and policies, with a citation on every answer | No: No answers to pre-purchase questions |
+| Shopping assistant chat | Yes: On search, product pages and the cart | No: No conversational layer |
+| Merchandising controls | Yes: Hide, boost, bury and slot products | Unknown: Not stated publicly |
+| Pricing | From $29 a month for 500 messages, with no revenue share | Plans on the Shopify App Store |
+| Free trial | Yes: 30 days with 100,000 messages | Unknown: Not stated publicly |
+| Setup | Yes: A snippet in your theme; Shopify catalogs sync on their own | Yes: Shopify App Store install |
+| Product recommendations | Yes: On product pages and in the cart (Enterprise) | Yes: Recommendation widgets included |
+
+## What changes day to day
+
+**Searches with different words still find the product.** A shopper searches "lightweight canvas tote for the beach." Your product is listed as "beach bag." With keyword matching, the words don't overlap, so the results page can come back empty. Nobi matches on meaning, so it shows the beach bag.
+
+**Brand names for colors work.** Kilte names its colors Cappuccino, Ivory and Midnight, but shoppers search "brown boots." Nobi maps those names to the colors shoppers use, so the Cappuccino Boot shows up for "brown boots" without the word "brown" in the product record.
+
+**You stop maintaining tags for search.** On a keyword setup, the fix for a missed search is often another tag, synonym or metafield. Nobi doesn't need them for matching, so your product data can stay written for shoppers, not for the search engine.
+
+**Questions get answers.** "Do these run narrow?" or "Is this fabric machine-washable?" gets an answer from your product pages and policies, with a link to the source, instead of a results page. That's a question that might otherwise become a support email.
+
+**Filters from a sentence.** A shopper types "show me the waterproof ones under $150" and Nobi applies the filters. Nobi also builds filter dropdowns from your catalog's variants, metafields and tags.
+
+**What it costs.** Every search and every chat question counts as one message. A store with about 2,000 searches and questions a month would pick the 2,500-message bundle at $129 a month. Showing more results for the same search is free.
+
+## Where Boost Commerce is stronger
+
+- **Recommendation widgets included.** Boost's app includes recommendation widgets. Nobi's recommendations on product pages and in the cart are on the Enterprise plan. If those widgets drive sales for you, keep that in mind.
+- **A Shopify App Store install.** If your team prefers apps from the App Store, Boost is there. Nobi isn't; it installs with a couple of lines of JavaScript in your theme.
+
+## How the switch works
+
+### 1. Add Nobi's snippet
+
+Add the base Nobi code and the event tracking code to your theme. That takes a couple of minutes, and adding the Nobi element you want takes a few more. Boost stays installed while you set up.
+
+### 2. Let your catalog sync
+
+For Shopify stores with fewer than 25,000 products, Nobi picks up your catalog automatically. Larger stores take about 2 minutes with custom Shopify permissions. There's nothing to export from Boost.
+
+### 3. Connect the content Nobi answers from
+
+Add your shipping and returns pages, size guides, care instructions and FAQ. If a question isn't covered, Nobi says it doesn't have enough information.
+
+### 4. Set the merchandising you need
+
+You don't need to recreate synonym lists or extra search tags. If you promote certain products today, set them up in Nobi as hide, boost, bury or slot rules, with conditions on product attributes, search queries, visitor location and date ranges.
+
+### 5. Test Nobi beside Boost
+
+Nobi plugs into your A/B testing tool, and we also run A/B tests as a service. Nobi can be your search bar for part of your traffic, or sit beside Boost as suggestion pills or a button. Compare conversion rate, revenue per searcher and zero-result searches.
+
+For reference, two Shopify brands tested Nobi against Shopify's default search, not Boost: [Kilte](/customers/kilte) saw 21.7% more conversions, and [Lucchese](/customers/lucchese) saw a 21% conversion lift and a 33x ROI on its Nobi subscription in year one. Your result will depend on your catalog and traffic.
+
+### 6. Uninstall Boost's search
+
+When the numbers hold up, move all search traffic to Nobi and remove Boost's search. If you use Boost's recommendation widgets, decide what replaces them first.
+
+## What to check before you turn Boost off
+
+- The A/B test ran long enough to compare conversion rate and revenue per searcher with confidence.
+- Searches that returned nothing on Boost now return the right products.
+- Search filters work the way shoppers expect, and you have a plan for collection page filters if Boost runs them today.
+- You have a plan for recommendation widgets, if you use them.
+- Answers to fit, care, shipping and returns questions match your policy pages.
+- You've picked a message bundle that covers your monthly searches and chat questions.
+
+## Frequently asked questions
+
+**Will Nobi find what Boost misses?** Boost matches the words in your titles, tags and metafields. Nobi's semantic search matches on meaning, and it answers questions like fit and care.
+
+**Do I have to rebuild my synonyms and tags?** Mostly not. Nobi understands different wordings without synonym lists, and you can hide, boost, bury or slot the products you want to control.
+
+**What happens to Boost's recommendation widgets?** Nobi's recommendations are on the Enterprise plan, so plan for them before you uninstall Boost.
+
+**Is Nobi on the Shopify App Store like Boost?** No. Nobi installs with a couple of lines of JavaScript in your theme.
+
+**Can I test Nobi before turning off Boost?** Yes, through your A/B testing tool or ours, or with Nobi beside Boost as suggestion pills or a button.
+
+## Start the switch
+
+[Start a free trial](https://dashboard.nobi.ai/signup) to see Nobi on your own catalog. Every account gets 100 free messages a month in the dashboard, with no credit card. When you're ready to go live, the 30-day trial includes 100,000 free messages and requires a payment method.
+
+Want help planning the test? [Talk to us](https://nobi.ai/switch?contact-us=1), or see the side-by-side at [nobi.ai/switch](https://nobi.ai/switch).

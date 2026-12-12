@@ -1,0 +1,138 @@
+export const meta = {
+  title: "How to Switch from Algolia to Nobi: A Step-by-Step Guide",
+  slug: "switch-from-algolia-to-nobi",
+  date: "2026-12-12",
+  publishedAt: "2026-12-12",
+  description: "A practical guide to moving ecommerce site search from Algolia to Nobi: what you gain, where Algolia is still stronger, and how to test before you turn it off.",
+  excerpt: "Moving from Algolia to Nobi doesn't need an engineering build. Here's what changes, where Algolia is still the better fit, and how to test the two on your own traffic.",
+  tags: ["switching", "comparison", "site search"],
+  author: "Shanif Dhanani",
+  featured: false,
+  draft: false,
+  faqItems: [
+    {
+      question: "Do I need engineers to switch from Algolia?",
+      answer: "No. Nobi installs with a snippet and brings its own search UI, so there's no frontend to build and no ranking to tune. If you want full API control over ranking and a custom frontend, Algolia is the better fit.",
+    },
+    {
+      question: "Do I have to rebuild my Algolia synonyms and rules?",
+      answer: "Mostly not. Nobi's semantic search understands different wordings without synonym lists. For the products you want to control, you can hide, boost, bury or slot them, with conditions on product attributes, queries, visitor location and date ranges.",
+    },
+    {
+      question: "How does Nobi get my catalog if I'm not on Shopify?",
+      answer: "Point Nobi to your product feed. On Shopify, Nobi picks up your catalog automatically for stores with fewer than 25,000 products. Nobi also works on headless storefronts: add the snippet and import your catalog.",
+    },
+    {
+      question: "Can I run Nobi and Algolia at the same time?",
+      answer: "Yes. Nobi plugs into your A/B testing tool, and we also run A/B tests as a service. During the test, Nobi can be your search bar for part of your traffic, or sit beside Algolia as suggestion pills or a button.",
+    },
+    {
+      question: "How is Nobi priced compared with Algolia?",
+      answer: "Algolia charges $0.50 per 1,000 searches plus $0.40 per 1,000 records on its Grow plan, and NeuralSearch is on the Elevate plan only. Nobi sells monthly bundles of messages, from $29 for 500 up to $3,749 for 100,000, where every search and every chat question counts as one message. There's no per-record fee and no revenue share.",
+    },
+  ],
+};
+
+This guide is for ecommerce teams running site search on Algolia who want to know what moving to Nobi involves. It covers what you get, where Algolia is still the better choice, and how to test Nobi on your own traffic before you turn Algolia off. For the full product comparison, read [Nobi vs Algolia](/blog/nobi-vs-algolia).
+
+## Who this is for
+
+Algolia is search infrastructure: APIs, SDKs and InstantSearch UI components that your engineers assemble into a search experience you own. Teams on Algolia usually look at switching for these reasons:
+
+- **Engineering upkeep.** Ranking rules, synonyms and the search frontend are maintained in code, and that work continues as the catalog changes.
+- **AI relevance is a plan upgrade.** Algolia searches by keyword by default. NeuralSearch, its semantic layer, is on the Elevate plan only, which is an annual enterprise contract.
+- **The bill has several parts.** Searches and records are each metered on the Grow plan.
+- **There's no answer layer or shopping assistant.** A chat assistant is a separate build on top of Algolia's APIs.
+
+## What you get with Nobi vs Algolia
+
+| | Nobi | Algolia |
+| --- | --- | --- |
+| Understands plain-language searches | Yes: Semantic and keyword search together, plus filters set from plain language | Partly: Keyword by default; NeuralSearch on the Elevate plan only |
+| Answers shopper questions | Yes: From your products, pages and policies, with a citation on every answer | No: No native answer layer |
+| Shopping assistant chat | Yes: On search, product pages and the cart | No: Search infrastructure; chat is a separate build |
+| Merchandising controls | Yes: Hide, boost, bury and slot products | Yes: Pins, boost and bury rules in Merchandising Studio |
+| Pricing | From $29 a month for 500 messages, with no revenue share | $0.50 per 1K searches plus $0.40 per 1K records |
+| Free trial | Yes: 30 days with 100,000 messages | Yes: Free Build plan, for development |
+| Setup | Yes: A snippet in your theme; Shopify catalogs sync on their own | No: An engineering build, weeks to months |
+| API for a custom search UI | No: Not an API-first platform | Yes: Full API control over ranking and frontend |
+| Integrations | Partly: A smaller integration marketplace | Yes: A larger integration marketplace |
+| Per-shopper personalization | Partly: Placeholder text and starter messages only; no behavioral reranking yet | Yes: Advanced Personalization on Grow Plus and Elevate |
+
+## What changes day to day
+
+**Creative product names stop needing synonyms.** On a keyword engine, a fashion brand that calls a color "Cappuccino" needs a synonym so a search for "brown boots" finds it. Kilte, which names its colors Cappuccino, Ivory and Midnight, uses Nobi so those searches work without a list. On Nobi, semantic relevance is the default on every plan, not an Elevate add-on.
+
+**Long searches work as typed.** A shopper types "lightweight jacket for spring hiking under $150." Nobi reads the intent, finds the jackets and applies the price filter. Shoppers can narrow further in chat ("show me the waterproof ones") or with the filter dropdowns Nobi builds from your catalog.
+
+**Questions get answers in the same search bar.** "Is this fabric machine-washable?" or "Can I return a sale item?" gets an answer from your product pages and policies, with a link to the source. On Algolia, that would be a separate chat build.
+
+**Merchandisers own relevance, not engineers.** Your merchandising team sets rules in the Nobi dashboard, such as "slot this product into position two for 'gift' searches through Valentine's Day." They don't file tickets to change ranking code.
+
+**Your weekly meeting has better data.** Nobi's Insights view groups searches into topics, shows trending queries and flags high-volume searches that don't convert. UNTUCKit uses it in its weekly merchandising meetings to adjust collection priorities.
+
+**The bill is one line.** On Algolia's Grow plan, a catalog with 500,000 records and 500,000 monthly searches pays about $410 a month in overages, and that's still keyword search. On Nobi, every search and every chat question is one message. A store with about 9,000 searches and questions a month would pick the 10,000-message bundle at $469 a month, with semantic search, answers and the assistant included.
+
+## Where Algolia is stronger
+
+Stay on Algolia if these matter more to you than what Nobi adds:
+
+- **Full API control.** If your engineers want to write ranking logic in code or build search into a fully custom frontend, Algolia is built for that. Nobi is not an API-first platform.
+- **A larger integration marketplace.** If your stack already standardizes on Algolia connectors, Nobi's smaller marketplace may leave gaps.
+- **Per-shopper personalization.** Algolia offers Advanced Personalization on Grow Plus and Elevate. Nobi personalizes placeholder text and starter messages only, with no behavioral reranking yet.
+- **Low volume.** Under 10,000 searches a month, Algolia's free Build plan is hard to beat, though it's meant for development rather than production traffic.
+
+## How the switch works
+
+### 1. Add Nobi's snippet
+
+Add the base Nobi code and the event tracking code to your site. That takes a couple of minutes, and adding the Nobi element you want takes a few more. Nobi brings its own search UI, so there are no InstantSearch components to build. Nothing changes for shoppers until you turn an element on.
+
+### 2. Connect your catalog
+
+On Shopify, Nobi picks up your catalog automatically for stores with fewer than 25,000 products; larger stores take about 2 minutes with custom Shopify permissions. On any other platform, including headless storefronts, point Nobi to your product feed. There are no index records to model by hand.
+
+### 3. Connect the content Nobi answers from
+
+Add your shipping and returns pages, size guides, FAQ and other policies. Every answer cites its source, and if a question isn't covered, Nobi says it doesn't have enough information.
+
+### 4. Bring over only the rules you need
+
+Most Algolia synonym lists aren't needed, because Nobi understands different wordings on its own. Go through your Merchandising Studio rules and keep the ones with a business reason: pins become slots, and boost and bury rules become boosts and buries in Nobi. You can set conditions on product attributes, search queries, visitor location and date ranges.
+
+### 5. Test Nobi against Algolia
+
+Nobi plugs into your A/B testing tool, and we also run A/B tests as a service. During the test, Nobi can be your search bar for part of your traffic, or sit beside Algolia as suggestion pills or a button. Compare conversion rate and revenue per searcher.
+
+For reference, [UNTUCKit](/customers/untuckit) ran a two-month A/B test of Nobi against its prior search tool: conversion rate went from 15.0% to 17.6% (+17.1%), and revenue per searcher from $32.30 to $39.17 (+21.3%). Your result will depend on your catalog and traffic.
+
+### 6. Turn Algolia off
+
+When the numbers hold up, send all search traffic to Nobi, then remove the Algolia search frontend from your site and end your plan.
+
+## What to check before you turn Algolia off
+
+- The A/B test ran long enough to compare conversion rate and revenue per searcher with confidence.
+- Your top searches and your known problem searches return the right products.
+- Every Merchandising Studio rule you rely on has a matching rule in Nobi.
+- Nothing else in your stack reads from your Algolia indexes, such as a mobile app or another integration.
+- Answers to shipping, returns and sizing questions match your policy pages.
+- You've picked a message bundle that covers your monthly searches and chat questions.
+
+## Frequently asked questions
+
+**Do I need engineers to switch from Algolia?** No. Nobi installs with a snippet and brings its own search UI. If you want full API control over ranking and a custom frontend, Algolia is the better fit.
+
+**Do I have to rebuild my Algolia synonyms and rules?** Mostly not. Nobi's semantic search understands different wordings without synonym lists, and you can hide, boost, bury or slot the products you want to control.
+
+**How does Nobi get my catalog if I'm not on Shopify?** Point Nobi to your product feed. It also works on headless storefronts.
+
+**Can I run Nobi and Algolia at the same time?** Yes, through your A/B testing tool or ours, or with Nobi beside Algolia as suggestion pills or a button.
+
+**How is Nobi priced compared with Algolia?** Algolia meters searches and records separately. Nobi sells monthly message bundles from $29 for 500 to $3,749 for 100,000, with no per-record fee and no revenue share.
+
+## Start the switch
+
+[Start a free trial](https://dashboard.nobi.ai/signup) to see Nobi on your own catalog. Every account gets 100 free messages a month in the dashboard, with no credit card. When you're ready to go live, the 30-day trial includes 100,000 free messages and requires a payment method.
+
+Want help planning the test? [Talk to us](https://nobi.ai/switch?contact-us=1), or see the side-by-side at [nobi.ai/switch](https://nobi.ai/switch).

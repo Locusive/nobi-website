@@ -272,6 +272,13 @@ export default function Switch() {
         <section id="switch-comparison" role="tabpanel" style={{ scrollMarginTop: 90, background: "#fff", padding: "clamp(56px,6vw,88px) 24px" }}>
           <div style={{ maxWidth: 1040, margin: "0 auto" }}>
             <h2 style={{ ...H2, textAlign: "center" }}>{tool.cells ? `Nobi vs. ${tool.name}` : "What you get with Nobi"}</h2>
+            {tool.guide && (
+              <div style={{ marginTop: 20, textAlign: "center" }}>
+                <ScrollLink to={`/blog/${tool.guide}`} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, maxWidth: "100%", boxSizing: "border-box", padding: "12px 20px", borderRadius: 999, background: "#f3eeff", border: `1.5px solid ${PURPLE}`, color: "#5a32c4", fontSize: 15.5, fontWeight: 700, lineHeight: 1.3, textAlign: "center", textDecoration: "none" }}>
+                  Read the full guide to switching from {tool.name} <ArrowRight size={17} style={{ flexShrink: 0 }} />
+                </ScrollLink>
+              </div>
+            )}
             <div style={{ marginTop: 36 }}>
               <ComparisonTable tool={tool} />
             </div>
@@ -282,11 +289,18 @@ export default function Switch() {
                 <span style={{ fontSize: 15.5, color: MUTED }}>{tool.proof.text} &rarr;</span>
               </ScrollLink>
             )}
-            {tool.blog && (
-              <div style={{ marginTop: 20, textAlign: "right" }}>
-                <ScrollLink to={`/blog/${tool.blog}`} style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "#5a32c4", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>
-                  Read the full Nobi vs. {tool.name} comparison <ArrowRight size={16} />
-                </ScrollLink>
+            {(tool.blog || tool.guide) && (
+              <div style={{ marginTop: 20, display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: "10px 24px" }}>
+                {tool.blog && (
+                  <ScrollLink to={`/blog/${tool.blog}`} style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "#5a32c4", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>
+                    Read the full Nobi vs. {tool.name} comparison <ArrowRight size={16} />
+                  </ScrollLink>
+                )}
+                {tool.guide && (
+                  <ScrollLink to={`/blog/${tool.guide}`} style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "#5a32c4", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>
+                    Read the switching guide <ArrowRight size={16} />
+                  </ScrollLink>
+                )}
               </div>
             )}
           </div>

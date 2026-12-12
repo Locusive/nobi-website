@@ -1,9 +1,11 @@
 // The tools a brand might be switching from, for the /switch page, and how each compares with Nobi.
 //
 // Keep every cell consistent with Nobi's published comparison posts (src/content/posts), which each tool's `blog`
-// slug links to. Shopify search is described from Shopify's help pages, which say its storefront search now includes
-// semantic matching, and Envive from envive.ai/product. Where a source doesn't say, the cell is "unknown"; never infer a
-// "no" from silence. Re-check prices when the posts are updated.
+// slug links to, and with its switching guide, which its `guide` slug links to: each guide's table copies this tool's
+// cells and extraRows word for word, so change the guide when you change a cell. Shopify search is described from
+// Shopify's help pages, which say its storefront search now includes semantic matching, and Envive from
+// envive.ai/product. Where a source doesn't say, the cell is "unknown"; never infer a "no" from silence. Re-check
+// prices when the posts and guides are updated.
 //
 // A cell's `v` is yes, partial, no, unknown or info (plain text, no mark); `note` is the short text shown in the table.
 // Each tool's `extraRows` are the features the posts say it does better; they're ordinary rows in its table, with
@@ -49,6 +51,7 @@ const NOBI_ON = {
 export const SWITCH_TOOLS = [
   {
     id: "shopify",
+    guide: "switch-from-shopify-search-to-nobi",
     wins: {
       nobi: ["Answers shopper questions, with a citation on every answer", "A shopping assistant on search, product pages and the cart", "Full merchandising: hide, boost, bury and slot"],
       them: ["Free and built into your Shopify plan", "Related and complementary product recommendations, free"],
@@ -75,6 +78,7 @@ export const SWITCH_TOOLS = [
   },
   {
     id: "algolia",
+    guide: "switch-from-algolia-to-nobi",
     wins: {
       nobi: ["Semantic search on every plan, not just Elevate", "Answers shopper questions, with citations", "A shopping assistant built in", "Live with a snippet, not an engineering build"],
       them: ["Full API control over ranking and your frontend", "A larger integration marketplace", "Per-shopper personalization"],
@@ -103,6 +107,7 @@ export const SWITCH_TOOLS = [
   },
   {
     id: "klevu",
+    guide: "switch-from-klevu-to-nobi",
     wins: {
       nobi: ["Answers shopper questions in the same search bar", "A shopping assistant built in", "Published pricing, from $29 a month"],
       them: ["Per-shopper personalization, on the Expert tier", "Merchandising on category and collection pages"],
@@ -130,6 +135,7 @@ export const SWITCH_TOOLS = [
   },
   {
     id: "searchspring",
+    guide: "switch-from-searchspring-to-nobi",
     wins: {
       nobi: ["Understands plain-language searches without a rule for each", "Answers shopper questions, with citations", "A shopping assistant built in", "Published pricing, from $29 a month"],
       them: ["Merchandising on category and collection pages", "Every result traces to a rule you can audit"],
@@ -157,6 +163,7 @@ export const SWITCH_TOOLS = [
   },
   {
     id: "constructor",
+    guide: "switch-from-constructor-to-nobi",
     wins: {
       nobi: ["Answers shopper questions, with citations", "Usage-based pricing, with no revenue share", "Live with a snippet, without a data team"],
       them: ["Results reranked for each shopper in real time", "Search, browse, category and collection pages on one model"],
@@ -184,6 +191,7 @@ export const SWITCH_TOOLS = [
   },
   {
     id: "boost",
+    guide: "switch-from-boost-commerce-to-nobi",
     wins: {
       nobi: ["Search that understands meaning, not just keywords", "Answers shopper questions, with citations", "A shopping assistant built in"],
       them: ["Recommendation widgets included in the app", "A Shopify App Store install"],
@@ -210,6 +218,7 @@ export const SWITCH_TOOLS = [
   },
   {
     id: "rep",
+    guide: "switch-from-rep-ai-to-nobi",
     wins: {
       nobi: ["Storefront search, with merchandising controls", "Answers that cite their source", "Search and chat in one tool"],
       them: ["Email, Instagram, Messenger and WhatsApp", "Live agents can join the chat", "Post-order tasks in chat"],
@@ -239,6 +248,7 @@ export const SWITCH_TOOLS = [
   },
   {
     id: "envive",
+    guide: "switch-from-envive-to-nobi",
     wins: {
       nobi: ["Published pricing, from $29 a month", "A free trial you start yourself, with no demo call"],
       them: ["A model trained for your brand", "Catalog enrichment and SEO content"],

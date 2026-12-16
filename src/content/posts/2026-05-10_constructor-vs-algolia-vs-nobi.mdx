@@ -14,11 +14,11 @@ export const meta = {
  faqItems: [
  {
  question: "How does pricing compare across Constructor, Algolia, and Nobi?",
- answer: "The three use different pricing models. Constructor is revenue-share with no published list price, so the bill scales with GMV and a CVR lift increases what you pay next quarter. Algolia is usage-based on search requests and records indexed, with pay-as-you-go rates that scale with query volume and NeuralSearch gated to the top-tier Elevate enterprise plan. Nobi publishes its bundle prices, from $29/month for 500 messages up to 100,000 messages for $3,749/month, where a search or a chat question each count as one message, so the bill is forecastable before you sign."
+ answer: "The three use different pricing models. Constructor requires a quote; confirm the billing basis, included products, and renewal terms in your proposal. Algolia is usage-based on search requests and records indexed, with pay-as-you-go rates that scale with query volume and NeuralSearch gated to the top-tier Elevate enterprise plan. Nobi publishes its bundle prices, from $29/month for 500 messages up to 100,000 messages for $3,749/month, where a search or a chat question each count as one message, so the bill is forecastable before you sign."
  },
  {
  question: "Which one delivers better AI relevance and personalization out of the box?",
- answer: "Constructor leads on personalization, with real-time session signals reordering search, browse, category, and recommendations on one model. Algolia is keyword-first by default, so semantic matches like 'wide-leg cropped trouser' to 'cropped wide pant' need hand-built synonyms or the higher-tier NeuralSearch layer. Nobi ships AI-native semantic search and a shopping assistant with cited answers out of the box, and UNTUCKit saw conversion go from 15.0% to 17.6% in a two-month A/B test, but Nobi's individualized reranking is still on the roadmap."
+ answer: "Constructor leads on personalization, with real-time session signals reordering search, browse, category, and recommendations on one model. Algolia is keyword-first by default, so semantic matches like 'wide-leg cropped trouser' to 'cropped wide pant' need hand-built synonyms or the higher-tier NeuralSearch layer. Nobi ships AI-native semantic search and a shopping assistant with cited answers out of the box, and UNTUCKit saw a reported 17.1% conversion rate lift in a two-month A/B test, but Nobi's individualized reranking is still on the roadmap."
  },
  {
  question: "How much engineering effort does each platform require to launch and maintain?",
@@ -26,7 +26,7 @@ export const meta = {
  },
  {
  question: "When is Constructor the better choice over Algolia or Nobi?",
- answer: "Constructor is the better choice when individualized result ordering is the top priority and real-time session-based personalization across search, browse, category, and recommendations matters more than pricing predictability. The trade-off is revenue-share pricing that scales with GMV, so a successful CVR lift directly increases what you pay next quarter."
+ answer: "Constructor is the better choice when individualized result ordering is the top priority and real-time session-based personalization across search, browse, category, and recommendations matters more than pricing predictability. Request a quote and confirm the billing basis and integration scope; do not assume a particular revenue-share contract."
  },
  {
  question: "When is Algolia the better choice over Constructor or Nobi?",
@@ -103,13 +103,13 @@ These three tools represent fundamentally different philosophies.
 
 Each produces a very different product, and the right pick depends on which one matches your team's reality.
 
-- **[Constructor](https://constructor.io)**: product discovery built primarily for large retailers. It personalizes search results, browse pages, category pages, and recommendations based on what each shopper clicks during their visit. Pricing is revenue-share with no published rate. Pick it when conversion work needs to touch the whole site and you have a data team to support it.
+- **[Constructor](https://constructor.io)**: product discovery built primarily for large retailers. It personalizes search results, browse pages, category pages, and recommendations based on what each shopper clicks during their visit. Pricing requires a quote for your scope. Pick it when conversion work needs to touch the whole site and you have a data team to support it.
 - **[Algolia](https://algolia.com)**: a developer-first search API that gives engineering teams full control over ranking, rules, and how results appear. Pricing is usage-based and scales with query volume; NeuralSearch requires the top-tier Elevate enterprise plan. Pick it when a search engineer will own the setup and keep it tuned.
 - **Nobi**: [AI-native site search](https://nobi.ai/blog/best-ai-search-ecommerce-2026) plus a shopping assistant with cited answers. Pricing starts at $29/month for 500 messages, where a search or a chat question each count as one message. Pick it when you want better search relevance and the conversion lift that follows, without a revenue-share contract or a dedicated engineer.
 
 | Product | Primary job | Best for | Pricing (starting) | Standout strength | Key weakness |
 | --- | --- | --- | --- | --- | --- |
-| [Constructor](https://constructor.io) | Enterprise product discovery across search, browse, category, recommendations | High-volume retailers with a data team where merchandising spans the full site | Revenue-share, no published list; scales with GMV | Real-time session-signal personalization that reorders results across search, browse, category, and recommendations, not just the search page | Revenue-share contracts scale with GMV. A successful CVR campaign costs you more |
+| [Constructor](https://constructor.io) | Enterprise product discovery across search, browse, category, recommendations | High-volume retailers with a data team where merchandising spans the full site | Request a quote; confirm the billing basis | Real-time session-signal personalization that reorders results across search, browse, category, and recommendations, not just the search page | Confirm included products, integration work, and contract terms |
 | [Algolia](https://algolia.com) | Developer-first search API with granular ranking control | Engineering teams that want full API control and have the developer hours to keep relevance tuned | Usage-based; pay-as-you-go rates scale with query volume; NeuralSearch requires the top-tier Elevate enterprise plan | Low-latency response at catalog scale plus NeuralSearch on the Elevate plan for semantic matching | Relevance work scales with engineering hours, not contract size; non-technical merch teams cannot drive ranking work alone |
 | Nobi | AI site search plus shopping assistant | Teams whose biggest CVR leak is on-site discovery and want transparent published pricing | From $29/mo for 500 messages (a search or a chat question each count as one message) | Inline citation pills on every answer plus merchant-controlled query overrides for return policies, warranties, and compliance-sensitive topics | Personalization today is starter-message and placeholder-text only, no behavioral reranking yet |
 
@@ -123,7 +123,7 @@ Each produces a very different product, and the right pick depends on which one 
 
 The three use [different pricing models](/blog/ai-search-pricing-ecommerce-cost-per-month), and the model matters as much as the headline number.
 
-Constructor is revenue-share with no published list price. Your bill scales with GMV, which means when your conversion rate improves, you pay Constructor more next quarter. The most common post-signing complaint is that costs grow in ways buyers didn't model upfront.
+Constructor does not publish a standard list price. Ask for a quote that specifies usage assumptions, included products, implementation services, and renewal terms. We have not verified a universal revenue-share contract.
 
 Algolia charges by search requests and records indexed at pay-as-you-go rates that scale with query volume. Semantic search via NeuralSearch is only available on the top-tier Elevate enterprise plan. Because the bill moves with traffic, a big promotion or a viral product page can produce an overage you didn't plan for.
 
@@ -140,7 +140,7 @@ Nobi ships AI-native semantic search out of the box, with no synonyms to build a
 
 ## How much engineering effort does each require?
 
-Constructor rollouts typically take weeks to months. Getting full value from the personalization requires involving data or analytics staff to tune the models against your catalog and shopper behavior. If you have that team, it's worth the wait. If the head of ecommerce needs something live this quarter without a project, this isn't the right pick.
+Ask Constructor for an implementation plan covering catalog data, behavioral events, storefront integration, and measurement. Compare the proposed work and timeline with what your team can support; we have not verified a standard launch duration.
 
 Algolia is built for engineering teams. Rules, ranking, synonyms, indexing, and how results appear all live in code. The relevance you get out of it is roughly proportional to the engineering hours you put in. The right fit when you have a search engineer who wants to own it; not the right fit when you don't.
 
@@ -156,7 +156,7 @@ Nobi handles the search results page and adds a shopping assistant on every page
 
 ## When is Constructor the right pick?
 
-Pick Constructor when you need personalization to work across the whole site - search, browse, category pages, and recommendations - you're at $50M+ GMV, and you have a data team to keep it tuned. That's what the revenue-share contract is paying for. Skip it when you want predictable pricing, when search is your only problem, or when there's no internal team to keep the models running - our roundup of [Constructor alternatives for ecommerce](/blog/constructor-alternatives-ecommerce) covers the leaner options.
+Pick Constructor when you need personalization to work across the whole site - search, browse, category pages, and recommendations - you have the team to own integration and measurement, and the proposed scope and price fit your business. Skip it when you want predictable pricing, when search is your only problem, or when there's no internal team to keep the models running - our roundup of [Constructor alternatives for ecommerce](/blog/constructor-alternatives-ecommerce) covers the leaner options.
 
 ## When is Algolia the right pick?
 
@@ -166,25 +166,30 @@ Pick Algolia when a search engineer will own the ranking rules, you want full AP
 
 Pick Nobi when search relevance is the bottleneck, you want [AI-native search](https://nobi.ai/blog/nobi-vs-algolia) and a shopping assistant at a predictable per-usage price, and you don't have a dedicated search engineer to set it up and maintain it.
 
-The results are there. [UNTUCKit](/customers/untuckit) ran a two-month A/B test: conversion rate went from 15.0% to 17.6% (+17.1%), revenue per searcher from $32.30 to $39.17 (+21.3%), AOV from $215 to $222 (+3.3%). They moved Nobi to 100% of traffic. [Kilte](/customers/kilte) saw a 21.7% conversion lift versus default Shopify search. [Lucchese](/customers/lucchese) attributes $1M+ in incremental revenue and 33x ROI to Nobi in year one.
+The results are there. [UNTUCKit](/customers/untuckit) ran a two-month A/B test: the case study reports a 17.1% conversion rate lift, revenue per searcher from $32.30 to $39.17 (+21.3%), AOV from $215 to $222 (+3.3%). They moved Nobi to 100% of traffic. [Kilte](/customers/kilte) saw a 21.7% conversion lift versus default Shopify search. [Lucchese](/customers/lucchese) attributes $1M+ in incremental revenue and 33x ROI to Nobi in year one.
 
 Skip Nobi when personalization across category and browse pages is the headline need - Constructor is deeper there. Skip it too when your search engineer wants raw API control over every ranking decision.
 
 ## What's the honest verdict?
 
-If you're a $500M retailer with a 10-person data team, Constructor will make you more money than Nobi can today. That's the truth.
+If you need discovery across search, browse, and recommendations, evaluate Constructor against that broader scope. We have not run a benchmark that establishes which vendor would earn more revenue for your store.
 
 If you're building a headless commerce experience with engineers who want complete control, Algolia gives you more flexibility than Nobi does. That's also the truth.
 
-But if you're like most ecommerce teams - a few people wearing multiple hats, a Shopify store, no dedicated developers, and a budget that doesn't include six-figure annual software contracts - the question isn't "which is the most powerful tool?" It's "which tool will actually improve my search this month?"
+But if you're like most ecommerce teams - a few people wearing multiple hats, a Shopify store, no dedicated developers, and a budget that needs a clear software quote - the question isn't "which is the most powerful tool?" It's "which tool will actually improve my search this month?"
 
-[According to Baymard Institute](https://baymard.com/blog/ecommerce-search-query-types), 72% of ecommerce sites fail basic search usability. If your store is in that 72%, [bad site search is costing you sales](/blog/cost-of-bad-site-search), and the first step isn't buying the most expensive tool. It's buying the tool you'll actually implement.
+Use real queries from your store to test relevance and answer quality. Choose a product your team can implement and measure; a higher price does not establish a better result.
 
 <BlogEmailCapture hook="Weighing Constructor against Algolia for your site search?" subtext="Drop your email and we'll run Nobi on your catalog so you have a real data point alongside Constructor and Algolia." />
 ---
 
-Want to see how Nobi's AI search and shopping assistant work on your catalog? <a href="https://dashboard.nobi.ai">Start a free Nobi trial</a> and pay from $29/month for 500 messages - no sales call required.
+Want to see how Nobi's AI search and shopping assistant work on your catalog? <a href="https://dashboard.nobi.ai/signup">Start a free Nobi trial</a> and pay from $29/month for 500 messages - no sales call required.
 
 ## Also considering Envive?
 
 [Envive](https://www.envive.ai/product) offers search and an on-site sales assistant too. If it is on your shortlist, read [Nobi vs Envive](/blog/nobi-vs-envive) for pricing, model-training, and service differences, or [Envive alternatives](/blog/envive-alternatives-ecommerce) for a wider comparison.
+
+
+Nobi offers 100 free dashboard messages each month with no credit card. The separate 30-day live-site trial includes 100,000 free messages and requires a payment method. See [current pricing and trial terms](/pricing).
+
+Sources rechecked December 15, 2026: [Nobi pricing](/pricing), [Algolia pricing](https://www.algolia.com/pricing), [Constructor](https://constructor.com/solutions/ai-shopping-agent), [Athos/Klevu](https://www.klevu.com/), [REP pricing](https://www.hellorep.ai/pricing), [Tidio pricing](https://www.tidio.com/pricing/), [Octane AI pricing](https://www.octaneai.com/pricing), and [Gorgias pricing](https://www.gorgias.com/pricing). Published customer results are specific to the cited customer and comparison, not a promise for another store.

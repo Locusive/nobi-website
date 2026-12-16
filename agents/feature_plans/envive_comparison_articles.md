@@ -29,3 +29,17 @@ No head-to-head performance test or Envive price advantage is claimed. Unpublish
 - Both new hero images were rendered locally and visually inspected.
 - Production compilation, blog prerendering, existing relevant tests, output audits, and normal Git/Cloudflare release are tracked in the release pull request.
 - No paid model calls, GitHub-hosted test runs, or browser tabs were used. The original checkout's unrelated changes are preserved in place.
+
+
+## Expanded factual audit requested by Shanif
+
+- Rechecked numeric claims across all nine articles, including legacy copy, tables, FAQ metadata, and inline structured data.
+- Algolia: current Free allowance is 10,000 requests and 50,000 records; Grow includes 10,000 requests/100,000 records, then $0.50/$0.40 per 1,000. Grow Plus query overage is $1.75, not the Grow rate. Current Elevate availability is 99.99%. The 500,000-request/500,000-record Grow example is $245 + $160 = $405, not $410.
+- Removed unsupported universal Constructor revenue-share/minimum-GMV assertions, enterprise price ranges, rollout durations, unverified latency promises, legacy Athos pricing/gates, and old Tidio add-on prices. Replaced current REP/Gorgias packaging claims with linked current terms.
+- Octane: Basic $50/month for 400 credits; Plus $200/month for 2,200 credits; Enterprise from $500/month. One credit buys a quiz start, not a completion; additional in-quiz AI use can consume credits.
+- Fast Simon: current publisher listing verifies free/100 sessions and $39.99/month Starter/2,000 sessions; removed obsolete higher-tier figures.
+- Customer figures are attributed to the published Nobi case studies. Removed the unverified $3.46M cumulative Lucchese number. UNTUCKit's reported 17.1% lift is retained as a reported case-study result; rounded 15.0%/17.6% rates are not used to calculate it. Revenue per searcher $39.17/$32.30 rounds to +21.3%; $222/$215 AOV rounds to +3.3%. No result is presented as a Nobi-versus-Envive benchmark.
+
+## Deployment blocker repair
+
+The first preview compiled all articles but upload failed because the generated Shop sitemap reached 27.3 MiB, exceeding Cloudflare's 25 MiB per-asset limit. Split generated URL entries into 10 MiB parts without dropping URLs, lastmod values, or images. Keep the original Shop sitemap URL as an index when split, list parts directly in the crawler index, and compare all parts for IndexNow. A failed live part skips Shop notifications instead of replaying pages from a partial baseline. Tests cover UTF-8 byte limits, a real-size oversized input, complete entry preservation, cleanup, index nesting, and notification failures.

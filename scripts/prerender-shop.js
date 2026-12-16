@@ -26,13 +26,14 @@ import { fetchImageSize as fetchImageSizeOnline } from "./image-size.js";
 import { buildPinFeedFiles, listPinFeedFiles } from "./shop-nobi-pin-feed.js";
 import { buildPageLinks, PageLinksFolder, PageShellFile, splitPageLinks } from "./shop-nobi-visited-page-links.js";
 import { appendLlmsTxtSection, appendRedirects, buildRetiredRedirects, buildShopNobiSitemap, readValidTime } from "./shop-nobi-search-page-listings.js";
+import { ShopSitemapFile, writeShopSitemaps } from "./shop-nobi-sitemap-files.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const Dist = join(__dirname, "..", "dist");
 // Cloudflare's Free plan allows 20,000 files per Pages site and 2,000 static redirects; these leave room.
 const DistFileLimit = 19000;
 const RedirectRuleLimit = 1900;
-const ShopNobiSitemapFile = "sitemap-shop.xml";
+const ShopNobiSitemapFile = ShopSitemapFile;
 
 /**
  * Fetches the page data and writes the prebuilt pages and listing files into the build output, keeping the
@@ -99,7 +100,7 @@ export async function prerenderShopNobiSearchPages({
   // The data's own time keeps a fallback lastmod the same across rebuilds of the same data.
   const fallbackLastModified = readValidTime(generatedAt) ?? new Date().toISOString();
   const sitemap = buildShopNobiSitemap(plan.categoryPages, publishedSearchPages, plan.stories, fallbackLastModified, plan.productPage, linkedGuides, editorialStories);
-  writeFileSync(join(distDir, ShopNobiSitemapFile), sitemap);
+  writeShopSitemaps(distDir, sitemap);
   writePinFeeds(distDir, plan.searchPages);
   // Pages built when visited read their category, story and comparison links from this file.
   mkdirSync(join(distDir, PageLinksFolder), { recursive: true });

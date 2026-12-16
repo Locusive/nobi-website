@@ -29,7 +29,7 @@ function makeUrlSitemap(pages) {
 }
 
 /** Starts a server that serves the live sitemap and records each IndexNow request. */
-async function startSearchEngineServer({ sitemapStatus = 200, pageSitemapStatus = 200, revisionStatus = 200, indexNowStatus = 200, liveAuthoredPages = AuthoredPages, liveUtilityRevisions = UtilityRevisions } = {}) {
+async function startSearchEngineServer({ sitemapStatus = 200, pageSitemapStatus = 200, revisionStatus = 200, indexNowStatus = 200, liveAuthoredPages = AuthoredPages, liveUtilityRevisions = UtilityRevisions, liveShopFiles = {} } = {}) {
   const received = { paths: [], bodies: [] };
   const server = createServer((request, response) => {
     let text = "";
@@ -40,6 +40,12 @@ async function startSearchEngineServer({ sitemapStatus = 200, pageSitemapStatus 
         received.bodies.push(JSON.parse(text));
       }
       const isAuthoredSitemap = request.url === "/sitemap-pages.xml";
+      if (liveShopFiles[request.url]) {
+        const file = liveShopFiles[request.url];
+        response.statusCode = file.status ?? 200;
+        response.end(file.body);
+        return;
+      }
       if (request.url === "/utility-revisions.json") {
         response.statusCode = revisionStatus;
         response.end(JSON.stringify({ version: 1, revisions: liveUtilityRevisions }));
@@ -55,9 +61,10 @@ async function startSearchEngineServer({ sitemapStatus = 200, pageSitemapStatus 
 }
 
 /** Runs the submit step against a test server, from a build folder that holds the built sitemap. */
-async function submitWith(env, serverOptions, endpointUrl = null, { builtAuthoredPages = AuthoredPages, builtShopXml = makeSitemap(BuiltPages), omitAuthoredFile = false, builtUtilityRevisions = UtilityRevisions, omitRevisionFile = false } = {}) {
+async function submitWith(env, serverOptions, endpointUrl = null, { builtAuthoredPages = AuthoredPages, builtShopXml = makeSitemap(BuiltPages), omitAuthoredFile = false, builtUtilityRevisions = UtilityRevisions, omitRevisionFile = false, builtShopFiles = {} } = {}) {
   const distDir = mkdtempSync(join(tmpdir(), "indexnow-dist-"));
   writeFileSync(join(distDir, "sitemap-shop.xml"), builtShopXml);
+  for (const [filename, body] of Object.entries(builtShopFiles)) writeFileSync(join(distDir, filename), body);
   if (!omitAuthoredFile) writeFileSync(join(distDir, "sitemap-pages.xml"), makeUrlSitemap(builtAuthoredPages));
   if (!omitRevisionFile) writeFileSync(join(distDir, "utility-revisions.json"), JSON.stringify({ version: 1, revisions: builtUtilityRevisions }));
   const server = await startSearchEngineServer(serverOptions);
@@ -274,4 +281,43 @@ test("undocumented 204 responses are not reported as accepted notifications", as
   const { result } = await submitWith(ProductionEnv, { indexNowStatus: 204 });
   assert.equal(result.failedBatchCount, 2);
   assert.ok(result.batches.every((batch) => batch.status === "failed" && batch.httpStatus === 204));
+});
+
+function shopIndex() {
+  return '<sitemapindex><sitemap><loc>https://nobi.ai/sitemap-shop-1.xml</loc></sitemap><sitemap><loc>https://nobi.ai/sitemap-shop-2.xml</loc></sitemap></sitemapindex>';
+}
+
+test("IndexNow compares every built and live sitemap part without replaying unchanged pages", async () => {
+  const files = {
+    'sitemap-shop-1.xml': makeSitemap({ boots: LivePages.boots }),
+    'sitemap-shop-2.xml': makeSitemap({ hats: LivePages.hats }),
+  };
+  const liveShopFiles = Object.fromEntries(Object.entries(files).map(([name, body]) => ['/'+name, {body}]));
+  liveShopFiles['/sitemap-shop.xml'] = { body: shopIndex() };
+  const { result, received } = await submitWith(ProductionEnv, { liveShopFiles }, null, { builtShopXml: shopIndex(), builtShopFiles: files });
+  assert.equal(result.changedCount, 0);
+  assert.equal(received.bodies.length, 0);
+  for (const name of Object.keys(files)) assert.ok(received.paths.includes('/'+name));
+});
+
+test("an unreadable live part skips Shop notifications while new authored pages still submit", async () => {
+  const files = { 'sitemap-shop-1.xml': makeSitemap({ boots: LivePages.boots }), 'sitemap-shop-2.xml': makeSitemap({ hats: LivePages.hats }) };
+  const liveShopFiles = {
+    '/sitemap-shop.xml': { body: shopIndex() },
+    '/sitemap-shop-1.xml': { body: files['sitemap-shop-1.xml'] },
+    '/sitemap-shop-2.xml': { status: 503, body: 'unavailable' },
+  };
+  const { result, received } = await submitWith(ProductionEnv, { liveShopFiles }, null, {
+    builtShopXml: shopIndex(), builtShopFiles: files,
+    builtAuthoredPages: [...AuthoredPages, ['https://nobi.ai/blog/nobi-vs-envive', '2026-12-15']],
+  });
+  assert.equal(result.shopSkipReason, 'the live Shop sitemap could not be read');
+  assert.equal(result.changedCount, 1);
+  assert.deepEqual(received.bodies.flatMap(body => body.urlList), ['https://nobi.ai/blog/nobi-vs-envive']);
+});
+
+test("a missing built sitemap part fails explicitly rather than submitting a partial build", async () => {
+  await assert.rejects(() => submitWith(ProductionEnv, {}, null, {
+    builtShopXml: shopIndex(), builtShopFiles: { 'sitemap-shop-1.xml': makeSitemap(LivePages) },
+  }), { code: 'ENOENT' });
 });

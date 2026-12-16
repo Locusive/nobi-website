@@ -6,6 +6,7 @@ import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 import { buildIndexNowBodies, IndexNowBatchSize, isCanonicalSiteUrl, isUtilityUrl, readSitemapEntries, readSkipReason, selectChangedUrls } from "./shop-nobi-indexnow.js";
 import { readUtilityRevisions, UtilityRevisionFile } from "./utility-content-revision.js";
+import { readShopSitemapParts } from "./shop-nobi-sitemap-files.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const Dist = join(__dirname, "..", "dist");
@@ -57,9 +58,11 @@ async function selectAndSubmitPages({
   if (skipReason) {
     return skippedResult(skipReason);
   }
-  const previousEntries = await readLiveSitemapEntries(liveSitemapUrl);
+  const previousEntries = await readLiveSitemapEntries(liveSitemapUrl, true);
   const shopSkipReason = previousEntries.size ? null : "the live Shop sitemap could not be read";
-  const currentEntries = readBuiltSitemapEntries(distDir, ShopNobiSitemapFile, isCanonicalSiteUrl);
+  const shopXml = readFileSync(join(distDir, ShopNobiSitemapFile), "utf8");
+  const shopParts = readShopSitemapParts(shopXml) ?? [ShopNobiSitemapFile];
+  const currentEntries = new Map(shopParts.flatMap(filename => [...readBuiltSitemapEntries(distDir, filename, isCanonicalSiteUrl)]));
   const currentPageEntries = readBuiltSitemapEntries(distDir, PageSitemapFile, isCanonicalSiteUrl);
   const previousPages = await readLiveSitemapEntries(livePageSitemapUrl);
   const authoredSkipReason = previousPages.size ? null : "the live authored-page sitemap could not be read";
@@ -106,13 +109,25 @@ function readBuiltSitemapEntries(distDir, filename, acceptsUrl) {
 }
 
 /** Reads the live sitemap's entries, or none when it cannot be fetched. */
-async function readLiveSitemapEntries(liveSitemapUrl) {
+async function readLiveSitemapEntries(liveSitemapUrl, includeShopParts = false) {
   try {
     const response = await fetch(liveSitemapUrl, { signal: AbortSignal.timeout(RequestTimeoutMs) });
     if (response.status < 200 || response.status >= 300) {
       return new Map();
     }
-    return readSitemapEntries(await response.text());
+    const xml = await response.text();
+    const parts = includeShopParts ? readShopSitemapParts(xml) : null;
+    if (!parts) return readSitemapEntries(xml);
+    const entries = new Map();
+    for (const filename of parts) {
+      const part = await fetch(new URL(filename, liveSitemapUrl), { signal: AbortSignal.timeout(RequestTimeoutMs) });
+      // Never compare against a partial live snapshot: that would replay unchanged URLs as new.
+      if (!part.ok) throw new Error("Unreadable Shop sitemap part");
+      const body = await part.text();
+      if (!/<urlset\b/.test(body)) throw new Error("Invalid Shop sitemap part");
+      for (const [url, lastmod] of readSitemapEntries(body)) entries.set(url, lastmod);
+    }
+    return entries;
   } catch {
     return new Map();
   }

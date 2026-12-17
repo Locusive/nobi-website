@@ -38,6 +38,7 @@ export default function Nav({ active, pinned = true }) {
 
   return (
     <div
+      className="nb-nav-bar"
       style={{
         position: pinned ? "fixed" : "static",
         top: 0,

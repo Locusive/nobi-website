@@ -3,7 +3,7 @@ import { useSEO } from "../hooks/useSEO";
 import PageLayout from "../components/PageLayout";
 
 const CRAWLER_USER_AGENT = "NobiBot/1.0 (+https://nobi.ai/bot)";
-const CRAWLER_IP_ADDRESS = "34.86.101.250";
+const CRAWLER_IP_ADDRESS = "40.160.33.244";
 
 const Bot = () => {
   useSEO({

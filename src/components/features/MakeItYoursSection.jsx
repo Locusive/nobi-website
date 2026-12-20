@@ -60,7 +60,7 @@ function TrainingPicture() {
 
 /** A short settings list with switches, as in the dashboard. */
 function SettingsPicture() {
-  const settings = [["Lead capture", true], ["Suggestion pills", true], ["Powered by Nobi", false]];
+  const settings = [["Lead capture", true], ["Suggestion pills", true], ["Welcome screen", false]];
   return (
     <div style={{ ...PictureStyle, flexDirection: "column", alignItems: "stretch", gap: 8, padding: "0 20px" }}>
       {settings.map(([name, on]) => (

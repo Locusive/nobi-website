@@ -205,3 +205,11 @@ section[id] { scroll-margin-top: 92px; }
 @media (max-width: 560px) {
   .nb-grid4 { grid-template-columns: 1fr !important; }
 }
+
+.nb-miy-tab:focus-visible { outline: 2px solid #6d3bff; outline-offset: 2px; }
+@media (max-width: 860px) {
+  .nb-miy-trained { grid-template-columns: 1fr !important; gap: 32px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nb-miy-shot, .nb-miy-tab { transition: none !important; }
+}

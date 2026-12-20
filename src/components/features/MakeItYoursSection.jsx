@@ -1,107 +1,134 @@
-import React from "react";
+import React, { useState } from "react";
 
 const Ink = "#1b1626";
 const Muted = "#615b70";
 const Violet = "#6d3bff";
-const CardStyle = { background: "#ffffff", border: "1px solid rgba(27,22,38,0.08)", borderRadius: 20, padding: 24, display: "flex", flexDirection: "column", gap: 18 };
-const PictureStyle = { height: 132, borderRadius: 14, background: "#f7f5fc", display: "flex", alignItems: "center", justifyContent: "center", gap: 12, overflow: "hidden" };
+const Hairline = "rgba(27,22,38,0.08)";
+const Shadow = "0 30px 60px -30px rgba(40,20,90,0.35)";
 
-/** Three small chat windows, each in another store's colors. */
-function LookPicture() {
-  const looks = [["#1b1626", "#f3efe8"], ["#0f6b5c", "#e8f4f1"], ["#b4235a", "#fbeaf0"]];
-  return (
-    <div style={PictureStyle}>
-      {looks.map(([accent, tint]) => (
-        <div key={accent} style={{ width: 62, height: 92, borderRadius: 10, background: "#fff", boxShadow: "0 8px 18px -10px rgba(40,20,90,0.35)", padding: 7, display: "flex", flexDirection: "column", gap: 5 }}>
-          <div style={{ height: 8, borderRadius: 4, background: tint, width: "80%" }} />
-          <div style={{ height: 8, borderRadius: 4, background: tint, width: "60%" }} />
-          <div style={{ height: 10, borderRadius: 5, background: accent, width: "55%", alignSelf: "flex-end" }} />
-          <div style={{ marginTop: "auto", height: 12, borderRadius: 6, border: `1.5px solid ${accent}` }} />
-        </div>
-      ))}
-    </div>
-  );
-}
-
-/** A page with the chat in a centered pop-up, beside a page with the chat as a panel on the right. */
-function LayoutPicture() {
-  const page = { width: 96, height: 72, borderRadius: 8, background: "#fff", boxShadow: "0 8px 18px -10px rgba(40,20,90,0.35)", position: "relative", overflow: "hidden" };
-  const lines = (
-    <div style={{ padding: 8, display: "flex", flexDirection: "column", gap: 5 }}>
-      <div style={{ height: 5, borderRadius: 3, background: "#e6e1f2", width: "70%" }} />
-      <div style={{ height: 5, borderRadius: 3, background: "#e6e1f2", width: "50%" }} />
-    </div>
-  );
-  return (
-    <div style={PictureStyle}>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-        <div style={page}>{lines}<div style={{ position: "absolute", left: 18, right: 18, top: 16, bottom: 12, borderRadius: 6, background: Violet, opacity: 0.9 }} /></div>
-        <span style={{ fontSize: 12, color: Muted }}>Pop-up</span>
-      </div>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-        <div style={page}>{lines}<div style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: 34, background: Violet, opacity: 0.9 }} /></div>
-        <span style={{ fontSize: 12, color: Muted }}>Sidebar</span>
-      </div>
-    </div>
-  );
-}
-
-/** The sources Nobi learns from, each as a small labeled chip. */
-function TrainingPicture() {
-  const sources = ["Products", "Policies", "Pages", "Your answers", "Brand spellings"];
-  return (
-    <div style={{ ...PictureStyle, flexWrap: "wrap", alignContent: "center", padding: "0 14px" }}>
-      {sources.map((source) => (
-        <span key={source} style={{ fontSize: 12.5, fontWeight: 600, color: Ink, background: "#fff", borderRadius: 999, padding: "6px 11px", boxShadow: "0 6px 14px -10px rgba(40,20,90,0.4)" }}>{source}</span>
-      ))}
-    </div>
-  );
-}
-
-/** A short settings list with switches, as in the dashboard. */
-function SettingsPicture() {
-  const settings = [["Lead capture", true], ["Suggestion pills", true], ["Welcome screen", false]];
-  return (
-    <div style={{ ...PictureStyle, flexDirection: "column", alignItems: "stretch", gap: 8, padding: "0 20px" }}>
-      {settings.map(([name, on]) => (
-        <div key={name} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "#fff", borderRadius: 10, padding: "7px 10px", boxShadow: "0 6px 14px -10px rgba(40,20,90,0.4)" }}>
-          <span style={{ fontSize: 12.5, color: Ink }}>{name}</span>
-          <span style={{ width: 26, height: 15, borderRadius: 999, background: on ? Violet : "#d9d4e6", position: "relative" }}>
-            <span style={{ position: "absolute", top: 2, left: on ? 13 : 2, width: 11, height: 11, borderRadius: "50%", background: "#fff" }} />
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-const Cards = [
-  { title: "Your look", body: "Colors and chat box text that match your brand, so Nobi feels like part of your site.", Picture: LookPicture },
-  { title: "Pop-up or sidebar", body: "Open the chat as a pop-up or a sidebar beside the page, at the width you pick.", Picture: LayoutPicture },
-  { title: "Trained on your store", body: "Nobi learns your products, policies and pages, plus the answers and spellings you set.", Picture: TrainingPicture },
-  { title: "Change it anytime", body: "Every setting lives in your dashboard. Change it in a few clicks, no code.", Picture: SettingsPicture },
+const Layouts = [
+  {
+    key: "popup",
+    label: "Pop-up",
+    image: "/media/make-it-yours/popup.webp",
+    caption: "Answers open over the page, with room for a full row of products.",
+  },
+  {
+    key: "sidebar",
+    label: "Sidebar",
+    image: "/media/make-it-yours/sidebar.webp",
+    caption: "The chat sits beside the page, so visitors keep browsing while they ask.",
+  },
 ];
 
-/** The All features page's section on how much of Nobi a site can set to its own taste. */
-export default function MakeItYoursSection() {
+const Sources = ["Products", "Policies", "Pages", "Your answers", "Brand spellings"];
+
+/** One button of the pop-up and sidebar switch. */
+function LayoutTab({ layout, selected, onSelect }) {
   return (
-    <section id="make-it-yours" style={{ background: "#f7f5fc", padding: "clamp(88px,10vw,130px) clamp(24px,5vw,80px)" }}>
-      <div style={{ maxWidth: 1120, margin: "0 auto" }}>
-        <h2 style={{ margin: 0, fontSize: "clamp(44px,5.4vw,80px)", fontWeight: 700, letterSpacing: "-0.04em", lineHeight: 1, color: Ink }}>Make it yours</h2>
-        <p style={{ margin: "18px 0 0", maxWidth: "46ch", fontSize: "clamp(17px,1.4vw,21px)", lineHeight: 1.5, color: Muted }}>
-          Nobi fits your brand and your site, and you can change any of it whenever you like.
+    <button
+      type="button"
+      role="tab"
+      aria-selected={selected}
+      className="nb-miy-tab"
+      onClick={onSelect}
+      style={{
+        border: "none",
+        cursor: "pointer",
+        padding: "10px 22px",
+        borderRadius: 999,
+        fontSize: 15,
+        fontWeight: 600,
+        fontFamily: "inherit",
+        color: selected ? "#ffffff" : Ink,
+        background: selected ? Violet : "transparent",
+        transition: "background 160ms ease, color 160ms ease",
+      }}
+    >
+      {layout.label}
+    </button>
+  );
+}
+
+/** A browser window holding the real screenshot of each layout. */
+function BrowserFrame({ active }) {
+  return (
+    <div style={{ width: "100%", borderRadius: 16, overflow: "hidden", background: "#ffffff", border: `1px solid ${Hairline}`, boxShadow: Shadow }}>
+      <div style={{ height: 34, display: "flex", alignItems: "center", gap: 7, padding: "0 14px", borderBottom: `1px solid ${Hairline}` }}>
+        {["#ff5f57", "#febc2e", "#28c840"].map((dot) => <span key={dot} style={{ width: 10, height: 10, borderRadius: 5, background: dot }} />)}
+        <span style={{ marginLeft: 12, fontSize: 12, color: Muted }}>nobi.ai</span>
+      </div>
+      <div style={{ position: "relative", aspectRatio: "16 / 10" }}>
+        {Layouts.map((layout) => (
+          <img
+            key={layout.key}
+            src={layout.image}
+            alt={`Nobi's chat as a ${layout.label.toLowerCase()} on nobi.ai, answering a question about boots`}
+            loading="lazy"
+            className="nb-miy-shot"
+            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: layout.key === active ? 1 : 0, transition: "opacity 220ms ease" }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** A switch between the two layouts, showing a real screenshot of each. */
+function LayoutSwitch() {
+  const [active, setActive] = useState(Layouts[1].key);
+  const current = Layouts.find((layout) => layout.key === active);
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 20 }}>
+      <div role="tablist" aria-label="Chat layout" style={{ display: "inline-flex", padding: 4, borderRadius: 999, background: "#ffffff", border: `1px solid ${Hairline}` }}>
+        {Layouts.map((layout) => (
+          <LayoutTab key={layout.key} layout={layout} selected={layout.key === active} onSelect={() => setActive(layout.key)} />
+        ))}
+      </div>
+      <BrowserFrame active={active} />
+      <p aria-live="polite" style={{ margin: 0, fontSize: 16, color: Muted, textAlign: "center" }}>{current.caption}</p>
+    </div>
+  );
+}
+
+/** A real answer from Nobi, next to what it learns from. */
+function TrainedOnYourStore() {
+  return (
+    <div className="nb-miy-trained" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 380px)", gap: 56, alignItems: "center" }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        <h3 style={{ margin: 0, fontSize: 30, lineHeight: 1.15, letterSpacing: "-0.02em", color: Ink }}>Answers from your own pages</h3>
+        <p style={{ margin: 0, fontSize: 17, lineHeight: 1.55, color: Muted, maxWidth: 460 }}>
+          Nobi reads your store and answers from it, then links the page each answer came from. Add your own answers and brand spellings, and it uses those too.
         </p>
-        <div className="nb-grid4" style={{ marginTop: "clamp(36px,4vw,52px)", display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 16 }}>
-          {Cards.map(({ title, body, Picture }) => (
-            <div key={title} style={CardStyle}>
-              <Picture />
-              <div>
-                <h3 style={{ margin: 0, fontSize: 19, fontWeight: 700, letterSpacing: "-0.01em", color: Ink }}>{title}</h3>
-                <p style={{ margin: "8px 0 0", fontSize: 15, lineHeight: 1.5, color: Muted }}>{body}</p>
-              </div>
-            </div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 4 }}>
+          {Sources.map((source) => (
+            <span key={source} style={{ padding: "7px 14px", borderRadius: 999, background: "#ffffff", border: `1px solid ${Hairline}`, fontSize: 14, fontWeight: 600, color: Ink }}>{source}</span>
           ))}
         </div>
+      </div>
+      <img
+        src="/media/make-it-yours/answer.webp"
+        alt="Nobi answering what it costs, with a link to the pricing page it used"
+        loading="lazy"
+        style={{ width: "100%", borderRadius: 16, border: `1px solid ${Hairline}`, boxShadow: Shadow, background: "#ffffff" }}
+      />
+    </div>
+  );
+}
+
+/** The product page section on how stores fit Nobi to their site. */
+export default function MakeItYoursSection() {
+  return (
+    <section id="make-it-yours" style={{ background: "#f7f5fc", padding: "110px 24px" }}>
+      <div style={{ maxWidth: 1120, margin: "0 auto", display: "flex", flexDirection: "column", gap: 72 }}>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14, textAlign: "center" }}>
+          <h2 style={{ margin: 0, fontSize: "clamp(40px, 6vw, 72px)", lineHeight: 1, letterSpacing: "-0.035em", color: Ink }}>Make it yours</h2>
+          <p style={{ margin: 0, fontSize: 19, lineHeight: 1.5, color: Muted, maxWidth: 560 }}>
+            Choose how Nobi opens on your site and what it knows. Change either one in your dashboard, no code.
+          </p>
+        </div>
+        <LayoutSwitch />
+        <TrainedOnYourStore />
       </div>
     </section>
   );

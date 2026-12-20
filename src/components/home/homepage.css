@@ -213,3 +213,12 @@ section[id] { scroll-margin-top: 92px; }
   .nb-cz-nav-heading { width: 100%; }
   .nb-cz-nav-divider { display: none; }
 }
+
+/* The menu then has the window width minus about 420px, so it collapses as it would at that narrower width. */
+@media (min-width: 900px) and (max-width: 1600px) {
+  .nobi-side-panel-open .nb-nav-book, .nobi-side-panel-open .nb-nav-login { display: none !important; }
+}
+@media (min-width: 900px) and (max-width: 1140px) {
+  .nobi-side-panel-open .nb-nav-links { display: none !important; }
+  .nobi-side-panel-open .nb-nav-hamb { display: inline-flex !important; }
+}

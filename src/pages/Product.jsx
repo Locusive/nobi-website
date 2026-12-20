@@ -10,7 +10,6 @@ import Nav from "../components/home/Nav";
 import FooterCTA from "../components/home/FooterCTA";
 import SiteFooter from "../components/home/SiteFooter";
 import FeatureGroupSection from "../components/features/FeatureGroupSection";
-import MakeItYoursSection from "../components/features/MakeItYoursSection";
 
 // The group sections alternate between these backgrounds so each group reads as its own block.
 const GROUP_BACKGROUNDS = ["#ffffff", "#f7f5fc"];
@@ -86,7 +85,6 @@ export default function Product() {
       {FEATURE_GROUPS.map((group, index) => (
         <FeatureGroupSection key={group.id} group={group} background={GROUP_BACKGROUNDS[index % GROUP_BACKGROUNDS.length]} />
       ))}
-      <MakeItYoursSection />
       <FooterCTA />
       <SiteFooter />
     </div>

@@ -206,10 +206,10 @@ section[id] { scroll-margin-top: 92px; }
   .nb-grid4 { grid-template-columns: 1fr !important; }
 }
 
-.nb-miy-tab:focus-visible { outline: 2px solid #6d3bff; outline-offset: 2px; }
-@media (max-width: 860px) {
-  .nb-miy-trained { grid-template-columns: 1fr !important; gap: 32px !important; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .nb-miy-shot, .nb-miy-tab { transition: none !important; }
+/* Customization samples: on phones the dashboard's side menu becomes a row of chips above the open section. */
+@media (max-width: 560px) {
+  .nb-cz-split { grid-template-columns: 1fr !important; }
+  .nb-cz-nav { flex-direction: row !important; flex-wrap: wrap; gap: 4px !important; padding: 10px 12px !important; border-right: none !important; border-bottom: 1px solid rgba(20,16,40,0.07); }
+  .nb-cz-nav-heading { width: 100%; }
+  .nb-cz-nav-divider { display: none; }
 }

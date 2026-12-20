@@ -3,6 +3,7 @@ import { InsightsSample, MerchandisingSample } from "./searchControlSamples";
 import { AutomatedSupportSample, CustomActionsSample, LeadCaptureSample, ProactivePromptsSample } from "./assistantSamples";
 import { AskAiFiltersSample, CartAssistantSample, ProductPageQaSample, ProductRecommendationsSample } from "./ecommerceSamples";
 import { AiConnectorsSample } from "./connectorSamples";
+import { LookAndLayoutSample, ProductRulesSample, TrainingSample, WhereNobiAppearsSample } from "./customizationSamples";
 
 /** The sample screen each feature page shows, by the feature's slug. */
 export const FEATURE_SAMPLES = {
@@ -20,4 +21,8 @@ export const FEATURE_SAMPLES = {
   "proactive-prompts": ProactivePromptsSample,
   "custom-actions": CustomActionsSample,
   "ai-connectors": AiConnectorsSample,
+  "look-and-layout": LookAndLayoutSample,
+  "where-nobi-appears": WhereNobiAppearsSample,
+  training: TrainingSample,
+  "product-rules": ProductRulesSample,
 };

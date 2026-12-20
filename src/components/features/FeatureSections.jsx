@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import ScrollLink from "../home/ScrollLink";
 import FeatureCard from "./FeatureCard";
 import { ALL_FEATURES_PATH, listFeaturesInGroup } from "../../content/features";
@@ -50,6 +50,51 @@ export function WorksFor({ examples, background }) {
   );
 }
 
+/** A link under one included item: to the docs in a new tab, or to another page on this site. */
+function ItemLink({ link }) {
+  const style = { display: "inline-flex", alignItems: "center", gap: 6, marginTop: 14, fontSize: 15, fontWeight: 700, color: "#6d3bff", textDecoration: "none" };
+  if (link.href.startsWith("http")) {
+    return (
+      <a href={link.href} target="_blank" rel="noopener noreferrer" className="nb-proof-link" style={style}>
+        {link.label} <ArrowUpRight size={16} />
+      </a>
+    );
+  }
+  return (
+    <ScrollLink to={link.href} className="nb-proof-link" style={style}>
+      {link.label} <ArrowRight size={16} />
+    </ScrollLink>
+  );
+}
+
+/** Real screenshots of a feature, one per row: a label and caption beside a large screenshot, stacked on phones. */
+export function RealScreens({ screens }) {
+  return (
+    <section style={{ background: "#f7f5fc", padding: SECTION_PADDING }}>
+      <div style={{ maxWidth: 1120, margin: "0 auto" }}>
+        <h2 style={BIG_HEADING}>{screens.heading}</h2>
+        <p style={{ margin: "18px 0 0", maxWidth: "52ch", fontSize: "clamp(17px,1.4vw,20px)", lineHeight: 1.5, color: BODY }}>{screens.body}</p>
+        <div style={{ marginTop: "clamp(44px,5vw,64px)", display: "flex", flexDirection: "column", gap: "clamp(48px,6vw,72px)" }}>
+          {screens.items.map((screen) => (
+            <figure key={screen.src} className="nb-grid2" style={{ margin: 0, display: "grid", gridTemplateColumns: "minmax(0,260px) minmax(0,1fr)", gap: "clamp(20px,4vw,56px)", alignItems: "center" }}>
+              <figcaption>
+                <span style={{ display: "block", fontSize: "clamp(24px,2.2vw,30px)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.1, color: INK }}>{screen.label}</span>
+                <span style={{ display: "block", marginTop: 10, fontSize: 17, lineHeight: 1.55, color: BODY }}>{screen.caption}</span>
+              </figcaption>
+              <div style={{ overflow: "hidden", borderRadius: 16, background: "#ffffff", border: "1px solid rgba(20,16,40,0.09)", boxShadow: "0 40px 80px -40px rgba(40,20,90,0.5)" }}>
+                <div aria-hidden="true" style={{ height: 30, display: "flex", alignItems: "center", gap: 6, padding: "0 12px", borderBottom: "1px solid rgba(20,16,40,0.07)" }}>
+                  {["#ff5f57", "#febc2e", "#28c840"].map((dot) => <span key={dot} style={{ width: 9, height: 9, borderRadius: 5, background: dot }} />)}
+                </div>
+                <img src={screen.src} width={screen.width} height={screen.height} alt={screen.alt} loading="lazy" style={{ display: "block", width: "100%", height: "auto" }} />
+              </div>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /** What a feature includes: the distinct capabilities inside it, as a grid of bordered cards. */
 export function WhatsIncluded({ items, background }) {
   return (
@@ -65,6 +110,7 @@ export function WhatsIncluded({ items, background }) {
               <div>
                 <h3 style={{ margin: 0, fontSize: "clamp(18px,1.5vw,22px)", fontWeight: 700, letterSpacing: "-0.015em", lineHeight: 1.2, color: INK }}>{item.title}</h3>
                 <p style={{ margin: "9px 0 0", fontSize: 16, lineHeight: 1.55, color: BODY }}>{item.body}</p>
+                {item.link && <ItemLink link={item.link} />}
               </div>
             </div>
           ))}

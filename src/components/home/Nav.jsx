@@ -38,6 +38,7 @@ export default function Nav({ active, pinned = true }) {
 
   return (
     <div
+      className="nb-nav-bar"
       style={{
         position: pinned ? "fixed" : "static",
         top: 0,
@@ -87,10 +88,11 @@ export default function Nav({ active, pinned = true }) {
           <ScrollLink to="/pricing" style={linkStyle("pricing")}>
             Pricing
           </ScrollLink>
+          <a href="/shop/mcp" style={linkStyle("agents")}>For Agents</a>
+          <span className="nb-nav-pipe" style={{ width: 1, height: 18, background: "rgba(20,16,40,0.16)", flex: "none" }} />
           <a href={ShopNobiPath} style={linkStyle("shop")}>
             Shop Nobi
           </a>
-          <a href="/shop/mcp" style={linkStyle("agents")}>For Agents</a>
         </div>
 
         <span className="nb-nav-pipe" style={{ width: 1, height: 18, background: "rgba(20,16,40,0.16)", flex: "none" }} />
@@ -180,14 +182,14 @@ export default function Nav({ active, pinned = true }) {
             >
               Pricing
             </ScrollLink>
+            <a href="/shop/mcp" style={{ ...linkStyle("agents"), fontSize: 16, padding: "15px 16px", borderRadius: 12 }}>
+              For Agents
+            </a>
             <a
               href={ShopNobiPath}
               style={{ ...linkStyle("shop"), fontSize: 16, padding: "15px 16px", borderRadius: 12 }}
             >
               Shop Nobi
-            </a>
-            <a href="/shop/mcp" style={{ ...linkStyle("agents"), fontSize: 16, padding: "15px 16px", borderRadius: 12 }}>
-              For Agents
             </a>
             <span
               onClick={() => {

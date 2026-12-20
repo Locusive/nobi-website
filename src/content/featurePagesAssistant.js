@@ -79,8 +79,8 @@ export const ASSISTANT_FEATURE_PAGES = {
       { title: "Works after hours", body: "Leads keep coming in overnight and land in your team's inbox for the morning." },
     ],
     subFeatures: [
-      { title: "The AI collects details in chat", body: "Nobi asks for name, email and phone in the flow of the conversation, so the shopper never fills out a separate form." },
-      { title: "Or hands off to your form", body: "Prefer your own form or CRM flow? Nobi can send the shopper straight to it instead." },
+      { title: "The AI collects details in chat", body: "Nobi captures name, email and phone right in the chat, so visitors never leave the conversation to fill out a separate page." },
+      { title: "Or hands off to your form", body: "Prefer your own form or CRM flow? Nobi can send the visitor straight to it instead." },
       { title: "Sales and service, split", body: "Each request is tagged as sales or service and emailed to its own list, so the right team sees it first." },
       { title: "Every lead on one page", body: "Leads land in your dashboard with their type and what they asked, searchable and filterable." },
     ],
@@ -94,7 +94,7 @@ export const ASSISTANT_FEATURE_PAGES = {
       { vertical: "B2B & services", body: "A “can you do a custom quote?” turns into a contact in your sales inbox before they leave." },
     ],
     faq: [
-      { question: "Do leads go to my CRM?", answer: "Leads are saved on your Nobi dashboard and emailed to the lists you choose. If you'd rather use your own form or CRM, Nobi can hand the shopper off to it instead." },
+      { question: "Do leads go to my CRM?", answer: "Leads are saved on your Nobi dashboard and emailed to the lists you choose. If you'd rather use your own form or CRM, Nobi can hand the visitor off to it instead." },
       { question: "How does it tell sales from service?", answer: "Nobi reads what the visitor is asking about and tags each lead as sales or service, then emails it to that team's own address list." },
     ],
   },

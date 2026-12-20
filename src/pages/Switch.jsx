@@ -23,7 +23,6 @@ const SITE_FONT = "'Schibsted Grotesk','Helvetica Neue',Helvetica,Arial,sans-ser
 const CUSTOMER_LOGOS = [
   { src: "/media/logos/untuckit.svg", alt: "UNTUCKit", height: 20 },
   { src: "/media/logos/lucchese.svg", alt: "Lucchese", height: 28 },
-  { src: "/media/logos/toolup.svg", alt: "TOOLUP", height: 19 },
   { src: "/media/logos/kilte.webp", alt: "Kilte", height: 24 },
 ];
 

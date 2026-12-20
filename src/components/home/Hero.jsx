@@ -133,7 +133,7 @@ export default function Hero() {
               textShadow: "0 2px 40px rgba(45,20,90,0.3)",
             }}
           >
-            <span style={{ display: "block", whiteSpace: "nowrap" }}>A modern search and</span>
+            <span style={{ display: "block", whiteSpace: "nowrap" }}>A modern search and</span>{" "}
             <span style={{ display: "block", whiteSpace: "nowrap" }}>support agent that converts</span>
           </h1>
           <p

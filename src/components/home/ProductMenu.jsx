@@ -7,11 +7,11 @@ import { SwitchSeo } from "../../content/switch";
 // How long the menu waits after the pointer leaves before closing, so a diagonal move to the panel does not close it.
 const CLOSE_DELAY_MS = 140;
 
-// The menu's three columns, each holding two feature groups, so the panel stays short.
+// The menu's three columns of feature groups, balanced so the panel stays short.
 const MENU_COLUMNS = [
   [FeatureGroupId.Search, FeatureGroupId.Insights],
-  [FeatureGroupId.Support, FeatureGroupId.Ecommerce],
-  [FeatureGroupId.Engagement, FeatureGroupId.Connectors],
+  [FeatureGroupId.Support, FeatureGroupId.Ecommerce, FeatureGroupId.Connectors],
+  [FeatureGroupId.Engagement, FeatureGroupId.Customization],
 ];
 
 const groupHeadingStyle = { margin: "0 8px 8px", paddingBottom: 8, borderBottom: "1px solid rgba(20,16,40,0.1)", fontSize: 16, fontWeight: 700, letterSpacing: "-0.01em", color: "#1b1626" };

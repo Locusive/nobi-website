@@ -6,7 +6,7 @@ import Nav from "../components/home/Nav";
 import FooterCTA from "../components/home/FooterCTA";
 import SiteFooter from "../components/home/SiteFooter";
 import FeatureHero from "../components/features/FeatureHero";
-import { FeatureFaq, FeatureProof, HowItWorks, RelatedFeatures, WhatsIncluded, WhyItHelps, WorksFor } from "../components/features/FeatureSections";
+import { FeatureFaq, FeatureProof, HowItWorks, RealScreens, RelatedFeatures, WhatsIncluded, WhyItHelps, WorksFor } from "../components/features/FeatureSections";
 import { FEATURE_SAMPLES } from "../components/features/featureSamples";
 import { PanelTheme } from "../components/features/panelThemes";
 import { FEATURE_GROUPS, buildFeaturePath, findFeature } from "../content/features";
@@ -27,7 +27,8 @@ export function FeaturePageContent({ slug }) {
       <Nav active="product" />
       <FeatureHero groupName={group.name} feature={feature} page={page} sample={<Sample shadow={PanelTheme[page.theme].shadow} />} />
       {page.benefits && <WhyItHelps heading="Why it matters" benefits={page.benefits} />}
-      {page.subFeatures && <WhatsIncluded items={page.subFeatures} background="#f7f5fc" />}
+      {page.screens && <RealScreens screens={page.screens} />}
+      {page.subFeatures && <WhatsIncluded items={page.subFeatures} background={page.screens ? "#ffffff" : "#f7f5fc"} />}
       <HowItWorks steps={page.steps} />
       {page.worksFor && <WorksFor examples={page.worksFor} background="#f7f5fc" />}
       {page.proof && <FeatureProof proof={page.proof} />}

@@ -1,4 +1,4 @@
-import { BarChart3, Filter, Keyboard, LifeBuoy, Lightbulb, MessageCircle, Plug, Search, ShoppingCart, SlidersHorizontal, Sparkles, UserPlus, Workflow, Zap } from "lucide-react";
+import { AppWindow, BarChart3, Boxes, Filter, GraduationCap, Keyboard, LifeBuoy, Lightbulb, MessageCircle, Paintbrush, Plug, Search, ShoppingCart, SlidersHorizontal, Sparkles, UserPlus, Workflow, Zap } from "lucide-react";
 
 // Every Nobi feature the website shows. The Product menu, feature pages, All features page and prerender build read it.
 // Every claim was checked against the Nobi code; check again before changing one.
@@ -10,6 +10,7 @@ export const FeatureGroupId = {
   Engagement: "engagement",
   Connectors: "connectors",
   Insights: "insights",
+  Customization: "customization",
 };
 
 /** The groups the Product menu and the All features page use, in display order.
@@ -51,6 +52,12 @@ export const FEATURE_GROUPS = [
     summary: "See what your customers search for, click and buy.",
     closing: { heading: "Know what your customers want.", body: "See what they search for and what converts, and act on it." },
   },
+  {
+    id: FeatureGroupId.Customization,
+    name: "Customization",
+    summary: "Make Nobi look, sound and act like your brand.",
+    closing: { heading: "Make Nobi yours.", body: "Set how it looks, where it appears, what it knows and which products it shows, from your dashboard." },
+  },
 ];
 
 /** The address of the page that lists every feature. */
@@ -78,6 +85,10 @@ export const FEATURES = [
   { slug: "custom-actions", group: FeatureGroupId.Engagement, name: "Custom actions", icon: Workflow, menuHint: "Books test drives and more", menuLine: "Runs real actions, like booking a test drive" },
   { slug: "ai-connectors", group: FeatureGroupId.Connectors, name: "ChatGPT & Claude connectors", icon: Plug, menuHint: "Your store in AI chats", menuLine: "Your store, inside ChatGPT and Claude", enterprise: true },
   { slug: "insights", group: FeatureGroupId.Insights, name: "Insights", icon: BarChart3, menuHint: "What customers search and buy", menuLine: "What customers search for, click and buy" },
+  { slug: "look-and-layout", group: FeatureGroupId.Customization, name: "Look and layout", icon: Paintbrush, menuHint: "Your chat, your style", menuLine: "Layout, welcome screen, wording and your own CSS" },
+  { slug: "where-nobi-appears", group: FeatureGroupId.Customization, name: "Where Nobi appears", icon: AppWindow, menuHint: "Launchers and page rules", menuLine: "Bars, tabs, buttons and the pages they show on" },
+  { slug: "training", group: FeatureGroupId.Customization, name: "Training", icon: GraduationCap, menuHint: "Teach it your business", menuLine: "Your voice, playbook, glossary and knowledge" },
+  { slug: "product-rules", group: FeatureGroupId.Customization, name: "Product rules", icon: Boxes, menuHint: "Catalog, filters and synonyms", menuLine: "Catalog sync, filters, synonyms and similar items" },
 ];
 
 /** Lists the features in one group, in menu order. */

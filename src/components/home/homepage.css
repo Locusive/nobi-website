@@ -197,6 +197,23 @@ section[id] { scroll-margin-top: 92px; }
 @media (min-width: 900px) {
   .nobi-side-panel-open .nb-nav-bar { right: var(--nobi-chatbot-side-panel-width, 420px) !important; }
 }
+
+/* The four-card rows: two across on tablets, one on phones. */
+@media (max-width: 1040px) {
+  .nb-grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 560px) {
+  .nb-grid4 { grid-template-columns: 1fr !important; }
+}
+
+/* Customization samples: on phones the dashboard's side menu becomes a row of chips above the open section. */
+@media (max-width: 560px) {
+  .nb-cz-split { grid-template-columns: 1fr !important; }
+  .nb-cz-nav { flex-direction: row !important; flex-wrap: wrap; gap: 4px !important; padding: 10px 12px !important; border-right: none !important; border-bottom: 1px solid rgba(20,16,40,0.07); }
+  .nb-cz-nav-heading { width: 100%; }
+  .nb-cz-nav-divider { display: none; }
+}
+
 /* The menu then has the window width minus about 420px, so it collapses as it would at that narrower width. */
 @media (min-width: 900px) and (max-width: 1600px) {
   .nobi-side-panel-open .nb-nav-book, .nobi-side-panel-open .nb-nav-login { display: none !important; }

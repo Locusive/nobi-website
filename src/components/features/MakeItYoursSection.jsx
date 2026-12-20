@@ -94,9 +94,9 @@ function LayoutSwitch() {
 /** A real answer from Nobi, next to what it learns from. */
 function TrainedOnYourStore() {
   return (
-    <div className="nb-miy-trained" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 380px)", gap: 56, alignItems: "center" }}>
+    <div className="nb-miy-trained" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 340px)", gap: 72, alignItems: "center" }}>
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-        <h3 style={{ margin: 0, fontSize: 30, lineHeight: 1.15, letterSpacing: "-0.02em", color: Ink }}>Answers from your own pages</h3>
+        <h3 style={{ margin: 0, fontSize: 32, fontWeight: 700, lineHeight: 1.15, letterSpacing: "-0.02em", color: Ink }}>Answers from your own pages</h3>
         <p style={{ margin: 0, fontSize: 17, lineHeight: 1.55, color: Muted, maxWidth: 460 }}>
           Nobi reads your store and answers from it, then links the page each answer came from. Add your own answers and brand spellings, and it uses those too.
         </p>
@@ -122,7 +122,7 @@ export default function MakeItYoursSection() {
     <section id="make-it-yours" style={{ background: "#f7f5fc", padding: "110px 24px" }}>
       <div style={{ maxWidth: 1120, margin: "0 auto", display: "flex", flexDirection: "column", gap: 72 }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14, textAlign: "center" }}>
-          <h2 style={{ margin: 0, fontSize: "clamp(40px, 6vw, 72px)", lineHeight: 1, letterSpacing: "-0.035em", color: Ink }}>Make it yours</h2>
+          <h2 style={{ margin: 0, fontSize: "clamp(40px, 6vw, 72px)", fontWeight: 800, lineHeight: 1, letterSpacing: "-0.035em", color: Ink }}>Make it yours</h2>
           <p style={{ margin: 0, fontSize: 19, lineHeight: 1.5, color: Muted, maxWidth: 560 }}>
             Choose how Nobi opens on your site and what it knows. Change either one in your dashboard, no code.
           </p>

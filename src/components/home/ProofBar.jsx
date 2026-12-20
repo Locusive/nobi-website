@@ -4,7 +4,6 @@ import { TrendingUp } from "lucide-react";
 const LOGOS = [
   { src: "/media/logos/untuckit.svg", alt: "UNTUCKit", height: 23 },
   { src: "/media/logos/lucchese.svg", alt: "Lucchese", height: 31 },
-  { src: "/media/logos/toolup.svg", alt: "TOOLUP", height: 22 },
   { src: "/media/logos/kilte.webp", alt: "Kilte", height: 27 },
 ];
 
@@ -49,7 +48,7 @@ export default function ProofBar() {
         >
           <TrendingUp size={17} color="#6d3bff" strokeWidth={2.4} />
           <span style={{ color: "#57536a", fontSize: 14.5, fontWeight: 500 }}>
-            On average,{" "}
+            Kilte saw{" "}
             <span
               style={{
                 fontWeight: 700,
@@ -61,7 +60,7 @@ export default function ProofBar() {
             >
               21.7% more conversions
             </span>{" "}
-            with Nobi
+            in an A/B test with Nobi
           </span>
         </div>
       </div>

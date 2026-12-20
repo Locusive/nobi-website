@@ -192,3 +192,16 @@ section[id] { scroll-margin-top: 92px; }
 @media (max-width: 640px) {
   .nb-footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
+
+/* While Nobi's chat side panel is open on desktop, the page makes room on the right; keep the pinned menu out from under it. */
+@media (min-width: 900px) {
+  .nobi-side-panel-open .nb-nav-bar { right: var(--nobi-chatbot-side-panel-width, 420px) !important; }
+}
+/* The menu then has the window width minus about 420px, so it collapses as it would at that narrower width. */
+@media (min-width: 900px) and (max-width: 1600px) {
+  .nobi-side-panel-open .nb-nav-book, .nobi-side-panel-open .nb-nav-login { display: none !important; }
+}
+@media (min-width: 900px) and (max-width: 1140px) {
+  .nobi-side-panel-open .nb-nav-links { display: none !important; }
+  .nobi-side-panel-open .nb-nav-hamb { display: inline-flex !important; }
+}

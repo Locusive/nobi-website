@@ -1,6 +1,5 @@
 // Page copy for the Customization features. Every claim was checked against the Nobi dashboard and chat code; check again before changing one.
-// theme names a color in PanelTheme. benefits is "why it matters"; subFeatures is "what's included", and an item's link points to its docs or a related page.
-// screens are real screenshots of the chat, shown with a caption each.
+// theme names a PanelTheme color; a subFeatures item's link points to its docs or a related page; screens are real chat screenshots.
 
 const DOCS = "https://docs.nobi.ai";
 
@@ -58,7 +57,7 @@ export const CUSTOMIZATION_FEATURE_PAGES = {
     benefits: [
       { title: "Fits your design", body: "Use the launcher that suits your site, from a quiet tab on the edge of the page to a bar every visitor sees." },
       { title: "Shows up at the right moment", body: "On page load, after time on the page, on scroll, on exit intent or when a visitor goes idle." },
-      { title: "Stays off the wrong pages", body: "Show Nobi on product pages only, or everywhere except checkout." },
+      { title: "Only on the right pages", body: "Show Nobi on product pages only, or everywhere except checkout." },
     ],
     subFeatures: [
       { title: "Inside your own pages", body: "Connect Nobi to your search bar, add an Ask AI button with one line of HTML, or add a row of suggestion pills to product and collection pages.", link: { label: "See every launch element", href: `${DOCS}/implementation/website-ux-elements/` } },
@@ -71,7 +70,7 @@ export const CUSTOMIZATION_FEATURE_PAGES = {
     steps: [
       { title: "Install Nobi once", body: "Add the Nobi script to your site. Everything else is set from your dashboard." },
       { title: "Pick your elements", body: "Choose a floating bar, compact button or sticky tab, or place Nobi in your search bar and pages. Preview each one in the component playground." },
-      { title: "Set when and where", body: "Choose the moment each element shows, and the pages it shows on or stays off." },
+      { title: "Set when and where", body: "Choose the moment each element shows, and the pages it shows on." },
     ],
     worksFor: [
       { vertical: "Retail", body: "A floating bar on every collection page, hidden on /checkout so nothing gets in the way of payment." },

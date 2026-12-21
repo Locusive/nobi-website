@@ -74,7 +74,7 @@ export const PREVIEW_CARDS = Object.freeze({
   ),
   "/product/ask-ai-filters": feature(
     "AI Filters",
-    "Shoppers describe what they want in plain words, and Nobi sets the filters on your collection or search page for them."
+    "Shoppers describe what they want in plain words, and Nobi narrows your collection page to the products that match."
   ),
   "/product/automated-support": feature(
     "AI Support Agent",

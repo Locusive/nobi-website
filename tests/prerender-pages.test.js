@@ -210,14 +210,14 @@ test("the sitemap index points to the site's own pages and to the Shop Nobi site
   const sitemapIndex = readPage("sitemap.xml");
   assert.ok(sitemapIndex.includes("<sitemapindex"));
   assert.ok(sitemapIndex.includes("<loc>https://nobi.ai/sitemap-pages.xml</loc>"));
-  assert.ok(sitemapIndex.includes("<loc>https://nobi.ai/sitemap-shop.xml</loc>"));
+  assert.ok(sitemapIndex.includes("<loc>https://nobi.ai/sitemap-shop-1.xml</loc>"), "The Shop Nobi sitemap is split into numbered files");
   assert.ok(readPage("sitemap-pages.xml").includes("<loc>https://nobi.ai/pricing</loc>"));
 });
 
-test("the site and Shop Nobi footers link to the agent setup page", () => {
-  const footer = readPage("homepage.html").split("<footer")[1];
-  assert.match(footer, /<a href="\/shop"[^>]*>Ask AI what to buy<\/a>/);
-  assert.match(footer, /<a href="\/shop\/mcp"[^>]*>Shop Nobi for AI agents<\/a>/);
+test("the site header and footer leave out Shop Nobi, whose own footer links to the agent setup page", () => {
+  const [header, footer] = readPage("homepage.html").split("<footer");
+  assert.doesNotMatch(header, /<a href="\/shop[^"]*"/);
+  assert.doesNotMatch(footer, /<a href="\/shop[^"]*"/);
   const shopFooter = readPage("shop/index.html").split("<footer")[1];
   assert.match(shopFooter, /<a href="\/shop\/mcp"[^>]*>Use Shop Nobi with AI agents<\/a>/);
 });

@@ -16,9 +16,6 @@ import logo from "../../assets/nobi-logo@2x.webp";
 // hidden from nav until that's ready. Flip back to true when it ships.
 const SHOW_PRODUCT_LINK = true;
 
-// Shop Nobi is a plain link, not an in-app one, so the page loads fresh and the assistant starts as Shop Nobi.
-const ShopNobiPath = "/shop";
-
 // The header stays pinned to the top of the window on every page except Shop Nobi, which lets it scroll away.
 export default function Nav({ active, pinned = true }) {
   const { onOpen } = useDemoForm();
@@ -88,11 +85,6 @@ export default function Nav({ active, pinned = true }) {
           <ScrollLink to="/pricing" style={linkStyle("pricing")}>
             Pricing
           </ScrollLink>
-          <a href="/shop/mcp" style={linkStyle("agents")}>For Agents</a>
-          <span className="nb-nav-pipe" style={{ width: 1, height: 18, background: "rgba(20,16,40,0.16)", flex: "none" }} />
-          <a href={ShopNobiPath} style={linkStyle("shop")}>
-            Shop Nobi
-          </a>
         </div>
 
         <span className="nb-nav-pipe" style={{ width: 1, height: 18, background: "rgba(20,16,40,0.16)", flex: "none" }} />
@@ -182,15 +174,6 @@ export default function Nav({ active, pinned = true }) {
             >
               Pricing
             </ScrollLink>
-            <a href="/shop/mcp" style={{ ...linkStyle("agents"), fontSize: 16, padding: "15px 16px", borderRadius: 12 }}>
-              For Agents
-            </a>
-            <a
-              href={ShopNobiPath}
-              style={{ ...linkStyle("shop"), fontSize: 16, padding: "15px 16px", borderRadius: 12 }}
-            >
-              Shop Nobi
-            </a>
             <span
               onClick={() => {
                 setMobileOpen(false);

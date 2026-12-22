@@ -5,8 +5,7 @@ import logo from "../../assets/nobi-logo@2x.webp";
 import { ALL_FEATURES_PATH } from "../../content/features";
 import { SwitchSeo } from "../../content/switch";
 
-// The footer's link columns. `to` is an in-app link; `href` is a plain link, used for Shop Nobi pages (so the page
-// loads fresh and the assistant starts as Shop Nobi) and for other sites. Add every new public page to a column.
+// The footer's link columns. `to` is an in-app link; `href` is a plain link to another site.
 const COLUMNS = [
   {
     title: "Product",
@@ -32,15 +31,6 @@ const COLUMNS = [
       { to: "/blog", label: "Blog" },
       { to: "/glossary", label: "Glossary" },
       { href: "https://docs.nobi.ai", label: "Docs", external: true },
-    ],
-  },
-  {
-    title: "Shop Nobi",
-    links: [
-      { href: "/shop", label: "Ask AI what to buy" },
-      { href: "/shop/mcp", label: "Shop Nobi for AI agents" },
-      { href: "/gift-guides", label: "Gift guides" },
-      { href: "/about", label: "About Shop Nobi" },
     ],
   },
 ];
@@ -82,7 +72,7 @@ export default function SiteFooter() {
             </a>
           </div>
         </div>
-        <nav aria-label="Footer" className="nb-footer-cols" style={{ flex: "1 1 600px", display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "32px 28px", fontSize: 14 }}>
+        <nav aria-label="Footer" className="nb-footer-cols" style={{ flex: "1 1 600px", display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "32px 28px", fontSize: 14 }}>
           {COLUMNS.map((column) => (
             <div key={column.title}>
               <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(255,255,255,0.9)" }}>{column.title}</div>

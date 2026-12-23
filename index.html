@@ -73,7 +73,16 @@
         return options;
       }
     </script>
-    <script src="%VITE_ASSISTANT_BUNDLE_URL%" async onload="window.Nobi.initialize(readNobiAssistantOptions());"></script>
+    <!-- Preview only, never merge: ?chat=test loads a test copy of the chat with the pinned-element slide off. -->
+    <script>
+      (function () {
+        var script = document.createElement('script');
+        script.src = new URLSearchParams(location.search).get('chat') === 'test' ? '/test-chat/nobi.bundle.js' : '%VITE_ASSISTANT_BUNDLE_URL%';
+        script.async = true;
+        script.onload = function () { window.Nobi.initialize(readNobiAssistantOptions()); };
+        document.head.appendChild(script);
+      })();
+    </script>
 
     <!-- Google Tag Manager, which loads Google Analytics and a Google Ads tag. It stays off when the
          browser sends Global Privacy Control, which the Privacy Policy honors as an opt-out of sharing. -->

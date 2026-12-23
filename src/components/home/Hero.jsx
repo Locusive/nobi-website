@@ -131,6 +131,8 @@ export default function Hero() {
               lineHeight: 1.02,
               letterSpacing: "-0.035em",
               textShadow: "0 2px 40px rgba(45,20,90,0.3)",
+              // Own layer: the chat sidebar narrows the page on every frame, and redrawing this glow each time made it choppy.
+              willChange: "transform",
             }}
           >
             <span style={{ display: "block", whiteSpace: "nowrap" }}>A modern search and</span>{" "}
@@ -161,6 +163,7 @@ export default function Hero() {
                 boxShadow: "0 26px 56px -24px rgba(40,16,90,0.55)",
                 backdropFilter: "blur(10px)",
                 WebkitBackdropFilter: "blur(10px)",
+                willChange: "transform",
               }}
             >
               <Search size={21} color="#6d3bff" strokeWidth={2.2} style={{ flex: "none" }} />

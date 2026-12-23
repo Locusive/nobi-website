@@ -58,6 +58,9 @@ function useTypingLoop(queries) {
   return text;
 }
 
+// Window-wide, not page-wide: when the chat sidebar narrows the page, these blurred layers keep their size and are moved, not redrawn.
+const WindowWideLayer = { position: "absolute", top: 0, bottom: 0, left: "50%", width: "100vw", marginLeft: "-50vw", willChange: "transform" };
+
 export default function Hero() {
   const canvasRef = useRef(null);
   const { onOpen } = useDemoForm();
@@ -74,12 +77,11 @@ export default function Hero() {
     <div className="nb-snap" style={{ position: "relative", minHeight: "100vh", overflow: "hidden", background: "#6656ce" }}>
       <canvas
         ref={canvasRef}
-        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", transform: "scale(1.13)", filter: "blur(34px)" }}
+        style={{ ...WindowWideLayer, transform: "scale(1.13)", filter: "blur(34px)" }}
       />
       <div
         style={{
-          position: "absolute",
-          inset: 0,
+          ...WindowWideLayer,
           backgroundImage:
             "radial-gradient(60% 55% at 92% 12%, rgba(255,168,120,0.5), rgba(255,168,120,0) 70%), radial-gradient(55% 50% at 8% 92%, rgba(233,140,205,0.42), rgba(233,140,205,0) 72%)",
           mixBlendMode: "screen",
@@ -95,6 +97,7 @@ export default function Hero() {
           height: 560,
           background: "radial-gradient(ellipse at center, rgba(60,38,120,0.32), rgba(60,38,120,0) 68%)",
           filter: "blur(20px)",
+          willChange: "transform",
         }}
       />
 
@@ -131,6 +134,8 @@ export default function Hero() {
               lineHeight: 1.02,
               letterSpacing: "-0.035em",
               textShadow: "0 2px 40px rgba(45,20,90,0.3)",
+              // Own layer: the chat sidebar narrows the page on every frame, and redrawing this glow each time made it choppy.
+              willChange: "transform",
             }}
           >
             <span style={{ display: "block", whiteSpace: "nowrap" }}>A modern search and</span>{" "}
@@ -161,6 +166,7 @@ export default function Hero() {
                 boxShadow: "0 26px 56px -24px rgba(40,16,90,0.55)",
                 backdropFilter: "blur(10px)",
                 WebkitBackdropFilter: "blur(10px)",
+                willChange: "transform",
               }}
             >
               <Search size={21} color="#6d3bff" strokeWidth={2.2} style={{ flex: "none" }} />

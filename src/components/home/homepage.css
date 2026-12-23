@@ -214,9 +214,10 @@ section[id] { scroll-margin-top: 92px; }
   .nb-cz-nav-divider { display: none; }
 }
 
-/* The menu then has the window width minus about 420px, so it collapses as it would at that narrower width. */
-@media (min-width: 900px) and (max-width: 1600px) {
-  .nobi-side-panel-open .nb-nav-book, .nobi-side-panel-open .nb-nav-login { display: none !important; }
+/* The menu then has the window width minus about 420px: it keeps every link with tighter spacing, and on narrow windows it drops to the menu button. */
+@media (min-width: 1181px) and (max-width: 1260px) {
+  .nobi-side-panel-open .nb-nav, .nobi-side-panel-open .nb-nav-links { gap: 14px !important; }
+  .nobi-side-panel-open .nb-nav-aux { gap: 12px !important; }
 }
 @media (min-width: 900px) and (max-width: 1140px) {
   .nobi-side-panel-open .nb-nav-links { display: none !important; }

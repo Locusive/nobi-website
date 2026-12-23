@@ -194,7 +194,9 @@ section[id] { scroll-margin-top: 92px; }
 }
 
 /* While Nobi's chat side panel is open on desktop, the page makes room on the right; keep the pinned menu out from under it. */
+/* The menu moves and folds at the panel's own pace (225ms, same curve), both ways, so it never jumps. */
 @media (min-width: 900px) {
+  .nb-nav-bar { transition: right 225ms cubic-bezier(0, 0, 0.2, 1); }
   .nobi-side-panel-open .nb-nav-bar { right: var(--nobi-chatbot-side-panel-width, 420px) !important; }
 }
 
@@ -215,7 +217,11 @@ section[id] { scroll-margin-top: 92px; }
 }
 
 /* The menu then has the window width minus about 420px, so it collapses as it would at that narrower width. */
-@media (min-width: 900px) and (max-width: 1600px) {
+@media (min-width: 1181px) and (max-width: 1600px) {
+  .nb-nav-book, .nb-nav-login { display: inline-block; overflow: hidden; vertical-align: middle; max-width: 120px; transition: max-width 225ms cubic-bezier(0, 0, 0.2, 1), opacity 150ms ease, margin-right 225ms cubic-bezier(0, 0, 0.2, 1); }
+  .nobi-side-panel-open .nb-nav-book, .nobi-side-panel-open .nb-nav-login { max-width: 0; opacity: 0; margin-right: -18px; }
+}
+@media (min-width: 900px) and (max-width: 1180px) {
   .nobi-side-panel-open .nb-nav-book, .nobi-side-panel-open .nb-nav-login { display: none !important; }
 }
 @media (min-width: 900px) and (max-width: 1140px) {

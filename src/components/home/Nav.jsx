@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import ScrollLink from "./ScrollLink";
 import ProductMenu from "./ProductMenu";
 import MobileProductMenu from "./MobileProductMenu";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sparkles } from "lucide-react";
 import { useDemoForm } from "../../context/DemoFormContext";
 import { trackDemoFormOpened } from "../../utils/usageSignals";
 import { getSignupUrl } from "../../utils/signupUrl";
@@ -27,6 +27,28 @@ export default function Nav({ active, pinned = true }) {
     textDecoration: "none",
     cursor: "pointer",
   });
+
+  const askNobi = () => {
+    if (window.Nobi) {
+      window.Nobi.openChat();
+    }
+  };
+
+  const askNobiStyle = {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 5,
+    background: "linear-gradient(90deg, #6366f1, #8b5cf6, #d946ef)",
+    WebkitBackgroundClip: "text",
+    backgroundClip: "text",
+    color: "transparent",
+    border: "none",
+    padding: 0,
+    font: "inherit",
+    fontWeight: 600,
+    cursor: "pointer",
+    whiteSpace: "nowrap",
+  };
 
   const openDemo = () => {
     trackDemoFormOpened();
@@ -85,6 +107,10 @@ export default function Nav({ active, pinned = true }) {
           <ScrollLink to="/pricing" style={linkStyle("pricing")}>
             Pricing
           </ScrollLink>
+          <button type="button" className="nb-nav-ask" onClick={askNobi} style={askNobiStyle}>
+            <Sparkles size={16} color="#d946ef" />
+            Ask Nobi
+          </button>
         </div>
 
         <span className="nb-nav-pipe" style={{ width: 1, height: 18, background: "rgba(20,16,40,0.16)", flex: "none" }} />
@@ -174,6 +200,17 @@ export default function Nav({ active, pinned = true }) {
             >
               Pricing
             </ScrollLink>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                askNobi();
+              }}
+              style={{ ...askNobiStyle, fontSize: 16, padding: "15px 16px", borderRadius: 12, textAlign: "left" }}
+            >
+              <Sparkles size={18} color="#d946ef" />
+              Ask Nobi
+            </button>
             <span
               onClick={() => {
                 setMobileOpen(false);

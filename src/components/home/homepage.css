@@ -223,3 +223,8 @@ section[id] { scroll-margin-top: 92px; }
   .nobi-side-panel-open .nb-nav-links { display: none !important; }
   .nobi-side-panel-open .nb-nav-hamb { display: inline-flex !important; }
 }
+
+/* Preview only, never merge: decorative effects off, to test the chat sidebar slide. */
+canvas { display: none !important; }
+* { animation: none !important; mix-blend-mode: normal !important; }
+[style*="blur"] { filter: none !important; }

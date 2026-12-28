@@ -134,6 +134,11 @@ const PAGES = [
     description: "Nobi's terms of service governing use of our AI assistant products and Shop Nobi.",
     schema: [ORG],
   },
+  {
+    path: "/bot", title: "NobiBot | Nobi",
+    description: "What NobiBot is, which address it reads from, and how to allow or block it.",
+    schema: [ORG],
+  },
 ];
 
 // The old standalone capability pages now 301-redirect to their feature pages under /product (see public/_redirects).

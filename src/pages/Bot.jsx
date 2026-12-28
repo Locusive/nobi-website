@@ -16,9 +16,16 @@ const Bot = () => {
     <PageLayout>
       <main className="prose prose-lg mx-auto px-4 py-8">
         <h1 className="text-3xl font-bold mb-4">NobiBot</h1>
-        <p className="text-sm text-gray-500 mb-8">
+        <p className="text-sm text-gray-500 mb-4">
           This page describes the crawler Nobi uses to read a store's product pages, so that a
           site owner can identify it and decide what to do about it.
+        </p>
+        <p className="mb-8">
+          <strong>Operated by:</strong> Locusive, Inc., the company behind Nobi.{" "}
+          <strong>Contact:</strong>{" "}
+          <a href="mailto:support@nobi.ai" className="text-blue-600 underline">
+            support@nobi.ai
+          </a>
         </p>
 
         <section className="mb-10">
@@ -75,7 +82,8 @@ const Bot = () => {
         <section className="mb-10">
           <h2 className="text-2xl font-semibold mb-2">Contact</h2>
           <p className="mb-4">
-            Questions about NobiBot, or anything it did that you did not expect, go to{" "}
+            NobiBot is run by Locusive, Inc. Questions about it, or anything it did that you did
+            not expect, go to{" "}
             <a href="mailto:support@nobi.ai" className="text-blue-600 underline">
               support@nobi.ai
             </a>

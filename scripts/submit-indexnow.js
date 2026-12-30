@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
-import { buildIndexNowBodies, IndexNowBatchSize, isCanonicalSiteUrl, isUtilityUrl, readSitemapEntries, readSkipReason, selectChangedUrls } from "./shop-nobi-indexnow.js";
+import { buildIndexNowBodies, IndexNowBatchSize, isCanonicalSiteUrl, isUtilityUrl, readSitemapEntries, readSkipReason, selectChangedUrls, selectEditedBlogPosts } from "./shop-nobi-indexnow.js";
 import { readUtilityRevisions, UtilityRevisionFile } from "./utility-content-revision.js";
 import { readShopSitemapParts } from "./shop-nobi-sitemap-files.js";
 
@@ -72,6 +72,7 @@ async function selectAndSubmitPages({
   const changedUrls = [...new Set([
     ...(shopSkipReason ? [] : selectChangedUrls(previousEntries, currentEntries)),
     ...newAuthoredUrls,
+    ...(authoredSkipReason ? [] : selectEditedBlogPosts(previousPages, currentPageEntries)),
     ...utilityChanges.urls,
   ])];
   const bodies = buildIndexNowBodies(changedUrls, batchSize);

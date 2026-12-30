@@ -5,7 +5,7 @@ import PageLayout from "../components/PageLayout";
 
 const LEGAL_NAME = "Locusive, Inc. d/b/a Nobi";
 const SHORT_NAME = "Nobi";
-const EFFECTIVE = "December 12, 2026";
+const EFFECTIVE = "December 30, 2026";
 const CONTACT = "legal@nobi.ai";
 
 export default function Terms() {
@@ -204,6 +204,14 @@ export default function Terms() {
             context you send through <code>addVisitorContext()</code>. We may also use information
             about use of the Service that is aggregated or de-identified, and that does not identify
             you, a shopper or a store, for any purpose.
+          </p>
+          <p>
+            <strong>Personalized search.</strong> Nobi search may reorder results for each of your
+            shoppers using Usage Data about what that shopper did on your site, tied to an anonymous
+            shopper ID. We read a shopper&rsquo;s history only for searches on your store. The model we
+            use to compare products is trained on anonymous visit patterns across the stores that use
+            Nobi. It describes products, not people, and it does not share your shoppers&rsquo;
+            histories with other stores. Our Privacy Policy describes this in more detail.
           </p>
 
           <h2 id="fees">7) Fees, Renewals, Trials & Taxes</h2>

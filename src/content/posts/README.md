@@ -14,6 +14,7 @@ Each article lives in this folder as an `.mdx` file. We use an exported `meta` o
 - `author`: Defaults to `Nobi Team`.
 - `heroImage`: URL or imported asset for the card/hero image.
 - `draft`: `true` to hide from listings.
+- `lastUpdated`: ISO date of the last real edit. It sets the sitemap lastmod and the page's dateModified, and the next production build sends the post to IndexNow again.
 
 ## Example
 ```mdx

@@ -42,6 +42,23 @@ export function isUtilityUrl(address) {
   return isCanonicalSiteUrl(address) && address.startsWith(UtilityUrlPrefix) && address.length > UtilityUrlPrefix.length;
 }
 
+const BlogPostPrefix = `${SiteOrigin}/blog/`;
+
+/**
+ * Lists the blog posts the live sitemap already has with another lastmod, so a re-edited post is sent again.
+ * A post's lastmod only moves when its lastUpdated or date changes, so this never resends unchanged posts.
+ *
+ * @param {Map<string, string | null>} previousEntries The live authored-page sitemap's entries.
+ * @param {Map<string, string | null>} currentEntries The new build's authored-page sitemap entries.
+ * @returns {string[]} The re-edited post addresses, in sitemap order.
+ */
+export function selectEditedBlogPosts(previousEntries, currentEntries) {
+  return [...currentEntries]
+    .filter(([url]) => url.startsWith(BlogPostPrefix) && url.length > BlogPostPrefix.length)
+    .filter(([url, lastModified]) => previousEntries.has(url) && previousEntries.get(url) !== lastModified)
+    .map(([url]) => url);
+}
+
 /**
  * Lists the addresses in the new sitemap that the old one lacks or lists with another lastmod, in sitemap order.
  *

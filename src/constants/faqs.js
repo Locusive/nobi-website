@@ -94,7 +94,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Does Nobi personalize search results?",
-    a: "Yes. Since December 2026, Nobi reorders the top search results for each shopper based on what they viewed, carted and bought on your store before, and on which products shoppers click for that search. Match quality is the strongest input, and only the top 20 are reordered, so personalization chooses among good matches rather than pulling in weak ones. A shopper with no history sees the normal results. It uses an anonymous shopper ID, not personal details, and there's nothing to set up.",
+    a: "Yes. Since December 2026, Nobi reorders the top search results for each shopper. It uses what they viewed, carted and bought on your store, and which products shoppers click for that search. Match quality is the strongest input, and only the top 20 are reordered, so personalization picks among good matches. It doesn't pull in weak ones. A shopper with no history sees the normal results. It uses an anonymous shopper ID, not personal details, and there's nothing to set up.",
     category: "Product",
     topics: ["search"],
   },

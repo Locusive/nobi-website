@@ -393,7 +393,7 @@ metadata, disclosures, links and shared JS/CSS bundle fingerprints. A shared
 bundle change can conservatively notify all utilities, but unchanged builds
 and same-day content changes are distinguished without a build clock or git.
 Utility sitemap entries omit lastmod rather than invent a modification date.
-Existing nonutility authored pages are not replayed for date-only changes. Only
+Existing nonutility authored pages are not replayed for date-only changes, with one exception: a blog article whose sitemap lastmod moved is sent again. A post's lastmod is its `lastUpdated` when set, else its `date`, so set `lastUpdated` on a post you edit and the next production build resends it. Only
 canonical HTTPS destinations on nobi.ai are accepted. Duplicate addresses are
 removed before batching up to 10,000 URLs. The key file is `public/b20309cb84825b184afe0ffcf36630a7.txt`;
 the key is public by design. Only a Cloudflare Pages build of `main` from the

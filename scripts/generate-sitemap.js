@@ -112,6 +112,7 @@ function getBlogEntries() {
     const slugMatch       = content.match(/\bslug:\s*["']([^"']+)["']/);
     const dateMatch       = content.match(/\bdate:\s*["']([^"']+)["']/);
     const publishedAtMatch = content.match(/\bpublishedAt:\s*["']([^"']+)["']/);
+    const lastUpdatedMatch = content.match(/\blastUpdated:\s*["']([^"']+)["']/);
 
     const slug        = slugMatch?.[1]        ?? file.replace(/\.mdx$/, "");
     const date        = dateMatch?.[1]        ?? today;
@@ -120,7 +121,8 @@ function getBlogEntries() {
     // Skip future-dated posts
     if (publishDate > today) continue;
 
-    entries.push({ slug, date });
+    // A re-edited post's lastUpdated is its last change, so search engines see the edit.
+    entries.push({ slug, date: lastUpdatedMatch?.[1] ?? date });
   }
 
   return entries;

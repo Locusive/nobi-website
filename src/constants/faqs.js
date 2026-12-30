@@ -93,6 +93,12 @@ const FAQ_ITEMS = [
     topics: ["search"],
   },
   {
+    q: "Does Nobi personalize search results?",
+    a: "Yes. Since December 2026, Nobi reorders the top search results for each shopper based on what they viewed, carted and bought on your store before, and on which products shoppers click for that search. A strong match still comes first, and a shopper with no history sees the normal results. It uses an anonymous shopper ID, not personal details, and there's nothing to set up.",
+    category: "Product",
+    topics: ["search"],
+  },
+  {
     q: "How hard is it to integrate my product catalog?",
     a: "If you're on Shopify, it's either automatic (for stores with fewer than 25K products), or 2 minutes to set up Nobi with custom Shopify permissions. We'll handle the rest.",
     category: "Setup",

@@ -37,7 +37,7 @@ const UNKNOWN = { v: "unknown", note: "Not stated publicly" };
 // Nobi's side of the rows where another tool is stronger, in the words the posts use for Nobi's gaps.
 const NOBI_ON = {
   recs: { v: "yes", note: "On product pages and in the cart (Enterprise)" },
-  personalization: { v: "partial", note: "Placeholder text and starter messages only; no behavioral reranking yet" },
+  personalization: { v: "yes", note: "Search results reorder for each shopper, from what they viewed, carted and bought" },
   categoryPages: { v: "no", note: "Curates the search results page only" },
   api: { v: "no", note: "Not an API-first platform" },
   integrations: { v: "partial", note: "A smaller integration marketplace" },
@@ -81,7 +81,7 @@ export const SWITCH_TOOLS = [
     guide: "switch-from-algolia-to-nobi",
     wins: {
       nobi: ["Semantic search on every plan, not just Elevate", "Answers shopper questions, with citations", "A shopping assistant built in", "Live with a snippet, not an engineering build"],
-      them: ["Full API control over ranking and your frontend", "A larger integration marketplace", "Per-shopper personalization"],
+      them: ["Full API control over ranking and your frontend", "A larger integration marketplace"],
     },
     name: "Algolia",
     logo: { src: "/media/logos/switch/algolia.svg", height: 28 },
@@ -110,7 +110,7 @@ export const SWITCH_TOOLS = [
     guide: "switch-from-klevu-to-nobi",
     wins: {
       nobi: ["Answers shopper questions in the same search bar", "A shopping assistant built in", "Published pricing, from $29 a month"],
-      them: ["Per-shopper personalization, on the Expert tier", "Merchandising on category and collection pages"],
+      them: ["Merchandising on category and collection pages"],
     },
     name: "Klevu",
     logo: { src: "/media/logos/switch/klevu.png", height: 34 },
@@ -166,7 +166,7 @@ export const SWITCH_TOOLS = [
     guide: "switch-from-constructor-to-nobi",
     wins: {
       nobi: ["Answers shopper questions, with citations", "Usage-based pricing, with no revenue share", "Live with a snippet, without a data team"],
-      them: ["Results reranked for each shopper in real time", "Search, browse, category and collection pages on one model"],
+      them: ["Search, browse, category and collection pages on one model"],
     },
     name: "Constructor",
     logo: { src: "/media/logos/switch/constructor.svg", height: 24 },

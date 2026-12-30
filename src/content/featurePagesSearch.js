@@ -19,6 +19,7 @@ export const SEARCH_FEATURE_PAGES = {
       { title: "Handles typos and synonyms", body: "“sweatshit” still finds sweatshirts, and “trainers” finds the same thing as “sneakers,” with nothing to configure." },
       { title: "Filters from the query", body: "“under $50” or “size 10 wide” apply as filters automatically, so results are narrowed the moment the shopper hits enter." },
       { title: "Searches names and SKUs", body: "An exact product name, style code or barcode still matches, so power users and staff find the one item fast." },
+      { title: "Personalized for each shopper", body: "The top results reorder for each shopper based on what they viewed, carted and bought before. A strong match still comes first, and a first-time visitor gets the normal results.", link: { label: "How personalization works", href: "https://docs.nobi.ai/understanding-nobi/visitor-memory-and-personalization/" } },
     ],
     steps: [
       { title: "Connect your catalog", body: "Nobi reads your products from Shopify, WooCommerce, a feed or a file, and keeps them up to date." },
@@ -34,6 +35,7 @@ export const SEARCH_FEATURE_PAGES = {
       { question: "Do I have to build synonyms or rules?", answer: "No. Nobi ranks on meaning out of the box. You can still add merchandising rules and synonyms when you want to, but you don't have to maintain them for search to work." },
       { question: "What platforms does it work with?", answer: "Shopify, WooCommerce, and any catalog you can send as a feed, a file, or through the API. It installs with a small snippet on your site." },
       { question: "How fast does it go live?", answer: "Most stores are live in a day. You paste one snippet and drop Nobi where your search bar should be." },
+      { question: "Does search personalize results for each shopper?", answer: "Yes. Nobi looks at what a shopper viewed, carted and bought on your store, and at which products other shoppers click for the same search, then reorders the top results for them. It adds only a few milliseconds, and there's nothing to set up." },
     ],
   },
   "search-as-you-type": {

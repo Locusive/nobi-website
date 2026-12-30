@@ -19,7 +19,7 @@ export const SEARCH_FEATURE_PAGES = {
       { title: "Handles typos and synonyms", body: "“sweatshit” still finds sweatshirts, and “trainers” finds the same thing as “sneakers,” with nothing to configure." },
       { title: "Filters from the query", body: "“under $50” or “size 10 wide” apply as filters automatically, so results are narrowed the moment the shopper hits enter." },
       { title: "Searches names and SKUs", body: "An exact product name, style code or barcode still matches, so power users and staff find the one item fast." },
-      { title: "Personalized for each shopper", body: "The top results reorder for each shopper based on what they viewed, carted and bought before. A strong match still comes first, and a first-time visitor gets the normal results.", link: { label: "How personalization works", href: "https://docs.nobi.ai/understanding-nobi/visitor-memory-and-personalization/" } },
+      { title: "Personalized for each shopper", body: "The top results reorder for each shopper based on what they viewed, carted and bought before. Match quality is the strongest input, and only the top 20 are reordered, so it chooses among good matches rather than pulling in weak ones. A first-time visitor gets the normal results.", link: { label: "How personalization works", href: "https://docs.nobi.ai/understanding-nobi/visitor-memory-and-personalization/" } },
     ],
     steps: [
       { title: "Connect your catalog", body: "Nobi reads your products from Shopify, WooCommerce, a feed or a file, and keeps them up to date." },

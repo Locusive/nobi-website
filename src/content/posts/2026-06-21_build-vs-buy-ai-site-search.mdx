@@ -33,7 +33,7 @@ export const meta = {
  },
  {
  question: "What do website teams most often ask when comparing a DIY build to a purpose-built AI search product?",
- answer: "Most teams estimate 2 to 6 months to ship a working DIY first version, while a purpose-built product typically goes live in hours - a gap that widens once you factor in post-launch time spent catching grounding failures. Nobi starts at $29/month for 500 messages, where a search or a chat question each count as one message, with bigger bundles up to 100,000 messages for $3,749 a month and no revenue share or GMV-tied billing. Switching from a DIY build to a purpose-built product later is feasible - your catalog data stays in place, and the main cost is retiring the custom retrieval and answer layers. Nobi doesn't offer behavioral reranking today; brands where personalization is the headline requirement should evaluate a platform built specifically around behavioral reranking instead."
+ answer: "Most teams estimate 2 to 6 months to ship a working DIY first version, while a purpose-built product typically goes live in hours - a gap that widens once you factor in post-launch time spent catching grounding failures. Nobi starts at $29/month for 500 messages, where a search or a chat question each count as one message, with bigger bundles up to 100,000 messages for $3,749 a month and no revenue share or GMV-tied billing. Switching from a DIY build to a purpose-built product later is feasible - your catalog data stays in place, and the main cost is retiring the custom retrieval and answer layers. Nobi reorders search results for each shopper from their own history, but not category or collection pages; brands that need personalization across the whole storefront should evaluate a platform built around that instead."
  }
  ],
 };
@@ -78,7 +78,7 @@ Your engineering team can absolutely build AI site search. LLM APIs and vector d
 
 | Option | Primary job | Best for | Pricing (starting) | Standout strength | Key weakness |
 | --- | --- | --- | --- | --- | --- |
-| Nobi | AI site search + conversational shopping assistant grounded to your catalog | Website teams that need catalog-accurate answers live fast, without ongoing engineering ownership | From $29/mo for 500 messages (a search or a chat question each count as one message) | Catalog-grounded answers with inline source citations; quick theme drop-in, live in minutes; built-in CVR and zero-result analytics | No behavioral reranking today; not an API-first platform for teams that want to own bespoke ranking logic |
+| Nobi | AI site search + conversational shopping assistant grounded to your catalog | Website teams that need catalog-accurate answers live fast, without ongoing engineering ownership | From $29/mo for 500 messages (a search or a chat question each count as one message) | Catalog-grounded answers with inline source citations; quick theme drop-in, live in minutes; built-in CVR and zero-result analytics | Personalizes search results, not category pages; not an API-first platform for teams that want to own bespoke ranking logic |
 | Build your own | Custom AI search assembled from LLMs, a vector store, retrieval pipeline, and UI, or a search API with the answer layer built on top | Engineering teams that want full ownership of ranking logic, model choice, and UI, with roadmap space to maintain all of it | LLM API + vector DB + hosting fees scale with usage; no fixed product fee, but engineering time is the dominant cost | Full control over every layer: model, retrieval strategy, ranking weights, and interface | You own every maintenance burden: catalog freshness, grounding accuracy, eval, latency, security, and model deprecations |
 
 <BlogQualifier context="building vs buying AI site search" />
@@ -133,7 +133,7 @@ Query overrides handle the questions where you can't allow variation. Return pol
 
 The analytics come built in. Zero-result rate, CVR lift by search session, and revenue per searcher are all in the dashboard, with no separate reporting project to instrument. [UNTUCKit](/customers/untuckit) ran a two-month A/B test and saw +17.1% CVR and +21.3% revenue per searcher versus their prior search tool, enough to move Nobi to 100% of traffic. [Lucchese](/customers/lucchese) attributed $1M+ in incremental revenue in year one, with a 33x ROI.
 
-One honest gap: Nobi doesn't do behavioral reranking today. Results don't reorder based on individual visitor click and purchase history. Brands where that personalization is the primary requirement should evaluate alternatives. For most sites, the grounding, speed, and built-in analytics are what move the needle.
+One honest gap: Nobi's personalization covers search results only. Since December 2026, Nobi search also reorders the top results for each shopper based on what they viewed, carted and bought before, but category and collection pages don't change per shopper. Brands where storefront-wide personalization is the primary requirement should evaluate alternatives. For most sites, the grounding, speed, and built-in analytics are what move the needle.
 
 ## When is building your own AI search the right call?
 
@@ -155,7 +155,7 @@ Teams that reach that maintenance question most often land on three concrete one
 
 **Can we switch from a DIY build to a purpose-built product later?** Yes. Most purpose-built products integrate at the search widget layer. Your catalog data stays in place; the main cost is retiring the custom retrieval and answer layers your team built.
 
-**What if we need behavioral reranking?** Nobi doesn't offer it today - that's an honest gap. Results don't reorder based on an individual visitor's click and purchase history. If full-site behavioral personalization is your headline requirement, a platform built specifically around that will serve you better - and that's a legitimate reason to pick a different tool.
+**What if we need behavioral reranking?** Nobi does it for search: since December 2026, the top search results reorder for each shopper based on what they viewed, carted and bought before. It doesn't personalize category or collection pages. If full-site behavioral personalization is your headline requirement, a platform built specifically around that will serve you better - and that's a legitimate reason to pick a different tool.
 
 **Does building give better search quality than buying?** Not automatically. A well-tuned purpose-built product typically outperforms a first-version DIY build on catalog accuracy - catalog grounding is the product's core job, not a layer bolted on after the core functionality ships.
 

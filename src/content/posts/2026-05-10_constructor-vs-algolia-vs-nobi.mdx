@@ -34,7 +34,7 @@ export const meta = {
  },
  {
  question: "When is Nobi the better choice over Constructor or Algolia?",
- answer: "Nobi is the better choice when you want the relevance-driven conversion lift that comes from AI-native semantic search - and the data to back it up: UNTUCKit saw revenue per searcher rise 21.3% in a two-month A/B test, Kilte saw a 21.7% CVR lift, Lucchese attributes $1M+ incremental revenue in year one. It ships in hours with published bundle prices you can forecast before signing. The honest trade-off: behavioral reranking across category and browse pages isn't shipped yet, so Constructor is deeper on individualized ordering today."
+ answer: "Nobi is the better choice when you want the relevance-driven conversion lift that comes from AI-native semantic search - and the data to back it up: UNTUCKit saw revenue per searcher rise 21.3% in a two-month A/B test, Kilte saw a 21.7% CVR lift, Lucchese attributes $1M+ incremental revenue in year one. It ships in hours with published bundle prices you can forecast before signing. The honest trade-off: Nobi personalizes search results but not category and browse pages, so Constructor is deeper on individualized ordering across the storefront."
  }
  ],
 };
@@ -111,7 +111,7 @@ Each produces a very different product, and the right pick depends on which one 
 | --- | --- | --- | --- | --- | --- |
 | [Constructor](https://constructor.io) | Enterprise product discovery across search, browse, category, recommendations | High-volume retailers with a data team where merchandising spans the full site | Request a quote; confirm the billing basis | Real-time session-signal personalization that reorders results across search, browse, category, and recommendations, not just the search page | Confirm included products, integration work, and contract terms |
 | [Algolia](https://algolia.com) | Developer-first search API with granular ranking control | Engineering teams that want full API control and have the developer hours to keep relevance tuned | Usage-based; pay-as-you-go rates scale with query volume; NeuralSearch requires the top-tier Elevate enterprise plan | Low-latency response at catalog scale plus NeuralSearch on the Elevate plan for semantic matching | Relevance work scales with engineering hours, not contract size; non-technical merch teams cannot drive ranking work alone |
-| Nobi | AI site search plus shopping assistant | Teams whose biggest CVR leak is on-site discovery and want transparent published pricing | From $29/mo for 500 messages (a search or a chat question each count as one message) | Inline citation pills on every answer plus merchant-controlled query overrides for return policies, warranties, and compliance-sensitive topics | Personalization today is starter-message and placeholder-text only, no behavioral reranking yet |
+| Nobi | AI site search plus shopping assistant | Teams whose biggest CVR leak is on-site discovery and want transparent published pricing | From $29/mo for 500 messages (a search or a chat question each count as one message) | Inline citation pills on every answer plus merchant-controlled query overrides for return policies, warranties, and compliance-sensitive topics | Search results personalized per shopper; category pages are not |
 
 *Full disclosure: Nobi is our product, included alongside two competitors heads of ecommerce most often weigh against it. We've aimed to be honest about Nobi's limits and explicit about when another tool is the better pick.*
 
@@ -136,7 +136,7 @@ Constructor leads on personalization. As a shopper clicks, views, and adds items
 
 Algolia is keyword-first by default. A query like "wide-leg cropped trouser" only matches a product called "cropped wide pant" if your team has manually built the synonym, or if you're on a higher plan that includes semantic search. All the ranking strategies, search rules, and merchandising settings are configurable in code, but the work falls to your team. The right fit for an engineering team that wants full control; not the right fit if you need relevance to work on day one with no setup.
 
-Nobi ships AI-native semantic search out of the box, with no synonyms to build and no rules to write. It also adds a shopping assistant that answers shopper questions with source citations, updated twice a day. In a two-month A/B test, [UNTUCKit](/customers/untuckit) saw revenue per searcher rise from $32.30 to $39.17 (+21.3%) and moved Nobi to 100% of traffic. The honest gap: Nobi doesn't yet rerank results based on each shopper's click history during a visit. Constructor is deeper there.
+Nobi ships AI-native semantic search out of the box, with no synonyms to build and no rules to write. It also adds a shopping assistant that answers shopper questions with source citations, updated twice a day. In a two-month A/B test, [UNTUCKit](/customers/untuckit) saw revenue per searcher rise from $32.30 to $39.17 (+21.3%) and moved Nobi to 100% of traffic. Since December 2026, Nobi also reorders search results for each shopper based on what they viewed, carted and bought before. The honest gap: it doesn't personalize category and browse pages. Constructor is deeper there.
 
 ## How much engineering effort does each require?
 

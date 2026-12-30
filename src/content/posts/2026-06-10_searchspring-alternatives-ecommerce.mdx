@@ -115,7 +115,7 @@ An ecommerce team on Searchspring manages a rule list that grows with every prod
 
 | Product | Primary job | Best for | Pricing (starting) | Standout strength | Key weakness |
 | --- | --- | --- | --- | --- | --- |
-| Nobi | AI site search + shopping assistant | Ecommerce brands that want semantic search and grounded shopper Q&A without manual rule maintenance | From $29/mo for 500 messages (a search or a chat question each count as one message) | Grounded answers with inline citation pills; no rule queue to maintain | No behavioral reranking; curates search results page only, not category or collection pages |
+| Nobi | AI site search + shopping assistant | Ecommerce brands that want semantic search and grounded shopper Q&A without manual rule maintenance | From $29/mo for 500 messages (a search or a chat question each count as one message) | Grounded answers with inline citation pills; no rule queue to maintain | Personalizes search results, not category pages; curates search results page only, not category or collection pages |
 | [Klevu](https://klevu.com) | AI ecommerce search + merchandising | Shopify brands with high zero-result rates from long, descriptive queries | ~$499-$1,598/mo; quote-only via Athos Commerce across Essential, Advanced, Expert tiers | Semantic matching closes vocabulary gaps without manual synonym lists | Expert tier required for personalization |
 | [Algolia](https://algolia.com) | Developer-first search API | Engineering teams that want full API control over ranking logic and custom frontends | Free up to 10K searches/mo; Grow/Grow Plus scale per request above plan baseline; NeuralSearch is Elevate-only | Sub-50ms response times; large ecosystem of InstantSearch widgets and client libraries | Requires dedicated engineering to implement and tune; semantic layer limited to top-tier Elevate plan |
 | [Constructor](https://constructor.io) | AI product discovery + behavioral personalization | Large-volume retailers needing behavioral reranking across search, browse, category, and collection pages | Revenue-share; costs scale with GMV, no published rate | Session-signal personalization reorders results across search, browse, category, and collection pages in real time | Revenue-share pricing scales unpredictably with GMV; enterprise implementation timeline |
@@ -151,12 +151,12 @@ Nobi combines [AI-powered site search](https://nobi.ai/blog/best-ai-search-ecomm
 - Connected knowledge sources refresh twice daily - a policy update published to your site lands in shopper answers within hours
 
 **Cons:**
-- No behavioral reranking; results rank by catalog relevance and aggregate click signals, not individual shopper session history.
+- Personalization covers search results only: they reorder for each shopper based on their history, but category and collection pages don't.
 - Covers the search results page only - not category or collection pages, so site-wide merchandising requires a second tool.
 - Not an API-first developer platform.
 - No in-chat post-purchase transactional execution (cancellations, returns, tracking).
 
-**Verdict:** Pick Nobi when you want semantic search plus grounded conversational Q&A at a price you can model before signing; look elsewhere if behavioral reranking or site-wide category page merchandising are your top priorities.
+**Verdict:** Pick Nobi when you want semantic search plus grounded conversational Q&A at a price you can model before signing; look elsewhere if personalization or merchandising across category pages are your top priorities.
 
 <div className="my-8 flex justify-center">
  <a

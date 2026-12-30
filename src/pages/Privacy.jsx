@@ -14,7 +14,7 @@ const Privacy = () => {
     {/* Page Heading and Intro */}
     <h1 className="text-3xl font-bold mb-4">Privacy Policy</h1>
     <p className="text-sm text-gray-500 mb-8">
-      Effective December&nbsp;12,&nbsp;2026. This Privacy Policy explains how Nobi
+      Effective December&nbsp;30,&nbsp;2026. This Privacy Policy explains how Nobi
       collects, uses, and shares information.  If you have questions, email{" "}
       <a href="mailto:privacy@nobi.ai" className="text-blue-600 underline">
         privacy@nobi.ai
@@ -122,6 +122,32 @@ const Privacy = () => {
         <li>Respond to inquiries and provide support;</li>
         <li>Comply with legal obligations.</li>
       </ul>
+    </section>
+
+    {/* Personalized Search */}
+    <section className="mb-10" id="personalized-search">
+      <h2 className="text-2xl font-semibold mb-2">Personalized Search</h2>
+      <p>
+        When a merchant uses Nobi search, we may reorder the top search results
+        for each shopper. To do this, we use what the shopper did on that
+        merchant's site: the products they viewed, clicked in search results,
+        added to their cart and bought. We also use how often shoppers click
+        each product for the same search. A shopper's actions are tied to an
+        anonymous shopper ID. This is a random identifier stored in the
+        shopper's browser, not their name or email address.
+      </p>
+      <p>
+        We read a shopper's history only on the store where it happened, and
+        only their actions from the last 30 days. We don't use it to
+        personalize search on any other store.
+      </p>
+      <p>
+        We also build a model of which products shoppers tend to view, cart and
+        buy together. We train it on anonymous visit patterns across the stores
+        that use Nobi. The model describes products, not people, and it holds
+        no shopper's history or profile. A shopper with no history, or who
+        clears their browser data, sees the standard search results.
+      </p>
     </section>
 
     {/* Legal Bases */}

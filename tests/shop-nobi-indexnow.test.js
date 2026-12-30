@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { buildIndexNowBodies, IndexNowKey, readSitemapEntries, readSkipReason, selectChangedUrls } from "../scripts/shop-nobi-indexnow.js";
+import { buildIndexNowBodies, IndexNowKey, readSitemapEntries, readSkipReason, selectChangedUrls, selectEditedBlogPosts } from "../scripts/shop-nobi-indexnow.js";
 import { submitChangedShopNobiPages } from "../scripts/submit-indexnow.js";
 
 const ProductionEnv = { CF_PAGES: "1", CF_PAGES_BRANCH: "main" };
@@ -320,4 +320,21 @@ test("a missing built sitemap part fails explicitly rather than submitting a par
   await assert.rejects(() => submitWith(ProductionEnv, {}, null, {
     builtShopXml: shopIndex(), builtShopFiles: { 'sitemap-shop-1.xml': makeSitemap(LivePages) },
   }), { code: 'ENOENT' });
+});
+
+test("a blog post whose lastmod moved is sent again, while unchanged, new and non-post addresses are not", () => {
+  const previous = new Map([
+    ["https://nobi.ai/blog/edited", "2026-06-21"],
+    ["https://nobi.ai/blog/same", "2026-06-21"],
+    ["https://nobi.ai/blog", "2026-12-29"],
+    ["https://nobi.ai/faqs", "2026-12-29"],
+  ]);
+  const current = new Map([
+    ["https://nobi.ai/blog/edited", "2026-12-30"],
+    ["https://nobi.ai/blog/same", "2026-06-21"],
+    ["https://nobi.ai/blog/new-post", "2026-12-30"],
+    ["https://nobi.ai/blog", "2026-12-30"],
+    ["https://nobi.ai/faqs", "2026-12-30"],
+  ]);
+  assert.deepEqual(selectEditedBlogPosts(previous, current), ["https://nobi.ai/blog/edited"]);
 });

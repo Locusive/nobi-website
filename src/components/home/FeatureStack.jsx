@@ -101,8 +101,8 @@ function SearchPanel() {
         <FeatH2 maxCh={14}>More relevant search results</FeatH2>
         <FeatP color="rgba(255,247,255,0.82)">
           Nobi&rsquo;s semantic search reads what people mean, not just the words they type. Every search brings back
-          the right results, and no one hits a dead end. The top results even reorder for each shopper, based on what
-          they viewed, carted and bought before.
+          the right results, and no one hits a dead end. The top results also reorder for each shopper, based on what
+          they viewed, carted and bought.
         </FeatP>
       </div>
       <div className="nb-feat-col" style={{ flex: "0 1 500px", minWidth: 300, display: "flex", justifyContent: "center" }}>

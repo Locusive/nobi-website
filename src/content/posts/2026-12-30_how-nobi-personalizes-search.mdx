@@ -3,90 +3,104 @@ export const meta = {
   slug: "how-nobi-personalizes-search",
   date: "2026-12-30",
   publishedAt: "2026-12-30",
-  description: "A technical look at how Nobi search reorders the top results for each shopper: behavior vectors, one learned ranking model, cold start, a 7 to 15 ms budget, and how we test it.",
-  excerpt: "Since December 29, Nobi search reorders the top results for each shopper. Here is how it works, from behavior vectors to the live test.",
+  description: "How Nobi search reorders the top results for each shopper: behavior vectors, one learned ranking model, new shoppers, a 7 to 15 ms budget, and how we test it.",
+  excerpt: "Since December 29, Nobi search reorders the top results for each shopper. Here's how it works and how we test it.",
   tags: ["personalization", "site search", "engineering"],
   author: "Nobi Team",
   featured: false,
   draft: false,
 };
 
-Since December 29, 2026, Nobi search reorders the top results for each shopper. Two people who type "black boots" can now see a different first row: the one who spent the visit looking at western boots sees those first, and the one who carted a pair of hiking boots last week sees those first.
+Since December 29, 2026, Nobi search reorders the top results for each shopper.
 
-This post explains how that works. It starts with the part that stays the same, matching the search, and then walks through the shopper signals, the model that combines them, what happens for a brand-new shopper, how we keep it fast, and how we test it.
+Say two people search for "black boots". One spent the visit looking at western boots. The other carted hiking boots last week. Now each of them sees the boots they're more likely to want in the first row.
+
+Here's how it works.
 
 ## Matching comes first
 
-Personalization only works on top of good matching. Before anything about the shopper is considered, Nobi does its normal job: it runs semantic and keyword search, reads each product's category and details against what the shopper asked for, and scores how well each product fits. That produces a ranked list where the best matches are on top.
+Personalization sits on top of matching. It doesn't replace it.
 
-Personalization then looks only at the top 20 of that list. Products below the top 20 keep their place. That boundary is deliberate. A shopper's history should decide which of several good matches comes first, not drag a weak match in from the third page because the shopper once looked at something similar.
+First, Nobi does its normal job. It runs semantic and keyword search, checks each product's category and details against the search, and ranks the best matches first.
 
-## Three kinds of shopper signal
+Then personalization looks at the top 20 of that list. Everything below 20 stays where it is. That's on purpose. A shopper's history should pick between good matches. It shouldn't pull a weak match up from the third page.
 
-For each of those top products, Nobi works out three kinds of signal.
+## Three signals about the shopper
 
-**How close the product is to what this shopper touched before.** This is the main one, and it relies on product "behavior vectors", described below. Nobi keeps two pictures of the shopper: one for this visit and one for earlier visits. This visit says what they want right now. Earlier visits say what they like in general. Both are built from the products the shopper viewed, clicked, carted and bought, with carts and purchases counting far more than views, and with recent actions counting more than old ones.
+For each of the top 20 products, Nobi looks at three things.
 
-**Whether the shopper already touched this exact product.** If someone viewed a jacket ten minutes ago, searched for something else, and then searched "jacket" again, the jacket they looked at is a strong candidate. Nobi records whether the product was touched this visit or earlier, what the strongest action was (a view, a click, a cart or a purchase), how long ago it was, and how many times.
+**How close the product is to what this shopper touched before.** This is the main signal. Nobi keeps two pictures of each shopper: this visit, and earlier visits. This visit shows what they want right now. Earlier visits show what they like in general. Both come from the products the shopper viewed, clicked, carted and bought. Carts and purchases count far more than views, and recent actions count more than old ones.
 
-**How often shoppers click this product for this search.** This one is about the crowd, not the individual. For each search text, Nobi tracks how often each product is clicked when it is shown. A product shown only twice can't claim a 50% click rate: the rate is pulled toward the store's average until it has been shown enough times to mean something.
+**Whether the shopper already touched this exact product.** Someone views a jacket, searches for something else, then searches "jacket" again. The jacket they looked at is a good bet. Nobi notes whether the shopper touched the product this visit or earlier, the strongest thing they did with it (view, click, cart or buy), how long ago, and how many times.
+
+**How often shoppers click this product for this search.** This one is about all shoppers, not just this one. For each search, Nobi counts how often each product gets clicked when it's shown. A product shown twice and clicked once doesn't get credit for a 50% click rate. Its rate stays close to the store average until it has been shown enough times to mean something.
 
 ## Behavior vectors
 
-A behavior vector is a list of 64 numbers for each product. Two products have similar vectors when the same shoppers tend to view, cart and buy them in the same visits. The idea comes from word embeddings: treat each shopping visit as a sentence and each product as a word, and learn vectors so that products that appear near each other in visits sit near each other in the vector space. The technique is usually called item2vec.
+A behavior vector is a list of 64 numbers for each product. Two products get similar numbers when the same shoppers view, cart and buy them in the same visits.
+
+The idea comes from word embeddings. Treat each shopping visit as a sentence and each product as a word. Products that show up together in visits end up close together. This is usually called item2vec.
 
 A few details matter:
 
-- **Carts and purchases weigh more.** A visit with a cart is counted twice in training, and a visit with a purchase four times. Buying two products in one visit says much more about them belonging together than glancing at both.
-- **One model across stores.** The vectors are learned from anonymous visit patterns across all the stores that use Nobi, with every product kept separate per store. Pooling the patterns gives smaller stores better vectors than their own traffic alone would.
-- **Thin products borrow from their neighbors.** A new product, or one that is rarely viewed, doesn't have enough visits to learn a good vector. For those, Nobi finds the store's most similar products by their text (name, type, category, brand and description) and averages their behavior vectors.
+- **Carts and purchases count more.** In training, a visit with a cart counts twice and a visit with a purchase counts four times. Buying two things in one visit says a lot more than glancing at both.
+- **One model for all stores.** The vectors are learned from anonymous visit patterns across every store that uses Nobi, with each store's products kept separate. Smaller stores get better vectors this way than their own traffic could give them.
+- **New products borrow from their neighbors.** A new or rarely viewed product doesn't have enough visits yet. So Nobi finds the store's most similar products by their text (name, type, category, brand and description) and averages their vectors.
 
-To compare a shopper with a product, Nobi adds up the behavior vectors of the products the shopper touched, weighted by action and by age, into one "this visit" vector and one "earlier visits" vector. The closeness of a product to the shopper is then just how closely its vector lines up with each of those two.
+To compare a shopper with a product, Nobi adds up the vectors of the products the shopper touched. Each one is weighted by what they did and how long ago. That gives one vector for this visit and one for earlier visits. Then Nobi checks how closely each product's vector lines up with those two.
 
-### Behavior vectors are not meaning vectors
+### Behavior vectors and meaning vectors don't mix
 
-Nobi's search already uses a different kind of vector: meaning vectors, computed from text, that let "comfy office chair" find an ergonomic one. Behavior vectors and meaning vectors both look like lists of numbers, but they live in different spaces. A direction in one means nothing in the other. A behavior vector says "bought together", and a meaning vector says "described alike".
+Nobi search already uses another kind of vector. Meaning vectors come from text. They're how "comfy office chair" finds an ergonomic chair.
 
-So we never mix them. Behavior vectors are only compared with behavior vectors: a product's against the shopper's, both built from the same map. When a version of personalization needs to bring the shopper's history into the meaning side of search, it uses the meaning vectors of the products the shopper touched, which are in the same space as the search itself. Keeping the two apart is what makes each comparison mean something.
+Both kinds are lists of numbers, but they live in different spaces. A behavior vector says "bought together." A meaning vector says "described the same way." Comparing one to the other gives you nothing useful.
+
+So we keep them apart. Behavior vectors are only compared with behavior vectors. When one version of personalization brings the shopper's history into the text side of search, it uses the meaning vectors of the products the shopper touched. Those sit in the same space as the search itself.
 
 ## One model, not a second sort
 
-The obvious way to personalize is to take the search results and re-sort them by closeness to the shopper. We tried that offline, and it hurt. Closeness to the shopper says nothing about whether a product matches the search, so a plain re-sort happily pushes a good match down for a product that resembles last week's purchase but isn't what the shopper asked for.
+The easy way to personalize is to take the results and sort them again by how close each one is to the shopper. We tried that on past searches, and it made results worse. Closeness to the shopper says nothing about whether a product matches the search. So a plain re-sort pushes good matches down for products that look like last week's purchase.
 
-Instead, the shopper signals become extra inputs to one learned ranking model, next to the signals about how well each product matches the search. The model is a set of gradient-boosted decision trees trained to rank: for past searches, it learns which product the shopper actually clicked or carted, given everything it knew at the time. Because the product's position in the match ranking is one of its inputs, and the strongest one, the model learns how much a shopper's history should move a product and when it shouldn't move it at all.
+Instead, the shopper signals go into one learned ranking model, next to the signals about how well each product matches the search. The model is a set of gradient-boosted decision trees. It learns from past searches which product the shopper actually clicked or carted, given what it knew at the time. A product's place in the match ranking is one of its inputs, and the strongest one. So the model learns when a shopper's history should move a product, and when it shouldn't.
 
-This also means we didn't hand-tune any weights. How much "this visit" counts against "earlier visits", and how much a direct touch counts against closeness, are learned from what shoppers did.
+We didn't hand-tune any weights. How much this visit counts against earlier visits, and how much a direct touch counts against closeness, comes from what shoppers did.
 
-## Cold start
+## New shoppers
 
-A shopper with no history gets the normal ranking. There is nothing to be close to, so the model sees that the shopper inputs are missing and falls back on the match signals and the crowd click rates.
+A shopper with no history gets the normal ranking. There's nothing to compare them with, so the model leans on the match signals and the click rates.
 
-History builds up quickly within a visit. After a shopper views a couple of products, the "this visit" vector already exists, and the next search can use it. Each signal is also marked as present or missing, so the model can tell "no history" apart from "history that says this product is a poor fit."
+History builds fast. After a shopper views a couple of products, there's a "this visit" vector, and the next search can use it. Each signal is marked as present or missing, so the model can tell "no history" from "history that says this product is a bad fit."
 
-For new products, the text-neighbor fill described above gives them a behavior vector from day one, so a product added this morning isn't stuck at the bottom just because nobody has bought it yet.
+New products get a vector from their text neighbors on day one. A product added this morning isn't stuck at the bottom just because nobody has bought it yet.
 
-## The speed budget
+## Speed
 
-Search has to feel instant, so personalization has a tight budget. It adds about 7 to 15 milliseconds to a search. Most of that is two database reads: the shopper's recent actions on this store, and the behavior vectors for the products in the list. The model itself is fast. Scoring 20 products with the trees takes well under a millisecond, because the trees run inside the search service itself, with no call to another service.
+Search has to feel instant. Personalization adds about 7 to 15 milliseconds to a search.
 
-If a read fails or the shopper has no history, the search goes ahead with the normal ranking. A problem in personalization never holds a search up or leaves a shopper with no results.
+Most of that time is two database reads: the shopper's recent actions on this store, and the vectors for the products in the list. The model itself is fast. Scoring 20 products takes well under a millisecond, because it runs inside the search service with no call to another service.
+
+If a read fails, the search goes ahead with the normal ranking. A problem in personalization never holds up a search or leaves a shopper with no results.
 
 ## How we test it
 
-We test in two stages.
+We test in two steps.
 
-**Offline replay.** We replay past searches from the event log. For each store we hold back its most recent weeks, train only on what happened before them, and then ask: on the held-back searches, where would the product the shopper actually clicked, carted or bought have landed in the personalized order, compared with the order they were shown? A product that moves up scores better. We also guard against the model seeing the answer. The click counts it uses come only from earlier searches, and a click made seconds before a search is ignored, since it is usually a click on that same search's results. We also check that the personalized order still matches what the shopper asked for, judged against a separate set of graded answers, so a version can't win by trading relevance for familiarity.
+**Replaying past searches.** We take past searches from our event log. For each store, we hold back its most recent weeks and train only on what came before. Then we check the held-back searches: where would the product the shopper actually clicked, carted or bought have landed in the personalized order, compared with the order they saw? Higher is better.
 
-**A live A/B test.** Offline replay can only score the orders shoppers were shown, so the real test is live. Half of searches are personalized, split across four versions, and the other half get today's search. The versions differ in their inputs: one uses the behavior closeness and click rates, one adds the direct "touched this product" signals, one adds a text model that reads the names of products the shopper touched, and one also lets the shopper's history gently steer which products the search finds in the first place. Each shopper stays in the same group, and each version is judged on clicks, add-to-carts and purchases per search.
+We also make sure the model can't cheat. Click counts come only from earlier searches. A click made seconds before a search is ignored, because it's usually a click on that same search's results. And we check that the personalized order still matches what the shopper asked for, using a separate set of graded answers. A version can't win by trading relevance for familiarity.
 
-Results are being measured now. We'll share what we learn once the test has run long enough to say something reliable.
+**A live A/B test.** Replays can only score orders shoppers already saw, so the real test is live. Half of searches are personalized, split across four versions. The other half get today's search.
+
+The four versions use different inputs. One uses closeness and click rates. One adds the "already touched this product" signals. One adds a text model that reads the names of products the shopper touched. One also lets the shopper's history gently change which products the search finds in the first place. Each shopper stays in the same group, and each version is judged on clicks, add-to-carts and purchases per search.
+
+We're measuring results now. We'll share them once the test has run long enough to say something reliable.
 
 ## Privacy
 
-Personalization uses on-site behavior tied to an anonymous shopper ID: a random identifier stored in the shopper's browser, not a name or an email. A shopper's own history is read only from the store they are on. The behavior vectors describe products, not people, and are learned from anonymous visit patterns. Clearing browser data resets the ID, and that shopper gets the normal ranking again.
+Personalization uses what shoppers do on the site, tied to an anonymous shopper ID. That ID is a random value stored in the shopper's browser, not a name or an email. A shopper's history is only read on the store where it happened. The behavior vectors describe products, not people, and they're learned from anonymous visit patterns. Clearing browser data resets the ID, and that shopper gets the normal ranking again.
 
 ## What's next
 
-The live test will tell us which version to keep. After that, the same model can take new inputs as we find ones worth adding, and each one will go through the same replay and live test before it reaches shoppers.
+The live test will tell us which version to keep. After that, we can add new inputs to the same model. Each one will go through the same replay and live test before shoppers see it.
 
-If you run a store on Nobi, there's nothing to set up. You can read more about what Nobi remembers about returning visitors in our [visitor memory and personalization guide](https://docs.nobi.ai/understanding-nobi/visitor-memory-and-personalization/).
+If your store runs on Nobi, there's nothing to set up. To learn what else Nobi remembers about returning visitors, read our [visitor memory and personalization guide](https://docs.nobi.ai/understanding-nobi/visitor-memory-and-personalization/).

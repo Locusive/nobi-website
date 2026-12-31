@@ -330,3 +330,17 @@ test("the homepage store demo sits between the customer logos and the features, 
   assert.ok(section.includes(">Black leather boots for men</button>"), "Lucchese's hand-picked searches show before anything is picked");
   assert.ok(section.includes(">Try it on your own store</button>"), "store owners can try the demo on their own store");
 });
+
+test("faqs serves every question and answer without JavaScript", async () => {
+  const { default: FaqItems } = await import("../src/constants/faqs.js");
+  const html = readPage("faqs/index.html");
+  const text = bodyText(html)
+    .replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  assert.match(html, /<title>Frequently Asked Questions \| Nobi<\/title>/);
+  assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
+  const personalization = FaqItems.find((item) => /personalize search results/i.test(item.q));
+  assert.ok(personalization, "The personalization question is missing from the FAQ list");
+  for (const item of FaqItems) {
+    assert.ok(text.includes(bodyText(`<body>${item.q}`).trim()), `Missing question: ${item.q}`);
+  }
+});

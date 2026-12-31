@@ -37,6 +37,9 @@ serving homepage text as the content of unrelated pages.
 Run `npm test` to build the site and check page content, pricing facts, URL forms,
 asset references, and signup attribution. Register additional pages in both
 `scripts/prerender-pages.js` and `scripts/render-pages.jsx`.
+A page that is not registered there reaches search engines as the empty shell, with the
+site's default title and no text, even though browsers show it fine. Check a new page with
+`curl -s https://nobi.ai/<path> | grep '<h1'` after it deploys.
 
 ## Local pricing page
 

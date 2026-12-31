@@ -4,6 +4,7 @@ import PageLayout from "../components/PageLayout";
 
 const CRAWLER_USER_AGENT = "NobiBot/1.0 (+https://nobi.ai/bot)";
 const CRAWLER_IP_ADDRESS = "40.160.33.244";
+const CRAWLER_IPV6_PREFIX = "2604:2dc0:10d:f400::/56";
 
 const Bot = () => {
   useSEO({
@@ -47,10 +48,11 @@ const Bot = () => {
           <h2 className="text-2xl font-semibold mb-2">How to recognize it</h2>
           <p className="mb-4">Requests from NobiBot carry this user agent:</p>
           <pre className="bg-gray-100 p-3 rounded text-sm overflow-x-auto">{CRAWLER_USER_AGENT}</pre>
-          <p className="mb-4">and come from a single address:</p>
-          <pre className="bg-gray-100 p-3 rounded text-sm overflow-x-auto">{CRAWLER_IP_ADDRESS}</pre>
+          <p className="mb-4">and come from one server, which has one IPv4 address and one IPv6 range:</p>
+          <pre className="bg-gray-100 p-3 rounded text-sm overflow-x-auto">{CRAWLER_IP_ADDRESS}{"\n"}{CRAWLER_IPV6_PREFIX}</pre>
           <p className="mb-4">
-            That address is fixed. If it ever changes we will update this page before the change
+            Both are fixed, and are also listed at{" "}
+            <a href="/ips.json" className="text-blue-600 underline">nobi.ai/ips.json</a>. If either ever changes we will update this page before the change
             takes effect.
           </p>
         </section>
@@ -64,7 +66,7 @@ const Bot = () => {
           </p>
           <p className="mb-4">
             On Cloudflare, add a WAF custom rule with the <strong>Skip</strong> action for{" "}
-            {CRAWLER_IP_ADDRESS}. Adding the address to an allow list on its own is often not
+            {CRAWLER_IP_ADDRESS} and {CRAWLER_IPV6_PREFIX}. Adding the addresses to an allow list on its own is often not
             enough, because bot protection runs before allow lists do.
           </p>
         </section>
@@ -72,7 +74,7 @@ const Bot = () => {
         <section className="mb-10">
           <h2 className="text-2xl font-semibold mb-2">If you would rather we did not</h2>
           <p className="mb-4">
-            Block the address above, or disallow NobiBot in your robots.txt. We would rather you
+            Block the addresses above, or disallow NobiBot in your robots.txt. We would rather you
             told us, though: if you are a customer, being blocked means your own catalog stops
             updating, and we would sooner fix that with you than have you wonder why your search
             results went stale.

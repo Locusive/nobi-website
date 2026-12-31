@@ -344,3 +344,21 @@ test("faqs serves every question and answer without JavaScript", async () => {
     assert.ok(text.includes(bodyText(`<body>${item.q}`).trim()), `Missing question: ${item.q}`);
   }
 });
+
+test("blog index links to every post without JavaScript", async () => {
+  const html = readPage("blog/index.html");
+  assert.match(html, /<title>Blog \| Nobi<\/title>/);
+  assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
+  const postFolders = readdirSync(new URL("blog/", Dist), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name);
+  assert.ok(postFolders.length > 0, "No blog posts were rendered");
+  for (const slug of postFolders) {
+    assert.ok(html.includes(`href="/blog/${slug}"`), `Blog index does not link to ${slug}`);
+  }
+});
+
+test("the old pricing ideas page is a server redirect to pricing", () => {
+  const redirects = readFileSync(new URL("../public/_redirects", import.meta.url), "utf8");
+  assert.match(redirects, /^\/pricing\/ideas\s+\/pricing\s+301$/m);
+});

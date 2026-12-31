@@ -11,6 +11,7 @@ import Privacy from "../src/pages/Privacy.jsx";
 import About from "../src/pages/About.jsx";
 import Switch from "../src/pages/Switch.jsx";
 import Terms from "../src/pages/Terms.jsx";
+import Blog from "../src/pages/Blog.jsx";
 import FAQs from "../src/pages/FAQs.jsx";
 import Bot from "../src/pages/Bot.jsx";
 import CoveCubbyComparison from "../src/pages/CoveCubbyComparison.jsx";
@@ -73,7 +74,7 @@ import { ElectionNightPath } from "../src/content/electionNight.js";
 import ShopNobiMcp from "../src/pages/ShopNobiMcp.jsx";
 import { ShopNobiMcpPath } from "../src/content/shopNobiMcp.js";
 
-const Pages = { "/": HomePage, "/pricing": Pricing, "/product": Product, "/shop": ShopPage, "/privacy": Privacy, "/terms": Terms, "/faqs": FAQs };
+const Pages = { "/": HomePage, "/pricing": Pricing, "/product": Product, "/shop": ShopPage, "/privacy": Privacy, "/terms": Terms, "/faqs": FAQs, "/blog": Blog };
 Pages["/about"] = About;
 Pages["/bot"] = Bot;
 Pages["/switch"] = Switch;

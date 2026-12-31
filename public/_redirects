@@ -9,3 +9,6 @@
 /why-nobi/agent-endpoint     /product                    301
 /lead-capture                /product/lead-capture       301
 /custom-actions              /product/custom-actions     301
+
+# The old pricing ideas page redirects only inside the browser, so search engines saw a blank page.
+/pricing/ideas               /pricing                    301

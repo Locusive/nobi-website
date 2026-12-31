@@ -135,6 +135,11 @@ const PAGES = [
     schema: [ORG],
   },
   {
+    path: "/blog", title: "Blog | Nobi",
+    description: "Insights on AI, conversion, and helping visitors find what they're looking for — for any business that wants more from its website.",
+    schema: [ORG],
+  },
+  {
     path: "/faqs", title: "Frequently Asked Questions | Nobi",
     description: "Common questions about Nobi's AI search, setup time, A/B testing, platform compatibility, and pricing.",
     schema: [ORG],

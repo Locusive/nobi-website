@@ -4,6 +4,10 @@
 import { join, dirname } from "path";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { build } from "vite";
+import mdx from "@mdx-js/rollup";
+import remarkFrontmatter from "remark-frontmatter";
+import remarkGfm from "remark-gfm";
+import rehypeSlug from "rehype-slug";
 import { pathToFileURL, fileURLToPath } from "url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -22,6 +26,8 @@ export async function loadPageRenderer() {
     await build({
       configFile: false,
       logLevel: "warn",
+      // Same MDX settings as vite.config.js, so pages that list blog posts render here too.
+      plugins: [{ ...mdx({ remarkPlugins: [remarkFrontmatter, remarkGfm], rehypePlugins: [rehypeSlug] }), enforce: "pre" }],
       build: {
         ssr: join(__dirname, "render-pages.jsx"),
         outDir: rendererFolder,

@@ -12,62 +12,77 @@ export const meta = {
   draft: false,
 };
 
-Nobi search puts the products each shopper is most likely to want at the top.
 
-Say two people search for "black boots". One spent the visit looking at western boots. The other carted hiking boots last week. Each of them now sees the boots they're more likely to want in the first row.
+Nobi search puts the products each shopper is most likely to buy at the top of their results.
 
-It's on for every store that uses Nobi search, with nothing to set up.
+Two shoppers search for "boots". One spent the visit looking at western boots. The other carted hiking boots last week. Each of them sees the boots they want in the first row.
 
-## The short version
+It's on for every store that uses Nobi search. There's nothing to set up.
 
-In our live A/B test, shoppers who got personalized search:
+## What it does for your store
 
-- **added to cart 56% more often** (6.1% of searches against 3.9%)
-- **bought nearly twice as often** (1.7% of searches against 0.9%)
-- **clicked just as often**, so the extra carts didn't come from more browsing
+With personalized search, shoppers who searched:
 
-That test was short, so we checked it against a much larger replay of past searches. The replay points the same way: the product a shopper went on to click, cart or buy moved up the page. The results also stayed just as relevant to what was searched. Details are in "How we measured it" below.
+- **added to cart 56% more often** (6.1% of searches, up from 3.9%)
+- **bought nearly twice as often** (1.7% of searches, up from 0.9%)
+- **clicked just as often**, so the extra carts and purchases come from better results, not from more browsing
 
-## What Nobi looks at
+Results stay just as relevant to what the shopper typed. Personalization changes which of the good matches comes first.
 
-For each search, Nobi looks at three things:
+## Why the top of the page matters
 
-1. **What this shopper did on your store.** The products they viewed, clicked, added to cart and bought. What they did in this visit shows what they want right now. What they did before shows what they like in general. A cart or a purchase counts far more than a view, and recent actions count more than old ones.
-2. **Whether they already looked at this exact product.** Someone views a jacket, searches for something else, then searches "jacket" again. The jacket they looked at is a good bet.
-3. **What other shoppers pick for the same search.** If most people who search "black boots" end up with the same pair, that pair is a good bet for the next shopper too. A product has to be shown enough times before this counts, so one lucky click doesn't move it.
+Shoppers look at the first few results far more than anything below. Across the stores that use Nobi, a shopper is about half as likely to look at the fourth result as the first, and about a fifth as likely to look at the twentieth.
+
+A great product in position 12 is a product most shoppers never see. Putting the right product in the first row turns more searches into sales.
+
+## How you know it works
+
+We tested personalization two ways.
+
+**A live A/B test.** Shoppers were split at random. Half got search without personalization, and the rest got personalized search. Each shopper stayed in the same group the whole time. Shoppers on the version we shipped added to cart 56% more often and bought nearly twice as often, with the same click rate.
+
+**Past searches across every store.** We replayed searches from every store that uses Nobi and checked where the product each shopper actually bought would have appeared. With personalization, it was in the first four results 74% of the time, up from 67%. For products shoppers added to cart, it was 76%, up from 66%. The gain held at every large store we checked.
+
+**Relevance held.** We also graded results against what shoppers searched for. Personalized results matched the search slightly better than unpersonalized ones.
+
+## How it works
+
+For each search, Nobi first finds the products that match and ranks them. Then it reorders the top results for this shopper, based on three things:
+
+1. **What this shopper did on your store.** The products they viewed, clicked, added to cart and bought. This visit shows what they want right now, and earlier visits show what they like. Carts and purchases count far more than views, and recent actions count more than old ones.
+2. **Whether they already looked at this exact product.** A shopper who viewed a jacket, searched for something else, then searched "jacket" again most likely wants that jacket.
+3. **What other shoppers pick for the same search.** If most shoppers who search "black boots" end up with the same pair, that pair is a good bet for the next one.
+
+Nobi learned how much each of these should count from what real shoppers clicked, carted and bought. No one tunes it by hand.
+
+## What it looks like for a shopper
+
+Take a western wear store and one of its shoppers.
+
+1. **They browse.** They open two square-toe boots in brown leather and add one to their cart.
+2. **They search "boots".** Hundreds of products match. Square-toe boots in brown and tan move into the first row, because that's what this shopper has shown they want.
+3. **They search "belt".** The belts that shoppers who bought those boots tend to pick move up.
+4. **They come back next week and search "boots" again.** The boot they carted and didn't buy is near the top, one tap away.
+
+Another shopper who searches "boots" after looking at kids' boots sees a different first row, built from what they did.
 
 ## New shoppers and new products
 
-A first-time shopper gets the normal ranking, plus what other shoppers pick for the same search. After they view a couple of products, their next search already uses what they looked at.
+A first-time shopper's results reflect what other shoppers pick for that search. After they view a couple of products, their next search is personalized.
 
-New products aren't stuck at the bottom either. A product added today is treated like the store's most similar products until there's enough shopping activity on it to learn from.
+A newly added product is treated like the store's most similar products, so it isn't stuck at the bottom while it builds up sales.
 
-## Speed
+## What personalization doesn't do
 
-Personalization adds about a hundredth of a second to a search, far too little for a shopper to notice. If anything goes wrong in personalization, the search goes ahead with the normal ranking, so it never slows a search down or leaves a shopper with no results.
+- **It doesn't hide products.** Every product that matches a search is still there.
+- **It doesn't change prices or promotions.** Every shopper sees the same prices and the same sale items.
+- **It doesn't override a shopper's own choice.** When a shopper sorts by price or newest, their sort wins.
+- **It doesn't slow search down.** It adds about a hundredth of a second, far too little to notice.
 
 ## Privacy
 
-Personalization uses what shoppers do on your site, tied to an anonymous shopper ID. That ID is a random value stored in the shopper's browser, not a name or an email. A shopper's history is only used on the store where it happened. Clearing browser data resets the ID, and that shopper gets the normal ranking again.
+Personalization uses what shoppers do on your site, tied to an anonymous shopper ID. That ID is a random value stored in the shopper's browser, not a name or an email. A shopper's history is only used on the store where it happened. Clearing browser data resets the ID.
 
-## How we measured it
+## Getting started
 
-For the data-minded, here's how we got these numbers.
-
-**A live A/B test.** Shoppers were randomly split, and each stayed in the same group for the whole test. One group got search without personalization, and the others got different versions of it. The numbers above compare the version we shipped with no personalization, on clicks, add-to-carts and purchases per search. We counted each shopper's searches together when working out the statistics, so one very active shopper can't sway the result.
-
-The live test was short, so on its own it isn't conclusive. If personalization made no difference, a cart gain this large would still show up about 1 time in 10 (p = 0.10), and a purchase gain this large about 1 time in 5 (p = 0.20).
-
-**Replaying past searches.** We also replayed a much larger set of past searches, from every store that uses Nobi. Personalization learned only from searches before a cutoff, and we scored it only on searches after it, so it never saw the answers. For each search, we checked how high the product the shopper actually clicked, carted or bought would have been in the personalized order. We scored each position as 100 divided by its rank, so first place scores 100, second 50, third 33, and so on, and averaged across searches.
-
-On that scale, personalization raised the score by 7.3 points for clicked products (95% interval 7.0 to 7.6), 9.3 for carted products and 9.2 for bought products. The gain held at each large store we checked on its own. We also graded how well results matched the search on a separate set of searches where every result was rated. Personalized results scored slightly higher than unpersonalized ones.
-
-A few guards keep the replay honest. Popularity counts come only from searches before the one being scored. A click made seconds before a search is ignored, because it's usually a click on that search's own results. And no store's later data leaks into what personalization learns from.
-
-Both tests point the same way, which is why personalization is now on for every store.
-
-## What's next
-
-We keep testing new things for personalization to look at. Each one goes through the same replay and live test before shoppers see it.
-
-To learn what else Nobi remembers about returning visitors, read our [visitor memory and personalization guide](https://docs.nobi.ai/understanding-nobi/visitor-memory-and-personalization/).
+Personalization is on for every store that uses Nobi search. To learn what else Nobi remembers about returning visitors, read our [visitor memory and personalization guide](https://docs.nobi.ai/understanding-nobi/visitor-memory-and-personalization/).

@@ -20,13 +20,13 @@ It's on for every store that uses Nobi search, with nothing to set up.
 
 ## The short version
 
-With personalization on, shoppers who searched:
+In our live A/B test, shoppers who got personalized search:
 
 - **added to cart 56% more often** (6.1% of searches against 3.9%)
 - **bought nearly twice as often** (1.7% of searches against 0.9%)
-- **clicked just as often**, so the gain comes from shoppers finding the right product, not from more browsing
+- **clicked just as often**, so the extra carts didn't come from more browsing
 
-And the results match the search just as well as before.
+That test was short, so we checked it against a much larger replay of past searches. The replay points the same way: the product a shopper went on to click, cart or buy moved up the page. The results also stayed just as relevant to what was searched. Details are in "How we measured it" below.
 
 ## What Nobi looks at
 
@@ -40,11 +40,11 @@ For each search, Nobi looks at three things:
 
 A first-time shopper gets the normal ranking, plus what other shoppers pick for the same search. After they view a couple of products, their next search already uses what they looked at.
 
-New products aren't stuck at the bottom either. A product added today is treated like the store's most similar products until shoppers start interacting with it.
+New products aren't stuck at the bottom either. A product added today is treated like the store's most similar products until there's enough shopping activity on it to learn from.
 
 ## Speed
 
-Personalization adds a few thousandths of a second to a search, far too little for a shopper to notice. If anything goes wrong in personalization, the search goes ahead with the normal ranking, so it never slows a search down or leaves a shopper with no results.
+Personalization adds about a hundredth of a second to a search, far too little for a shopper to notice. If anything goes wrong in personalization, the search goes ahead with the normal ranking, so it never slows a search down or leaves a shopper with no results.
 
 ## Privacy
 
@@ -58,9 +58,9 @@ For the data-minded, here's how we got these numbers.
 
 The live test was short, so on its own it isn't conclusive. If personalization made no difference, a cart gain this large would still show up about 1 time in 10 (p = 0.10), and a purchase gain this large about 1 time in 5 (p = 0.20).
 
-**Replaying past searches.** So we also replayed a much larger set of past searches, from every store that uses Nobi. Personalization learned only from searches before a cutoff, and we scored it only on searches after it, so it never saw the answers. For each search, we checked how high the product the shopper actually clicked, carted or bought would have been in the personalized order. We scored each position as 1 divided by its rank, so first place scores 100, second 50, third 33, and so on.
+**Replaying past searches.** We also replayed a much larger set of past searches, from every store that uses Nobi. Personalization learned only from searches before a cutoff, and we scored it only on searches after it, so it never saw the answers. For each search, we checked how high the product the shopper actually clicked, carted or bought would have been in the personalized order. We scored each position as 100 divided by its rank, so first place scores 100, second 50, third 33, and so on, and averaged across searches.
 
-On that scale, personalization raised the score by 7.3 points for clicked products (95% interval 7.0 to 7.6), 9.3 for carted products and 9.2 for bought products. The gain held at each large store we checked on its own. Relevance, graded separately on every result, went up slightly too.
+On that scale, personalization raised the score by 7.3 points for clicked products (95% interval 7.0 to 7.6), 9.3 for carted products and 9.2 for bought products. The gain held at each large store we checked on its own. We also graded how well results matched the search on a separate set of searches where every result was rated. Personalized results scored slightly higher than unpersonalized ones.
 
 A few guards keep the replay honest. Popularity counts come only from searches before the one being scored. A click made seconds before a search is ignored, because it's usually a click on that search's own results. And no store's later data leaks into what personalization learns from.
 

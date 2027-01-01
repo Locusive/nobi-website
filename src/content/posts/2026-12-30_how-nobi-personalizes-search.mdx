@@ -15,9 +15,7 @@ export const meta = {
 
 Nobi search puts the products each shopper is most likely to buy at the top of their results.
 
-Two shoppers search for "boots". One spent the visit looking at western boots. The other carted hiking boots last week. Each of them sees the boots they want in the first row.
-
-It's on for every store that uses Nobi search. There's nothing to set up.
+Two shoppers search for "boots". One spent the visit looking at western boots. The other carted hiking boots last week. Each of them sees the boots they want in the first row, without changing a word of what they typed. It's on for every store that uses Nobi search, and there's nothing to set up.
 
 ## What it does for your store
 
@@ -27,62 +25,43 @@ With personalized search, shoppers who searched:
 - **bought nearly twice as often** (1.7% of searches, up from 0.9%)
 - **clicked just as often**, so the extra carts and purchases come from better results, not from more browsing
 
-Results stay just as relevant to what the shopper typed. Personalization changes which of the good matches comes first.
+The gain comes from the top of the page. Shoppers look at the first few results far more than anything below them. Across the stores that use Nobi, a shopper is about half as likely to look at the fourth result as the first, and about a fifth as likely to look at the twentieth. A great product in position 12 is a product most shoppers never see, so putting the right product in the first row is what turns a search into a sale.
 
-## Why the top of the page matters
-
-Shoppers look at the first few results far more than anything below. Across the stores that use Nobi, a shopper is about half as likely to look at the fourth result as the first, and about a fifth as likely to look at the twentieth.
-
-A great product in position 12 is a product most shoppers never see. Putting the right product in the first row turns more searches into sales.
-
-## How you know it works
-
-We tested personalization two ways.
-
-**A live A/B test.** Shoppers were split at random. Half got search without personalization, and the rest got personalized search. Each shopper stayed in the same group the whole time. Shoppers on the version we shipped added to cart 56% more often and bought nearly twice as often, with the same click rate.
-
-**Past searches across every store.** We replayed searches from every store that uses Nobi and checked where the product each shopper actually bought would have appeared. With personalization, it was in the first four results 74% of the time, up from 67%. For products shoppers added to cart, it was 76%, up from 66%. The gain held at every large store we checked.
-
-**Relevance held.** We also graded results against what shoppers searched for. Personalized results matched the search slightly better than unpersonalized ones.
+Results also stay just as relevant to what the shopper typed. Every product on the page still matches the search. Personalization decides which of those good matches this shopper sees first.
 
 ## How it works
 
-For each search, Nobi first finds the products that match and ranks them. Then it reorders the top results for this shopper, based on three things:
+For each search, Nobi first finds the products that match and ranks them by how well they fit the search. Then it reorders the top results for this shopper, based on three things:
 
 1. **What this shopper did on your store.** The products they viewed, clicked, added to cart and bought. This visit shows what they want right now, and earlier visits show what they like. Carts and purchases count far more than views, and recent actions count more than old ones.
 2. **Whether they already looked at this exact product.** A shopper who viewed a jacket, searched for something else, then searched "jacket" again most likely wants that jacket.
 3. **What other shoppers pick for the same search.** If most shoppers who search "black boots" end up with the same pair, that pair is a good bet for the next one.
 
-Nobi learned how much each of these should count from what real shoppers clicked, carted and bought. No one tunes it by hand.
+Nobi learned how much each of these should count from what real shoppers clicked, carted and bought. No one tunes it by hand, and no merchant has to set rules for it.
 
-## What it looks like for a shopper
+Here's what that looks like for one shopper at a western wear store. They open two square-toe boots in brown leather and add one to their cart. Then they search "boots". Hundreds of products match, and square-toe boots in brown and tan move into the first row, because that's what this shopper has shown they want. Next they search "belt", and the belts that shoppers who bought those boots tend to pick move up. When they come back the next week and search "boots" again, the boot they carted and didn't buy is near the top, one tap away. Another shopper who searches "boots" after looking at kids' boots sees a different first row, built from what they did.
 
-Take a western wear store and one of its shoppers.
+Shoppers with no history still get good results. A first-time shopper's results reflect what other shoppers pick for that search, and after they view a couple of products, their next search is personalized. New products aren't left behind either: a newly added product is treated like the store's most similar products, so it isn't stuck at the bottom while it builds up sales.
 
-1. **They browse.** They open two square-toe boots in brown leather and add one to their cart.
-2. **They search "boots".** Hundreds of products match. Square-toe boots in brown and tan move into the first row, because that's what this shopper has shown they want.
-3. **They search "belt".** The belts that shoppers who bought those boots tend to pick move up.
-4. **They come back next week and search "boots" again.** The boot they carted and didn't buy is near the top, one tap away.
+## How you know it works
 
-Another shopper who searches "boots" after looking at kids' boots sees a different first row, built from what they did.
+We tested personalization two ways, and both point the same way.
 
-## New shoppers and new products
+**A live A/B test.** Shoppers were split at random. Half got search without personalization, and the rest got personalized search. Each shopper stayed in the same group the whole time, so the two groups saw the same stores, the same products and the same prices. Shoppers on the version we shipped added to cart 56% more often and bought nearly twice as often, with the same click rate.
 
-A first-time shopper's results reflect what other shoppers pick for that search. After they view a couple of products, their next search is personalized.
+**Past searches across every store.** We replayed searches from every store that uses Nobi and checked where the product each shopper actually bought would have appeared. With personalization, it was in the first four results 74% of the time, up from 67%. For products shoppers added to cart, it was 76%, up from 66%. The gain held at every large store we checked.
 
-A newly added product is treated like the store's most similar products, so it isn't stuck at the bottom while it builds up sales.
+**Relevance held.** We also graded results against what shoppers searched for, product by product. Personalized results matched the search slightly better than unpersonalized ones, so shoppers get results that fit both the search and their taste.
 
-## What personalization doesn't do
+## What stays the same
 
-- **It doesn't hide products.** Every product that matches a search is still there.
-- **It doesn't change prices or promotions.** Every shopper sees the same prices and the same sale items.
-- **It doesn't override a shopper's own choice.** When a shopper sorts by price or newest, their sort wins.
-- **It doesn't slow search down.** It adds about a hundredth of a second, far too little to notice.
+Personalization changes the order of results, and nothing else:
 
-## Privacy
+- **Every matching product is still there.** Nothing is hidden or removed.
+- **Prices and promotions don't change.** Every shopper sees the same prices and the same sale items.
+- **A shopper's own choice wins.** When a shopper sorts by price or newest, their sort is what they get.
+- **Search stays fast.** Personalization adds about a hundredth of a second, far too little to notice.
 
-Personalization uses what shoppers do on your site, tied to an anonymous shopper ID. That ID is a random value stored in the shopper's browser, not a name or an email. A shopper's history is only used on the store where it happened. Clearing browser data resets the ID.
-
-## Getting started
+Privacy is built in. Personalization uses what shoppers do on your site, tied to an anonymous shopper ID: a random value stored in the shopper's browser, not a name or an email. A shopper's history is only used on the store where it happened, and clearing browser data resets the ID.
 
 Personalization is on for every store that uses Nobi search. To learn what else Nobi remembers about returning visitors, read our [visitor memory and personalization guide](https://docs.nobi.ai/understanding-nobi/visitor-memory-and-personalization/).
